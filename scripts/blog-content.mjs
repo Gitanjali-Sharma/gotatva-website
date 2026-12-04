@@ -1,7 +1,8 @@
 // Reads blog posts: Markdown files with YAML front matter in content/blog/, written by the admin
-// dashboard (/admin/) or by hand. The site build and the LinkedIn publisher both read posts through
-// this file, so a post that is wrong in any way fails the same way everywhere, with the file and
-// field named, instead of publishing half-filled.
+// dashboard (/admin/) or by hand. A post with `draft: true` is a draft: it is kept in the repository
+// but left out of the site, the feed and the sitemap, and its other fields are not checked until it
+// is published. Everything that reads posts goes through this file, so a post that is wrong in any
+// way fails the same way everywhere, with the file and field named, instead of publishing half-filled.
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { basename, join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -58,7 +59,7 @@ export function localImage(src, file) {
 }
 
 // Pictures are also served as WebP at a few widths, so phones download a small file. The original
-// JPG/PNG stays as the fallback and for link previews and LinkedIn. scripts/prerender.mjs makes the files.
+// JPG/PNG stays as the fallback and for link previews. scripts/prerender.mjs makes the files.
 const VARIANT_WIDTHS = [400, 800, 1200, 1600, 2000]
 export function variantsFor(src, width) {
   if (!/\.(jpe?g|png|webp)$/i.test(src)) return []
@@ -139,8 +140,8 @@ function split(source, file) {
 }
 
 /**
- * Parses one post. `withBody: false` skips rendering the Markdown (the LinkedIn publisher only
- * needs the fields). `variants: true` adds the resized WebP files to images (the production build;
+ * Parses one post. `withBody: false` skips rendering the Markdown, for callers that only need the
+ * fields. `variants: true` adds the resized WebP files to images (the production build;
  * `npm run dev` serves the originals). Returns the fields every page, feed and share uses, and in
  * `images` every local picture the post shows, for scripts/prerender.mjs to resize.
  */
@@ -149,6 +150,8 @@ export function parsePost(source, file, { withBody = true, variants = false } = 
   const slug = name.replace(/\.md$/, '')
   if (!SLUG.test(slug)) throw new PostError(name, 'file name must be lowercase letters, digits and single hyphens, e.g. edi-204-explained.md; it becomes the post address')
   const { data, body } = split(source, name)
+  if (data.draft != null && typeof data.draft !== 'boolean') throw new PostError(name, '"draft" must be true or false')
+  if (data.draft === true) return { slug, draft: true, images: [] }
 
   const title = requiredText(data, 'title', name)
   const summary = requiredText(data, 'summary', name)
@@ -170,10 +173,6 @@ export function parsePost(source, file, { withBody = true, variants = false } = 
     images.push({ src: coverSrc, file: size.path, variants: vs })
   }
 
-  const li = data.linkedin ?? {}
-  if (typeof li !== 'object' || Array.isArray(li)) throw new PostError(name, '"linkedin" must be a set of fields (share, text)')
-  if (li.share != null && typeof li.share !== 'boolean') throw new PostError(name, '"linkedin.share" must be true or false')
-
   const words = body.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length
   const post = {
     slug,
@@ -188,7 +187,7 @@ export function parsePost(source, file, { withBody = true, variants = false } = 
     topic: optionalText(data, 'topic', name),
     cover,
     minutes: Math.max(1, Math.round(words / 220)),
-    linkedin: { share: li.share !== false, text: optionalText(li, 'text', name) },
+    draft: false,
   }
   if (withBody) post.html = unwrapFigures(renderMarkdown(renderer(name, images, variants), body))
   post.images = images
@@ -205,11 +204,12 @@ function renderMarkdown(md, body) {
   }
 }
 
-/** Every post in content/blog, newest first. Throws on the first post that is wrong. */
+/** Every published post in content/blog (drafts left out), newest first. Throws on the first post that is wrong. */
 export function readPosts({ dir = BLOG_DIR, withBody = false, variants = false } = {}) {
   if (!existsSync(dir)) return []
   return readdirSync(dir)
     .filter((f) => f.endsWith('.md'))
     .map((f) => parsePost(readFileSync(join(dir, f), 'utf8'), join(dir, f), { withBody, variants }))
+    .filter((p) => !p.draft)
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 }

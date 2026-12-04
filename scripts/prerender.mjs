@@ -1,12 +1,12 @@
 // Writes one static HTML file per route into dist/, so the site works on any static host
 // (no server rewrites needed), and search engines and link previews get real content.
-// Also writes the blog's RSS feed, the sitemap, robots.txt, 404.html and the admin dashboard (/admin/).
+// Also writes the blog's RSS feed, the sitemap, robots.txt and 404.html. The admin dashboard (/admin/)
+// is built separately by admin/vite.config.mjs.
 // SITE_URL (scripts/site-url.mjs) sets the public address used in canonical links, the sitemap, the feed and Open Graph tags.
 import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { SITE_URL } from './site-url.mjs'
-import { adminFiles } from '../admin/files.mjs'
 import { readPosts } from './blog-content.mjs'
 import { companyContent } from './company-content.mjs'
 import sharp from 'sharp'
@@ -257,12 +257,6 @@ ${paths.filter(indexable).map((p) => `  <url><loc>${abs(p)}</loc>${lastmod(p) ? 
 `
 await writeFile(join(dist, 'sitemap.xml'), sitemap)
 await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${abs('/sitemap.xml')}\n`)
-
-// The admin dashboard. Without CMS_GITHUB_REPO it explains what to set; the site itself still builds.
-const admin = adminFiles(process.env, SITE_URL)
-await mkdir(join(dist, 'admin'), { recursive: true })
-for (const [name, text] of Object.entries(admin.files)) await writeFile(join(dist, 'admin', name), text)
-if (!admin.ok) console.warn(`Admin dashboard not connected: ${admin.problems.join(' ')}`)
 
 await rm(ssrDir, { recursive: true, force: true })
 

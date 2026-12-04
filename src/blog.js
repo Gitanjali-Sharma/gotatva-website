@@ -4,8 +4,8 @@
 const metas = import.meta.glob('/content/blog/*.md', { query: '?meta', import: 'default', eager: true })
 const loaders = import.meta.glob('/content/blog/*.md', { query: '?body', import: 'default' })
 
-/** Published posts, newest first. Unpublished drafts live on review branches, so they are never here. */
-export const POSTS = Object.values(metas).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+/** Published posts, newest first. Drafts (draft: true) load as null and are left out. */
+export const POSTS = Object.values(metas).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 export const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p]))
 /** The blog appears in menus only once there is something to read. */
 export const HAS_BLOG = POSTS.length > 0

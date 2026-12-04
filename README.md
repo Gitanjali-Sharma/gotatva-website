@@ -2,8 +2,8 @@
 
 The corporate website for GoTatva: six services, the Oracle OTM practice, the GoHubX platform with
 a page for every product that has a brochure, the team, open positions, partner and customer logos,
-and a blog. Posts, team members, open positions and logos are edited in an admin dashboard at
-`/admin/`, and each published post can be shared on the GoTatva LinkedIn company page automatically.
+and a blog. Posts, team members, open positions, logos and photos are managed in the website
+dashboard at `/admin/`.
 
 ## Pages
 
@@ -36,7 +36,7 @@ and a blog. Posts, team members, open positions and logos are edited in an admin
 | `/blog/` | The newest post with its picture, then earlier posts by date |
 | `/blog/<slug>/` | One page per post. `<slug>` is the post's file name in `content/blog/` |
 | `/blog/rss.xml` | RSS feed of the latest 50 posts |
-| `/admin/` | Admin dashboard for writing and publishing posts (not linked from the site, kept out of search) |
+| `/admin/` | The website dashboard: blog posts, open positions, team, partner logos and photos (not linked from the site, kept out of search) |
 
 The header has a **Services** menu (the six services, each with one line on what it covers) and a
 **Products** menu (the GoHubX platform and the six product families), then Why GoTatva, Industries,
@@ -59,20 +59,20 @@ npm install
 npm run dev        # http://localhost:5173 while you edit
 npm run build      # writes the finished site to dist/
 npm run preview    # serves dist/ at http://localhost:4173 to check the build
-npm test           # tests for the LinkedIn publisher and the team, positions and logo checks
+npm test           # tests for the content checks and the dashboard's file writing
 ```
 
-`npm run build` runs three steps:
+`npm run build` runs four steps:
 
 1. Vite builds the browser bundle into `dist/`.
-2. Vite builds a server bundle into `dist-ssr/`.
-3. `scripts/prerender.mjs` renders every route into `dist/<path>/index.html`, writes the blog's
+2. Vite builds the website dashboard into `dist/admin/` (`admin/vite.config.mjs`).
+3. Vite builds a server bundle into `dist-ssr/`.
+4. `scripts/prerender.mjs` renders every route into `dist/<path>/index.html`, writes the blog's
    RSS feed, smaller WebP copies of blog pictures and team photos and trimmed partner logos
-   (`dist/_img/`), checks that every internal
-   link, picture and download exists, writes `404.html`, `sitemap.xml`, `robots.txt` and the admin
-   dashboard (`dist/admin/`), and deletes `dist-ssr/`.
+   (`dist/_img/`), checks that every internal link, picture and download exists, writes
+   `404.html`, `sitemap.xml` and `robots.txt`, and deletes `dist-ssr/`.
 
-Every blog post is checked while it is read. A post with a missing field, a bad date, a picture
+Every blog post is checked while it is read; drafts are skipped. A post with a missing field, a bad date, a picture
 that is not on the site or a picture without a description stops the build with the file name and
 what to fix, for example `my-post.md: "summary" is required`. The live site stays on its previous
 version until the post is fixed.
@@ -96,15 +96,15 @@ the browser.
 
 ## Settings
 
-Set these when you run `npm run build`:
+Set these when you run `npm run build` (the `CMS_` ones can also go in a `.env` file):
 
 | Variable | What it does | Default |
 | --- | --- | --- |
 | `SITE_URL` | The public address. Used in canonical links, the sitemap, `robots.txt` and link previews (Open Graph). | `https://gotatva.com` |
 | `VITE_CONTACT_ENDPOINT` | A URL that accepts the contact form as a JSON `POST`. Without it, the form opens the visitor's email app with the message filled in, addressed to the sales email. | not set |
-| `CMS_GITHUB_REPO` | The GitHub repository that holds this site, as `owner/name`. The admin dashboard saves posts there. Without it, `/admin/` explains what to set and the rest of the site builds as normal. | not set |
+| `CMS_GITHUB_REPO` | The GitHub repository that holds this site, as `owner/name`. The website dashboard saves there. Without it, `/admin/` shows what to set and the rest of the site builds as normal. | not set; the dashboard needs it |
 | `CMS_GITHUB_BRANCH` | The branch the host builds the site from. | the repository's default branch |
-| `CMS_AUTH_URL` | The address of a GitHub sign-in service for the admin dashboard, when the site is not on Netlify. See "Signing in to the admin dashboard". | not set |
+| `CMS_AUTH_URL` | The address of a GitHub sign-in service, for a "Sign in with GitHub" button on the dashboard. See "Signing in to the dashboard". | not set: sign in with a token |
 | `GOOGLE_SITE_VERIFICATION` | The code Google Search Console gives you for the "HTML tag" method (the `content` value only). Added to the home page. | not set |
 | `BING_SITE_VERIFICATION` | The code Bing Webmaster Tools gives you for the "meta tag" method (the `content` value only). Added to the home page. | not set |
 
@@ -125,9 +125,9 @@ cross-origin requests from the site's domain.
 | --- | --- |
 | Company copy, middleware list, Oracle OTM practice | `src/data/site.js`, taken from GoTatva's capability statement and OTM brochure covers |
 | The six services, managed services, Oracle applications and services, technologies, staffing skills, numbers, mission and values, locations, phone | `src/data/company.js`, taken from gotatva.com in December 2026 and rewritten in this site's style |
-| Team members (name, role, photo, bio) | `content/team/*.md`, taken from the gotatva.com "People" page. Edited in the admin dashboard |
-| Open positions | `content/jobs/*.md`, taken from the gotatva.com careers page. Edited in the admin dashboard |
-| Partner and customer logos | `content/partners.yml` and `public/uploads/partners/`, taken from the logo strip on gotatva.com. Edited in the admin dashboard |
+| Team members (name, role, photo, bio) | `content/team/*.md`, taken from the gotatva.com "People" page. Edited in the dashboard |
+| Open positions | `content/jobs/*.md`, taken from the gotatva.com careers page. Edited in the dashboard |
+| Partner and customer logos | `content/partners.yml` and `public/uploads/partners/`, taken from the logo strip on gotatva.com. Edited in the dashboard |
 | Legal name, support email, LinkedIn page, documentation address | `COMPANY` in `src/data/site.js`, taken from GT-GoHubX `documentation/brand.ts` |
 | Industries | `SEGMENTS` in `src/data/site.js`; each product shows its brochure's own "Who it is for" line |
 | Careers | `TEAMS` in `src/data/site.js`, built from the practices, middleware and platform lists |
@@ -161,31 +161,42 @@ node scripts/gen-icons.mjs
 
 An unknown icon name stops the page from rendering, so a typo shows up at build time.
 
-## Blog and admin dashboard
+## Blog posts
 
-Each post is a Markdown file in `content/blog/`, with its details at the top:
+Each post is a Markdown file in `content/blog/`, with its details at the top. The dashboard writes
+these files; this is what it writes:
 
 ```markdown
 ---
 title: How an EDI 204 tender reaches Oracle OTM
-summary: One or two sentences, shown under the title, in search results and on LinkedIn.
+summary: One or two sentences, shown under the title, in search results and in link previews.
 date: 2026-12-03
+updated: 2026-12-10               # optional; only after a meaningful change
 author: Name of the writer        # optional; without it the post is by GoTatva
-topic: EDI                        # optional; one of the topics in admin/cms-config.mjs
+topic: EDI                        # optional; the dashboard offers the site's topics
 cover: /uploads/blog/tender.jpg   # optional
 cover_alt: What the picture shows # required when there is a cover
-linkedin:
-  share: true                     # false keeps this post off LinkedIn
-  text: The LinkedIn post text    # optional; the summary is used without it
+draft: true                       # optional; a draft stays off the site, the feed and the sitemap
 ---
 
 The post, in Markdown. Use ## and ### for sections.
 ```
 
-Nobody needs to edit these files by hand: the admin dashboard at `/admin/` writes them. It is
-[Sveltia CMS](https://github.com/sveltia/sveltia-cms), a free, open-source editor that runs in the
-browser and saves each post to the site's GitHub repository. The host sees the change and rebuilds
-the site, so there is no server or database to run.
+## Website dashboard
+
+The dashboard at `/admin/` manages the site's content: blog posts, open positions, team members,
+and partner logos and photos. It is part of this project
+(`admin/`): a page that runs in the browser and saves straight to the site's GitHub repository
+through GitHub's API. Every save is a commit; the host sees it and rebuilds the site. There is no
+server or database to run.
+
+| Section | What it does |
+| --- | --- |
+| Overview | What needs attention (drafts, placeholder photos, people without a photo, files the build cannot read), buttons to start something, the latest changes, and whether the last build finished |
+| Blog posts | Write a post with a live preview in the site's own styles. Save it as a draft, publish it, move it back to drafts or delete it. A cover picture, and pictures inside the text, each with a description |
+| Open positions | Add, edit, hide or delete a position, with a live preview of its card on the careers page |
+| Team | Add, edit, hide or delete a person: role, section (leadership or team), order, photo, areas of expertise, LinkedIn profile and bio |
+| Partners | Add, edit, reorder, hide or remove partner and customer logos and the photos on the partners page, saved together |
 
 ### Set it up
 
@@ -193,61 +204,86 @@ the site, so there is no server or database to run.
 2. Connect the repository to your host (see "Host it"): build command `npm run build`, output
    folder `dist`.
 3. In the host's build settings, set `CMS_GITHUB_REPO` to the repository, for example
-   `gotatva/website`, and `SITE_URL` to the public address. Set `CMS_GITHUB_BRANCH` if the site is
-   built from a branch other than the default one.
-4. Set up sign-in (next section), then open `https://<your site>/admin/`.
+   `gotatva/website`, and `SITE_URL` to the public address. Set `CMS_GITHUB_BRANCH` only if the
+   site is built from a branch other than the repository's default branch.
+4. Rebuild, open `https://<your site>/admin/` and sign in (next section).
 
-### Signing in to the admin dashboard
+To use it on your computer, run `CMS_GITHUB_REPO=owner/name npm run dev` and open
+`http://localhost:5173/admin/`. It edits the real repository.
 
-Everyone who writes posts needs a GitHub account with write access to the repository. Choose one:
+### Signing in to the dashboard
 
-| Way to sign in | Works on | What to set up |
+Everyone who uses the dashboard needs a GitHub account with write access to the repository.
+
+**With a token** (works on any host, nothing to set up). The sign-in screen has a link that opens
+GitHub's "new fine-grained token" page with these permissions filled in. Under "Resource owner",
+choose the account or organization that owns the repository, select only this repository, and
+create the token:
+
+| Permission | Access | Why |
 | --- | --- | --- |
-| **Access token** | Any host | Each writer creates a fine-grained personal access token on GitHub (Settings > Developer settings), limited to this repository, with **Contents** and **Pull requests** set to read and write. On the dashboard, choose "Sign In Using Access Token" and paste it. Nothing to set up on the host. |
-| **GitHub button on Netlify** | Netlify | Create a GitHub OAuth app with the callback URL `https://api.netlify.com/auth/done`, and add its client ID and secret in Netlify under Access & security > OAuth. Writers then use "Sign In with GitHub". |
-| **GitHub button on any host** | Any host | Deploy the [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) (a free Cloudflare Worker), following its README, with a GitHub OAuth app. Set `CMS_AUTH_URL` to the worker's address and rebuild. |
+| Contents | Read and write | Read and save the content files and pictures |
+| Commit statuses | Read (optional) | Show whether the last site build finished |
 
-The token is the quickest way to start. The GitHub button is easier for writers once it is set up.
-Check the setup against Sveltia's own documentation if a screen differs from this description.
+Paste the token on the sign-in screen. It stays in that browser tab and is forgotten when the tab
+closes, unless "Keep me signed in on this computer" is ticked; "Sign out" forgets it. The link
+suggests a 90-day expiry; create a new token then. If the repository belongs to an organization
+that requires approval for fine-grained tokens, an owner approves it under the organization's
+Settings > Personal access tokens.
 
-### Writing and publishing
+**With a "Sign in with GitHub" button.** Set `CMS_AUTH_URL` to a GitHub sign-in service that uses
+the sign-in exchange of Decap CMS and Sveltia CMS, and rebuild. The button opens
+`<CMS_AUTH_URL>/auth?provider=github`. Two such services:
 
-The dashboard works in three stages, so a post can be reviewed before it goes out:
+- On Netlify: set `CMS_AUTH_URL` to `https://api.netlify.com`, create a GitHub OAuth app with the
+  callback URL `https://api.netlify.com/auth/done`, and add its client ID and secret in Netlify
+  under Access & security > OAuth.
+- On any host: deploy the [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth)
+  (a free Cloudflare Worker) with a GitHub OAuth app, following its README, and set `CMS_AUTH_URL`
+  to the worker's address.
 
-1. **Draft**: "New Blog post", fill in the fields and save. The draft is stored on its own branch
-   in GitHub; the site does not change.
-2. **In review**: move the post here when it is ready for someone to read.
-3. **Ready**, then **Publish**: the post is merged into the branch the site is built from. The
-   host rebuilds, the post appears on `/blog/`, and, if sharing is on, it is posted to LinkedIn
-   once its page is live.
+This sign-in asks GitHub for the `repo` scope, which reaches every repository the person can write
+to; a fine-grained token reaches only this one. Neither service was tried with this dashboard while
+it was built.
 
-Tips for writers:
+### Saving and publishing
 
-- The title is already the page's main heading. Use Heading 2 and Heading 3 for sections.
-- Cover pictures: JPG or PNG, at least 1200 × 630 pixels, under 5 MB. The cover is also the
-  picture on LinkedIn and in link previews. Write a cover description for people who cannot see it.
-- Pictures inside the post must be uploaded through the dashboard, and each needs a description
-  (alt text). A picture linked from another website stops the build, because the privacy notice
-  says the site loads nothing from other companies.
-- Set "Last updated" only after a meaningful change to a published post.
-- Editing a post after it has been shared on LinkedIn updates the site, not the LinkedIn post.
+- **Blog posts start as drafts.** "Save draft" stores the post in the repository marked
+  `draft: true`; it is not on the site, in the feed or in the sitemap. "Publish" removes the mark:
+  the post is live after the next build. "Move to drafts" takes a published post off the site.
+- **Positions, team members and partners are live after the next build** once saved. A position or
+  person can be hidden instead of deleted.
+- **Each save is one commit**, with a message such as `Website: update open position
+  "sap-abap-developer"`, so the repository's history shows who changed what, and a change can be
+  undone on GitHub by reverting its commit.
+- **Pictures** are uploaded with the save, into `public/uploads/`. Photos wider than 2400 pixels or
+  over 5 MB are made smaller in the browser first; logos are kept exactly as they are. A picture
+  that nothing uses after a save (a replaced photo, a deleted post's cover) is removed in the same
+  commit. Pictures the site's code uses directly are never removed.
+- **Delete** lists the pictures that go with the item, which are removed in the same commit.
+- **When two people edit the same file**, the second save stops with "Someone else changed ... while
+  you were editing" and nothing is overwritten; reload and make the change again. Saves to
+  different files never clash.
+- **Checks**: the dashboard checks what the build checks (required fields, picture types and sizes,
+  descriptions) and marks the fields to fix. The build stays the
+  final check.
 
-### Upgrade the dashboard
+The dashboard reloads what it shows when you come back to its tab (at most every 30 seconds).
 
-The dashboard loads one fixed Sveltia CMS release, checked with Subresource Integrity, so it only
-changes when you change it. To move to a newer release, run:
+### Working on the dashboard
 
-```bash
-npm run admin:hash -- 5.3.0
-```
-
-and copy the two lines it prints into `SVELTIA` in `admin/files.mjs`. Field names and hints are in
-`admin/cms-config.mjs`; `npm run dev` serves the dashboard at `http://localhost:5173/admin/`.
+`admin/` holds it: `index.html`; `src/` with `App.jsx`, one file per section in `views/`,
+`lib/content.js` (reads, checks and writes the content files) and `lib/github.js` (talks to
+GitHub); `settings.mjs` (the `CMS_*` settings) and `vite.config.mjs`. `npm test` runs
+`admin/content.test.mjs`, which passes every content file through the dashboard's reading and
+writing and checks the result with the build's own parsers. When a rule changes in
+`scripts/blog-content.mjs` or `scripts/company-content.mjs`, change the matching check in
+`admin/src/lib/content.js`.
 
 ## Team, open positions and logos
 
-These are content files, like blog posts, and the admin dashboard edits them in the same way
-(draft, review, publish). Each has its own collection in the dashboard.
+These are content files too, edited in the dashboard's Team, Open positions and Partners sections.
+A saved change is live after the next build; there is no draft stage for them.
 
 **Team** (`content/team/<slug>.md`, one file per person; the file name becomes the page address):
 
@@ -280,8 +316,7 @@ the person's profile. Take it from the bio, so it never claims more than the bio
 
 **Open positions** (`content/jobs/<slug>.md`): `title`, `location`, `order`, `show`, and the
 requirements as a Markdown list in the body (optional). Each position appears on `/careers/` with an
-"Apply" link that opens the contact form on that role. The number of open roles on the team and
-careers pages is counted from these files.
+"Apply" link that opens the contact form on that role. The number of open roles on the team and careers pages is counted from these files.
 
 **Partner and customer logos** (`content/partners.yml`, one list): each entry has `name`, `logo`
 (PNG, JPG or WebP uploaded to `public/uploads/partners/`), `show`, and an optional `website`
@@ -290,7 +325,7 @@ careers pages is counted from these files.
 area, so square marks and wide wordmarks look balanced; a logo with a lot of empty space or a
 coloured background still needs a cleaner file.
 
-**Partner photos** (`photos` in `content/partners.yml`, "Partner photos" in the dashboard): each entry
+**Partner photos** (`photos` in `content/partners.yml`, Photos in the dashboard's Partners section): each entry
 has `image` (landscape PNG, JPG or WebP, at least 840 pixels wide, uploaded to
 `public/uploads/partners/photos/`), `alt` (what the photo shows, for people who cannot see it),
 `show`, and an optional `caption` shown under the photo. They scroll across the partners page in
@@ -307,75 +342,6 @@ The build stops with the file and field named when something is missing or wrong
 a group other than leadership or team, a photo or logo that is not uploaded to the site, a website
 that is not https, a logo listed twice, a partner photo that is too small, portrait or has no
 description. `npm test` checks these rules and the current content.
-
-## Sharing posts on LinkedIn
-
-The GitHub Action in `.github/workflows/linkedin.yml` posts each newly published blog post on the
-GoTatva LinkedIn company page, as the company. It works with any host:
-
-1. It runs when a post reaches the branch the site is built from.
-2. It waits until the post's page is live on `SITE_URL`, up to `LIVE_CHECK_TIMEOUT_SECONDS`, so
-   LinkedIn never links to a page that is not there yet.
-3. It uploads the cover picture, then creates the LinkedIn post: the post text (or the summary),
-   with a link card showing the title, summary and cover.
-4. It records the LinkedIn post id in `content/linkedin-shared.json` and commits that file. A post
-   in that file is never posted again. Delete its entry to post it again.
-
-Posts with "Share on the GoTatva LinkedIn page when published" turned off are skipped.
-
-### Set it up
-
-LinkedIn has to approve this before it can work:
-
-1. **Create a LinkedIn app** in the [LinkedIn Developer Portal](https://developer.linkedin.com/),
-   linked to the GoTatva company page. A page admin confirms the link.
-2. **Request the Community Management API** on the app's Products tab. This gives the
-   `w_organization_social` permission, which posting as the company needs. LinkedIn reviews the
-   request; it can take time and LinkedIn can refuse it.
-3. **Create an access token** with the `w_organization_social` scope, signed in as an admin of the
-   company page (the Developer Portal has a token generator). Access tokens last 60 days. If
-   LinkedIn approves your app for refresh tokens, use those instead: they last a year and the
-   Action renews the access token each run.
-4. **Find the organization ID**: the number in the address of the page's admin view,
-   `linkedin.com/company/<number>/admin/`.
-5. **Choose an API version**: an active version from LinkedIn's API versioning page, as `YYYYMM`.
-   LinkedIn supports each version for at least a year, so update it once a year.
-6. **Add the settings to GitHub**, under the repository's Settings > Secrets and variables > Actions.
-   Nothing has a default; a missing setting stops the run and names it.
-
-| Name | Kind | Value |
-| --- | --- | --- |
-| `SITE_URL` | Variable | The public address, for example `https://gotatva.com` (no path) |
-| `LINKEDIN_ORGANIZATION_ID` | Variable | The number from step 4 |
-| `LINKEDIN_API_VERSION` | Variable | The version from step 5, for example `202611` |
-| `LIVE_CHECK_TIMEOUT_SECONDS` | Variable | How long to wait for the host to deploy a new post, for example `900`. Keep it under 1500: the Action stops after 30 minutes. |
-| `LINKEDIN_ACCESS_TOKEN` | Secret | The token from step 3 |
-| `LINKEDIN_REFRESH_TOKEN`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | Secrets | Instead of the access token, when you have a refresh token. Set all three. |
-
-### First run
-
-Run the Action by hand from the repository's Actions tab ("Share new blog posts on LinkedIn" > Run
-workflow) and choose a mode:
-
-- **mark-existing**: records every current post as done without posting it. Use this once if some
-  posts were shared on LinkedIn by hand already.
-- **dry-run**: checks the settings and the site, and lists what would be posted. Sends nothing to
-  LinkedIn. Run this first.
-- **share**: what runs automatically after each publish.
-
-The LinkedIn API details in `scripts/linkedin.mjs` (endpoints, headers, the picture upload and the
-text escaping) follow LinkedIn's documentation as quoted in search results; the documentation site
-itself could not be opened while this was built. The tests in `scripts/linkedin.test.mjs` check
-the script against that description, not against LinkedIn. Do a dry run, then publish one post and
-check it on the company page before relying on it.
-
-### When a run fails
-
-The run log says which post failed and why, with what to do: an expired token (401), a missing
-permission or a person who is not a page admin (403), an API version that is no longer active, or
-too many requests (429). Posts that went out before the failure are recorded. Fix the problem,
-then run the Action again with **share**; the failed post is posted then. If the page was not live
-in time, raise `LIVE_CHECK_TIMEOUT_SECONDS` and run it again.
 
 ## Before launch: review the policy pages
 
@@ -394,9 +360,10 @@ actually does, but they are not legal advice. Have them approved before launch:
   changes, and update `LEGAL_UPDATED` in `src/data/site.js` when any of the three pages changes.
 - **Links**: the LinkedIn page and docs.gohubx.cloud come from the GoHubX brand file. Open both
   once to confirm they are live.
-- **Admin dashboard**: only writers use `/admin/`. It loads Sveltia CMS from unpkg.com and talks to
-  GitHub (and to Netlify or your sign-in worker when signing in). The public pages, blog included,
-  still load nothing from other companies. The "Share on LinkedIn" button on posts is a plain link.
+- **Website dashboard**: only the people who manage the site use `/admin/`. It is built with the
+  site and loads nothing from other companies; it talks to GitHub's API, and to the sign-in service
+  when "Sign in with GitHub" is set up. The public pages, blog included, load nothing from other
+  companies. The "Share on LinkedIn" button on posts is a plain link.
 
 ## Before launch: confirm the content taken from gotatva.com
 
@@ -460,15 +427,11 @@ content/blog/           blog posts, one Markdown file each
 content/team/           team members, one Markdown file each
 content/jobs/           open positions, one Markdown file each
 content/partners.yml    partner and customer logos, in the order shown
-content/linkedin-shared.json  posts already shared on LinkedIn (written by the GitHub Action)
-admin/                  the admin dashboard: page, settings (cms-config.mjs) and preview styles
-scripts/prerender.mjs   writes one HTML file per route, 404.html, sitemap.xml, robots.txt, RSS, admin
+admin/                  the website dashboard (React): src/ (app, views, lib), settings.mjs, vite.config.mjs, content.test.mjs
+scripts/prerender.mjs   writes one HTML file per route, 404.html, sitemap.xml, robots.txt, RSS
 scripts/blog-content.mjs reads and checks blog posts, turns Markdown into HTML
 scripts/company-content.mjs reads and checks team, positions and logos (company-content.test.mjs tests it)
-scripts/linkedin.mjs    shares new posts on LinkedIn (linkedin-publish.mjs runs it, linkedin.test.mjs tests it)
-scripts/admin-hash.mjs  prints the integrity line for a new Sveltia CMS release
 scripts/gen-icons.mjs   writes src/components/icons.js
-.github/workflows/      linkedin.yml, the GitHub Action that runs the LinkedIn sharing
 src/blog.js             the list of posts, and loading each post's text
 src/company.js          team members, open positions and logos, from the content files
 src/routes.js           every route with its title and description (titles of 60 characters or fewer)

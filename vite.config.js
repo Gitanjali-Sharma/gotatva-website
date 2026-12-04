@@ -1,10 +1,10 @@
 import { readdirSync, statSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { parsePost } from './scripts/blog-content.mjs'
 import { companyContent, TEAM_DIR, JOBS_DIR, PARTNERS_FILE } from './scripts/company-content.mjs'
-import { adminFiles } from './admin/files.mjs'
+import { adminSettingsPlugin } from './admin/settings.mjs'
 import { SITE_URL } from './scripts/site-url.mjs'
 
 // Sizes of the brochure PDFs, shown next to each download link.
@@ -33,6 +33,8 @@ function blog() {
       this.addWatchFile(file)
       // Resized WebP copies only in the production build, where scripts/prerender.mjs writes them.
       const { html, images, ...meta } = parsePost(await readFile(file, 'utf8'), file, { variants: build })
+      // A draft is not on the site yet; src/blog.js leaves it out.
+      if (meta.draft) return 'export default null'
       if (want.has('body')) return `export default ${JSON.stringify(html)}`
       if (meta.cover) {
         this.addWatchFile(meta.cover.file)
@@ -80,27 +82,10 @@ function company() {
   }
 }
 
-/** Serves the admin dashboard at /admin/ during `npm run dev`; the build writes the same files to dist/admin/. */
-function adminDev() {
-  return {
-    name: 'gotatva-admin-dev',
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const path = (req.url || '').split('?')[0]
-        if (!path.startsWith('/admin')) return next()
-        const name = path === '/admin' || path === '/admin/' ? 'index.html' : path.slice('/admin/'.length)
-        const { files } = adminFiles(process.env, `http://localhost:${server.config.server.port || 5173}`)
-        if (!files[name]) return next()
-        const type = { html: 'text/html', yml: 'application/yaml', css: 'text/css' }[name.split('.').pop()]
-        res.setHeader('Content-Type', `${type}; charset=utf-8`)
-        res.end(files[name])
-      })
-    },
-  }
-}
-
-export default defineConfig({
-  plugins: [blog(), company(), adminDev(), react()],
+// `npm run dev` also serves the admin dashboard (admin/index.html) at /admin/. The production build
+// of the dashboard is a separate step: admin/vite.config.mjs.
+export default defineConfig(({ mode }) => ({
+  plugins: [blog(), company(), adminSettingsPlugin({ ...loadEnv(mode, process.cwd(), 'CMS_'), ...process.env }), react()],
   define: {
     // Fixed at build time so the server-rendered HTML and the browser agree on the footer year.
     __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
@@ -112,4 +97,4 @@ export default defineConfig({
     target: 'es2022',
     cssCodeSplit: false,
   },
-})
+}))
