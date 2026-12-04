@@ -1,0 +1,36 @@
+# Partners and customers shown on the home, company and partners pages, in this order. Edited in the admin
+# dashboard (/admin/) under "Partners and customers". Taken from the "Our Partners & Customers" strip
+# on gotatva.com. Show a company's logo only with its permission.
+partners:
+  - { name: Accelalpha, logo: /uploads/partners/accelalpha.png, show: true }
+  - { name: Tri-Med, logo: /uploads/partners/tri-med.jpg, show: true }
+  - { name: Ruan, logo: /uploads/partners/ruan.jpg, show: true }
+  - { name: Oracle, logo: /uploads/partners/oracle.png, show: true }
+  - { name: Justransform, logo: /uploads/partners/justransform.png, show: true }
+  - { name: CloudLeap, logo: /uploads/partners/cloudleap.png, show: true }
+  - { name: ShipmentX, logo: /uploads/partners/shipmentx.jpg, show: true }
+  - { name: ASR, logo: /uploads/partners/asr.jpg, show: true }
+  - { name: Flo, logo: /uploads/partners/flo.jpg, show: true }
+  - { name: Gaea, logo: /uploads/partners/gaea.png, show: true }
+  - { name: Vinitri, logo: /uploads/partners/vinitri.jpg, show: true }
+  - { name: Tech Mahindra, logo: /uploads/partners/tech-mahindra.jpg, show: true }
+  - { name: KSAP, logo: /uploads/partners/ksap.jpg, show: true }
+  - { name: VPS Softtech, logo: /uploads/partners/vps-softtech.jpg, show: true }
+  - { name: Genpak, logo: /uploads/partners/genpak.jpg, show: true }
+  - { name: Brompton, logo: /uploads/partners/brompton.png, show: true }
+  - { name: Center Stage, logo: /uploads/partners/center-stage.png, show: true }
+  - { name: Digitalflake, logo: /uploads/partners/digitalflake.jpg, show: true }
+  - { name: Smartlinks, logo: /uploads/partners/smartlinks.png, show: true }
+  - { name: Octopi Labs, logo: /uploads/partners/octopi-labs.jpg, show: true }
+
+# Photos in the scrolling strip on /company/partners/, in this order. These six are placeholders:
+# replace each image with a real photo from a partner meeting, event or project (landscape, at least
+# 840 pixels wide), write what it shows in "alt", and add a caption if you want one under the photo.
+# Set show: false on any placeholder you have not replaced before launch.
+photos:
+  - { image: /uploads/partners/photos/placeholder-1.jpg, alt: "Placeholder photo 1", show: true }
+  - { image: /uploads/partners/photos/placeholder-2.jpg, alt: "Placeholder photo 2", show: true }
+  - { image: /uploads/partners/photos/placeholder-3.jpg, alt: "Placeholder photo 3", show: true }
+  - { image: /uploads/partners/photos/placeholder-4.jpg, alt: "Placeholder photo 4", show: true }
+  - { image: /uploads/partners/photos/placeholder-5.jpg, alt: "Placeholder photo 5", show: true }
+  - { image: /uploads/partners/photos/placeholder-6.jpg, alt: "Placeholder photo 6", show: true }

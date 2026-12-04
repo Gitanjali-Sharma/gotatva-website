@@ -1,0 +1,2435 @@
+{
+ "generatedFrom": "GT-GoHubX scripts/brochures/content.mjs and src/config/productCatalogue.js",
+ "contact": {
+  "email": "sales@gotatva.com",
+  "web": [
+   "https://gohubx.cloud",
+   "https://gotatva.com"
+  ]
+ },
+ "sources": [
+  "GoLogix",
+  "Oracle OTM",
+  "SAP TM",
+  "Blue Yonder",
+  "Your ERP"
+ ],
+ "platform": {
+  "layers": [
+   {
+    "name": "Products",
+    "items": [
+     "GoLogix",
+     "GoParcel",
+     "GoSettle",
+     "GoDispatch",
+     "GoYMS",
+     "GoVisibility",
+     "GoControl",
+     "GoTariff",
+     "GoBeyond-OTM"
+    ]
+   },
+   {
+    "name": "Intelligence",
+    "items": [
+     "GoAI assistant",
+     "Agents",
+     "Document capture",
+     "GoIQ insights"
+    ]
+   },
+   {
+    "name": "Connect",
+    "items": [
+     "GoFlow",
+     "GoConnect",
+     "GoEDI",
+     "GoOnboard",
+     "GoStore"
+    ]
+   },
+   {
+    "name": "Platform",
+    "items": [
+     "GoMonitor",
+     "GoAdmin",
+     "GoTrustShield",
+     "GoStudio",
+     "GoRelease",
+     "GoAssured"
+    ]
+   }
+  ],
+  "modules": [
+   {
+    "icon": "workflow",
+    "name": "GoFlow",
+    "line": "Integrations, workflows and mappings.",
+    "text": "Routes, maps and schedules built visually; one canonical message per interface, so each system is mapped once."
+   },
+   {
+    "icon": "plug",
+    "name": "GoConnect",
+    "line": "Plug & play connectors.",
+    "text": "200+ pre-built connections to carriers, ERPs and Oracle OTM, with ready packs for SAP TM and Blue Yonder."
+   },
+   {
+    "icon": "file-code",
+    "name": "GoEDI",
+    "line": "EDI without a middleware project.",
+    "text": "EDI 204, 210, 214, 856 and more translated and exchanged over AS2, SFTP or API."
+   },
+   {
+    "icon": "activity",
+    "name": "GoMonitor",
+    "line": "Did it go through?",
+    "text": "Every transmission, transaction and alert in one place, with message replay."
+   },
+   {
+    "icon": "shield-check",
+    "name": "GoTrustShield",
+    "line": "Security and compliance in one place.",
+    "text": "SSO, tenant isolation, encryption, a Secret Vault and an audit trail of every change."
+   },
+   {
+    "icon": "blocks",
+    "name": "GoStudio",
+    "line": "Build without code.",
+    "text": "Screens, forms and business logic configured, not programmed."
+   }
+  ]
+ },
+ "products": [
+  {
+   "id": "gologix",
+   "group": "logistics",
+   "family": "Logistics execution",
+   "name": "GoLogix",
+   "tagline": "From Order to Delivery to Settlement.",
+   "headline": "One platform for your entire logistics lifecycle.",
+   "intro": "GoLogix, the End-to-End Logistics Execution Platform, connects order orchestration, pack and ship, transportation management, multi-carrier shipping, trade documents and freight audit. Orders flow in from the ERP, ship with the right carrier at the right rate, carry the right paperwork and come back as audited freight cost and a ship confirm.",
+   "features": [
+    {
+     "icon": "clipboard-list",
+     "title": "Order orchestration",
+     "text": "Orders from the ERP become the right shipments, split or combined as needed, with priority and need-by dates."
+    },
+    {
+     "icon": "package",
+     "title": "Pack and ship",
+     "text": "Staging, daily ship list and a pack station with carton labels and packing lists in 4 languages."
+    },
+    {
+     "icon": "route",
+     "title": "Routing guide",
+     "text": "Automated load tendering: the preferred carrier is offered the load first, the next one if they decline."
+    },
+    {
+     "icon": "badge-dollar-sign",
+     "title": "Rate shopping",
+     "text": "Every carrier’s price and transit time for this shipment, side by side, in one call."
+    },
+    {
+     "icon": "file-text",
+     "title": "Trade documents",
+     "text": "Commercial invoice, packing list and country documents built from the order, checked before the label."
+    },
+    {
+     "icon": "receipt",
+     "title": "Freight audit",
+     "text": "Carrier invoices checked against what you agreed, then ship confirm back to the ERP."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "download",
+     "title": "Order in",
+     "text": "From your ERP, with retry"
+    },
+    {
+     "icon": "package",
+     "title": "Pack",
+     "text": "Stage, pack, label"
+    },
+    {
+     "icon": "truck",
+     "title": "Ship",
+     "text": "Best carrier and rate"
+    },
+    {
+     "icon": "map-pin",
+     "title": "Deliver",
+     "text": "Track to POD"
+    },
+    {
+     "icon": "receipt",
+     "title": "Settle",
+     "text": "Audit and bill freight"
+    }
+   ],
+   "facts": [
+    {
+     "value": "6",
+     "label": "capability areas in one system"
+    },
+    {
+     "value": "29",
+     "label": "carriers in the catalogue"
+    },
+    {
+     "value": "3",
+     "label": "parcel carriers live: UPS, FedEx, DHL Express"
+    }
+   ],
+   "audience": "Enterprise shippers and manufacturers that ship from several sites and want one system of record instead of a TMS, a parcel tool and a spreadsheet stitched together.",
+   "mock": {
+    "kind": "table",
+    "title": "Shipments",
+    "cols": [
+     "Shipment",
+     "Route",
+     "Carrier",
+     "Status"
+    ],
+    "rows": [
+     [
+      "SHP-10234",
+      "Chicago → Atlanta",
+      "UPS Ground",
+      "In transit"
+     ],
+     [
+      "SHP-10235",
+      "Rotterdam → Leeds",
+      "DHL Express",
+      "Packed"
+     ],
+     [
+      "SHP-10236",
+      "Dallas → Monterrey",
+      "LTL · 2 stops",
+      "Tendered"
+     ],
+     [
+      "SHP-10237",
+      "Shanghai → Hamburg",
+      "Ocean · FCL",
+      "Booked"
+     ],
+     [
+      "SHP-10238",
+      "Pune → Chennai",
+      "FTL",
+      "Delivered"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "goparcel",
+   "group": "logistics",
+   "family": "Multi-carrier parcel",
+   "name": "GoParcel",
+   "tagline": "Every parcel carrier through one integration.",
+   "headline": "Ship with any parcel carrier from one screen.",
+   "intro": "GoParcel is multi-carrier parcel shipping: compare rates, buy the label, print it as PDF or ZPL, void or reprint it, track it, and close the day with each carrier account. One integration replaces a portal per carrier.",
+   "features": [
+    {
+     "icon": "scale",
+     "title": "Rate comparison",
+     "text": "Price and delivery date for every service you hold, before you buy the label."
+    },
+    {
+     "icon": "printer",
+     "title": "Labels your way",
+     "text": "PDF for office printers, ZPL for thermal printers, reprint and void in one click."
+    },
+    {
+     "icon": "radar",
+     "title": "Tracking",
+     "text": "Carrier events on the shipment, with exceptions raised before the customer calls."
+    },
+    {
+     "icon": "calendar-check",
+     "title": "End-of-day close",
+     "text": "An end-of-day manifest per carrier account, so pickups and invoices line up."
+    },
+    {
+     "icon": "globe",
+     "title": "International ready",
+     "text": "Commercial invoice and customs data travel with the label request."
+    },
+    {
+     "icon": "shield-check",
+     "title": "Credentials vaulted",
+     "text": "Carrier account keys sit in the Secret Vault, never shown again after saving."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "package",
+     "title": "Package",
+     "text": "Weights and sizes"
+    },
+    {
+     "icon": "scale",
+     "title": "Compare",
+     "text": "Every service, one call"
+    },
+    {
+     "icon": "printer",
+     "title": "Label",
+     "text": "PDF or ZPL"
+    },
+    {
+     "icon": "radar",
+     "title": "Track",
+     "text": "Events and alerts"
+    },
+    {
+     "icon": "calendar-check",
+     "title": "Close",
+     "text": "End-of-day manifest"
+    }
+   ],
+   "facts": [
+    {
+     "value": "3",
+     "label": "carriers live: UPS, FedEx, DHL Express"
+    },
+    {
+     "value": "29",
+     "label": "carriers in the catalogue"
+    },
+    {
+     "value": "1",
+     "label": "integration for all of them"
+    }
+   ],
+   "audience": "Shipping desks and e-commerce teams printing labels for more than one parcel carrier.",
+   "mock": {
+    "kind": "rates",
+    "title": "Rate shop · 3 cartons · 18.4 kg",
+    "rows": [
+     [
+      "UPS",
+      "Ground",
+      "2 days",
+      "$38.20",
+      true
+     ],
+     [
+      "FedEx",
+      "Express Saver",
+      "3 days",
+      "$41.75",
+      false
+     ],
+     [
+      "DHL Express",
+      "Worldwide",
+      "1 day",
+      "$64.10",
+      false
+     ],
+     [
+      "UPS",
+      "Next Day Air",
+      "1 day",
+      "$92.40",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gosettle",
+   "group": "logistics",
+   "family": "Freight audit and settlement",
+   "name": "GoSettle",
+   "tagline": "Pay what you agreed.",
+   "headline": "Every carrier invoice checked before it is paid.",
+   "intro": "GoSettle is freight audit and settlement: each carrier invoice is matched to the shipment and the contract rate, differences are raised as disputes, and damaged or lost freight becomes a claim. Freight you charge on to customers is billed and rebilled from the same record.",
+   "features": [
+    {
+     "icon": "search-check",
+     "title": "Invoice audit",
+     "text": "Line by line against the contract rate, accessorials and the shipment that actually moved."
+    },
+    {
+     "icon": "message-square-warning",
+     "title": "Disputes",
+     "text": "A difference becomes a dispute with the evidence attached, tracked to the credit note."
+    },
+    {
+     "icon": "shield-alert",
+     "title": "Freight claims",
+     "text": "Damage and loss claims with documents, amounts and status in one place."
+    },
+    {
+     "icon": "repeat",
+     "title": "Customer billing and rebill",
+     "text": "Freight terms carried through to the customer invoice, rebilled when charges change."
+    },
+    {
+     "icon": "chart-pie",
+     "title": "Freight spend",
+     "text": "Freight ratio and cost-to-serve by order, customer, lane and site."
+    },
+    {
+     "icon": "link",
+     "title": "Any source",
+     "text": "Shipments from GoLogix, Oracle OTM, SAP TM or Blue Yonder, keyed by their own ids."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "inbox",
+     "title": "Invoice in",
+     "text": "EDI 210, PDF or upload"
+    },
+    {
+     "icon": "git-compare",
+     "title": "Match",
+     "text": "Shipment and contract"
+    },
+    {
+     "icon": "search-check",
+     "title": "Audit",
+     "text": "Every line checked"
+    },
+    {
+     "icon": "message-square-warning",
+     "title": "Dispute",
+     "text": "Only the differences"
+    },
+    {
+     "icon": "circle-check",
+     "title": "Approve",
+     "text": "Pay what you agreed"
+    }
+   ],
+   "facts": [
+    {
+     "value": "1",
+     "label": "record from invoice to credit note"
+    },
+    {
+     "value": "4",
+     "label": "source systems: GoLogix, OTM, SAP TM, Blue Yonder"
+    },
+    {
+     "value": "100%",
+     "label": "of invoice lines checked, not a sample"
+    }
+   ],
+   "audience": "Finance and freight audit teams that pay many carriers and want to stop paying for what was not agreed.",
+   "mock": {
+    "kind": "audit",
+    "title": "Invoice INV-88412 · Carrier: LTL Express",
+    "rows": [
+     [
+      "Line haul",
+      "$1,240.00",
+      "$1,240.00",
+      "ok"
+     ],
+     [
+      "Fuel surcharge",
+      "$186.00",
+      "$161.20",
+      "diff"
+     ],
+     [
+      "Liftgate",
+      "$75.00",
+      "$75.00",
+      "ok"
+     ],
+     [
+      "Residential",
+      "$95.00",
+      "—",
+      "diff"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gofuel",
+   "group": "logistics",
+   "family": "Fuel prices and surcharges",
+   "name": "GoFuel",
+   "tagline": "Fuel prices you can trust, and surcharges that follow them.",
+   "headline": "Fuel surcharges on prices you can trust.",
+   "intro": "GoFuel follows the public diesel prices for the US, Canada, the EU and India every day, checks each new price before anyone uses it, and keeps every version. Surcharge programs turn the price into each carrier's fuel charge, and GoSettle audits invoices with the same numbers. It works on its own, beside OTM, or with GoLogix and GoSettle.",
+   "features": [
+    {
+     "icon": "fuel",
+     "title": "Public indexes",
+     "text": "US EIA by region, Statistics Canada by city, the EU Weekly Oil Bulletin and India PPAC, pulled every day."
+    },
+    {
+     "icon": "shield-check",
+     "title": "Checked prices",
+     "text": "A big move or a typed price waits for a second person before programs use it."
+    },
+    {
+     "icon": "rotate-ccw-clock",
+     "title": "Every version kept",
+     "text": "A corrected price is a new version; the one used for any invoice can always be shown."
+    },
+    {
+     "icon": "percent",
+     "title": "Surcharge programs",
+     "text": "Brackets per carrier and mode, percent or per mile or km, with a lag and a generator."
+    },
+    {
+     "icon": "map-pinned",
+     "title": "Geography rules",
+     "text": "The shipment's origin picks the regional index, state before country."
+    },
+    {
+     "icon": "calculator",
+     "title": "Try it on a load",
+     "text": "The same answer the freight audit gets, with the price and bracket behind it."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "cloud-download",
+     "title": "Pull",
+     "text": "Public prices"
+    },
+    {
+     "icon": "shield-check",
+     "title": "Check",
+     "text": "Big moves held"
+    },
+    {
+     "icon": "percent",
+     "title": "Program",
+     "text": "Carrier brackets"
+    },
+    {
+     "icon": "calculator",
+     "title": "Price",
+     "text": "Each load"
+    },
+    {
+     "icon": "file-check",
+     "title": "Audit",
+     "text": "Each invoice"
+    }
+   ],
+   "facts": [
+    {
+     "value": "4",
+     "label": "public sources"
+    },
+    {
+     "value": "50+",
+     "label": "regional diesel indexes"
+    },
+    {
+     "value": "Every",
+     "label": "price version kept"
+    }
+   ],
+   "audience": "Shippers, 3PLs and carriers who charge or pay fuel surcharges.",
+   "mock": {
+    "kind": "kpi",
+    "title": "US diesel · week of 26 Oct",
+    "kpis": [
+     [
+      "Index",
+      "$4.15/gal"
+     ],
+     [
+      "Change",
+      "+1.8%"
+     ],
+     [
+      "Surcharge",
+      "22%"
+     ]
+    ],
+    "bars": [
+     38,
+     41,
+     40,
+     44,
+     47,
+     46,
+     50
+    ]
+   }
+  },
+  {
+   "id": "godispatch",
+   "group": "logistics",
+   "family": "Carrier operations",
+   "name": "GoDispatch",
+   "tagline": "A small carrier's own TMS.",
+   "headline": "Run your trucks, drivers and loads from one board.",
+   "intro": "GoDispatch gives a carrier the dispatch board, driver and truck records, appointments, tracking and invoices it needs, without enterprise software. Loads come in from shippers on GoLogix, Oracle OTM, SAP TM or Blue Yonder, or are keyed in by your own team.",
+   "features": [
+    {
+     "icon": "layout-dashboard",
+     "title": "Dispatch board",
+     "text": "Every load by status: to plan, assigned, on the road, delivered."
+    },
+    {
+     "icon": "id-card",
+     "title": "Drivers and trucks",
+     "text": "Licences, equipment and availability in one record each."
+    },
+    {
+     "icon": "calendar-clock",
+     "title": "Appointments",
+     "text": "Booking links let shippers and receivers pick a slot themselves."
+    },
+    {
+     "icon": "map-pin",
+     "title": "Tracking",
+     "text": "Status and position updates sent back to the shipper."
+    },
+    {
+     "icon": "receipt",
+     "title": "Invoices",
+     "text": "Freight invoices raised from the delivered load, with proof of delivery."
+    },
+    {
+     "icon": "handshake",
+     "title": "Tender response",
+     "text": "Accept or decline a load tender (EDI 204 and 990) from the board."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "inbox",
+     "title": "Load in",
+     "text": "Tender or manual"
+    },
+    {
+     "icon": "user-check",
+     "title": "Assign",
+     "text": "Driver and truck"
+    },
+    {
+     "icon": "truck",
+     "title": "Run",
+     "text": "Track every stop"
+    },
+    {
+     "icon": "clipboard-check",
+     "title": "Deliver",
+     "text": "POD captured"
+    },
+    {
+     "icon": "receipt",
+     "title": "Invoice",
+     "text": "Bill the shipper"
+    }
+   ],
+   "facts": [
+    {
+     "value": "1",
+     "label": "board for every load"
+    },
+    {
+     "value": "0",
+     "label": "separate tools for drivers, trucks and invoices"
+    },
+    {
+     "value": "Any",
+     "label": "shipper system: GoLogix, OTM, SAP TM, Blue Yonder"
+    }
+   ],
+   "audience": "Small and mid-sized carriers and fleets that run on phone calls and spreadsheets today.",
+   "mock": {
+    "kind": "board",
+    "title": "Dispatch board",
+    "columns": [
+     {
+      "name": "To plan",
+      "cards": [
+       "LD-501 · Dallas → Houston",
+       "LD-502 · Austin → El Paso"
+      ]
+     },
+     {
+      "name": "Assigned",
+      "cards": [
+       "LD-497 · R. Patel · TRK-12"
+      ]
+     },
+     {
+      "name": "On the road",
+      "cards": [
+       "LD-490 · Stop 2 of 3",
+       "LD-493 · ETA 14:20"
+      ]
+     },
+     {
+      "name": "Delivered",
+      "cards": [
+       "LD-486 · POD ✓"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "goyms",
+   "group": "logistics",
+   "family": "Yard management",
+   "name": "GoYMS",
+   "tagline": "Every trailer and dock in one view.",
+   "headline": "Know what is in your yard, and what moves next.",
+   "intro": "GoYMS is yard management: appointments, gate check-in and check-out, a live map of every trailer, yard moves for the jockey, dock door scheduling, inspections and detention evidence. Drivers check in themselves with a QR code, and carriers book their own door slot.",
+   "features": [
+    {
+     "icon": "door-open",
+     "title": "Gate desk",
+     "text": "Check-in and check-out in seconds, or driver self check-in with a QR code."
+    },
+    {
+     "icon": "map",
+     "title": "Live yard",
+     "text": "Every trailer and container on a map of your site, with how long it has waited."
+    },
+    {
+     "icon": "move",
+     "title": "Yard moves",
+     "text": "Moves sent to the jockey’s queue and confirmed on completion."
+    },
+    {
+     "icon": "warehouse",
+     "title": "Door board and slots",
+     "text": "Dock appointments by door, with slot rules and a booking link for carriers."
+    },
+    {
+     "icon": "clipboard-check",
+     "title": "Inspections",
+     "text": "Trailer inspections and yard checks with templates and photos."
+    },
+    {
+     "icon": "timer",
+     "title": "Detention evidence",
+     "text": "Time stamps from gate to door to gate, ready for a detention dispute."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "calendar-clock",
+     "title": "Book",
+     "text": "Carrier picks a slot"
+    },
+    {
+     "icon": "qr-code",
+     "title": "Check in",
+     "text": "Gate or QR code"
+    },
+    {
+     "icon": "move",
+     "title": "Move",
+     "text": "Jockey queue"
+    },
+    {
+     "icon": "warehouse",
+     "title": "Dock",
+     "text": "Load or unload"
+    },
+    {
+     "icon": "log-out",
+     "title": "Check out",
+     "text": "Times recorded"
+    }
+   ],
+   "facts": [
+    {
+     "value": "1",
+     "label": "map for every trailer and door"
+    },
+    {
+     "value": "QR",
+     "label": "driver self check-in"
+    },
+    {
+     "value": "4",
+     "label": "agent modes, from off to automatic"
+    }
+   ],
+   "audience": "Distribution centres, plants and cross-docks with more trailers than doors.",
+   "mock": {
+    "kind": "yard",
+    "title": "Live yard · North DC"
+   }
+  },
+  {
+   "id": "govisibility",
+   "group": "logistics",
+   "family": "Shipment visibility",
+   "name": "GoVisibility",
+   "tagline": "Know where every shipment is.",
+   "headline": "Every shipment, container and ETA in one view.",
+   "intro": "GoVisibility brings milestone tracking from carriers, ocean lines, telematics and your own systems into one place. It works on its own: it reads Oracle OTM directly, accepts posts from SAP TM, Blue Yonder or GoLogix, and gives your customers a secure link to their own shipments inside your apps.",
+   "features": [
+    {
+     "icon": "radar",
+     "title": "Milestone tracking",
+     "text": "Carrier, telematics and ocean events on one timeline per shipment."
+    },
+    {
+     "icon": "ship",
+     "title": "Ocean",
+     "text": "Container events, vessel position, demurrage and detention clocks."
+    },
+    {
+     "icon": "clock",
+     "title": "Own ETA with reasons",
+     "text": "An ETA that says why it moved, and how reliable each lane has been."
+    },
+    {
+     "icon": "triangle-alert",
+     "title": "Exceptions and actions",
+     "text": "Late, stuck or missing events raised with the next action to take."
+    },
+    {
+     "icon": "search",
+     "title": "Search by PO or SKU",
+     "text": "Find shipments by order, purchase order or item, not only by tracking number."
+    },
+    {
+     "icon": "link",
+     "title": "Embed in your apps",
+     "text": "A signed, short-lived link opens the dashboard inside your customer portal."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "plug",
+     "title": "Connect",
+     "text": "OTM, ERP, carriers"
+    },
+    {
+     "icon": "radar",
+     "title": "Collect",
+     "text": "Events and positions"
+    },
+    {
+     "icon": "clock",
+     "title": "Predict",
+     "text": "ETA with reasons"
+    },
+    {
+     "icon": "triangle-alert",
+     "title": "Alert",
+     "text": "Exceptions first"
+    },
+    {
+     "icon": "share-2",
+     "title": "Share",
+     "text": "Secure customer link"
+    }
+   ],
+   "facts": [
+    {
+     "value": "3",
+     "label": "storage modes: full, latest only, none"
+    },
+    {
+     "value": "5 min",
+     "label": "single-use embed links"
+    },
+    {
+     "value": "Any",
+     "label": "source: OTM, SAP TM, Blue Yonder, GoLogix"
+    }
+   ],
+   "audience": "Shippers, forwarders and their customers who ask “where is it?” every day.",
+   "mock": {
+    "kind": "timeline",
+    "title": "Container MSCU 448120-3",
+    "events": [
+     [
+      "Gate out, Shanghai",
+      "Done"
+     ],
+     [
+      "Loaded on vessel",
+      "Done"
+     ],
+     [
+      "Transhipment, Singapore",
+      "Done"
+     ],
+     [
+      "Arrival, Hamburg",
+      "ETA 14 Nov · +1 day: port congestion"
+     ],
+     [
+      "Delivered",
+      "Planned"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gocontrol",
+   "group": "logistics",
+   "family": "Control tower",
+   "name": "GoControl",
+   "tagline": "One screen for everything in motion.",
+   "headline": "Work the exceptions, not the spreadsheet.",
+   "intro": "GoControl is the control tower: every shipment in motion, milestones checked against rules, exceptions routed to the team that owns them, and KPIs that show whether the network is getting better. Temperature and traceability data sit with the shipment they belong to.",
+   "features": [
+    {
+     "icon": "triangle-alert",
+     "title": "Exception management",
+     "text": "Each exception routed to its owner, with a due time and the history."
+    },
+    {
+     "icon": "flag",
+     "title": "Milestone rules",
+     "text": "Expected events per lane and mode; a missing one becomes an exception."
+    },
+    {
+     "icon": "gauge",
+     "title": "KPIs",
+     "text": "On-time, dwell and exception rates as daily snapshots."
+    },
+    {
+     "icon": "thermometer",
+     "title": "Temperature",
+     "text": "Reefer and sensor readings against the shipment’s limits."
+    },
+    {
+     "icon": "git-branch",
+     "title": "Traceability",
+     "text": "Which order, lot and shipment went where, for recalls and audits."
+    },
+    {
+     "icon": "users",
+     "title": "Team queues",
+     "text": "Planners, customer service and carriers each see their own queue."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "radar",
+     "title": "Watch",
+     "text": "Every shipment"
+    },
+    {
+     "icon": "flag",
+     "title": "Check",
+     "text": "Milestone rules"
+    },
+    {
+     "icon": "triangle-alert",
+     "title": "Raise",
+     "text": "Exception to owner"
+    },
+    {
+     "icon": "wrench",
+     "title": "Resolve",
+     "text": "Action and note"
+    },
+    {
+     "icon": "gauge",
+     "title": "Improve",
+     "text": "KPIs over time"
+    }
+   ],
+   "facts": [
+    {
+     "value": "1",
+     "label": "screen for everything in motion"
+    },
+    {
+     "value": "0",
+     "label": "exceptions without an owner"
+    },
+    {
+     "value": "Daily",
+     "label": "KPI snapshots"
+    }
+   ],
+   "audience": "Logistics control teams and customer service desks.",
+   "mock": {
+    "kind": "kpi",
+    "title": "Control tower · today",
+    "kpis": [
+     [
+      "On time",
+      "94.2%"
+     ],
+     [
+      "Open exceptions",
+      "17"
+     ],
+     [
+      "Avg dwell",
+      "3.1 h"
+     ]
+    ],
+    "bars": [
+     62,
+     70,
+     68,
+     75,
+     81,
+     79,
+     88
+    ]
+   }
+  },
+  {
+   "id": "gotariff",
+   "group": "trade",
+   "family": "Trade and compliance",
+   "name": "GoTariff",
+   "tagline": "See duty and tariff exposure before it lands.",
+   "headline": "Know what a tariff change costs you, before it does.",
+   "intro": "GoTariff shows duty and tariff exposure by product, origin and lane, and simulates what a new tariff or a change of origin would cost. Trade, finance and procurement look at the same numbers.",
+   "features": [
+    {
+     "icon": "globe",
+     "title": "Exposure by lane",
+     "text": "Duty and tax by product, origin country and destination."
+    },
+    {
+     "icon": "flask-conical",
+     "title": "Simulations",
+     "text": "What-if a rate changes, a product moves origin or a lane is added."
+    },
+    {
+     "icon": "megaphone",
+     "title": "Tariff campaigns",
+     "text": "Track each announced tariff change and who it affects."
+    },
+    {
+     "icon": "file-spreadsheet",
+     "title": "Duty and tax details",
+     "text": "HS classification, rates and the basis for each calculation."
+    },
+    {
+     "icon": "chart-line",
+     "title": "Trend",
+     "text": "How exposure moves month by month."
+    },
+    {
+     "icon": "download",
+     "title": "Export",
+     "text": "Share the numbers with finance and customs brokers."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "upload",
+     "title": "Load",
+     "text": "Products and lanes"
+    },
+    {
+     "icon": "tags",
+     "title": "Classify",
+     "text": "HS codes and origins"
+    },
+    {
+     "icon": "calculator",
+     "title": "Calculate",
+     "text": "Duty and tax"
+    },
+    {
+     "icon": "flask-conical",
+     "title": "Simulate",
+     "text": "What-if changes"
+    },
+    {
+     "icon": "presentation",
+     "title": "Decide",
+     "text": "Source and price"
+    }
+   ],
+   "facts": [
+    {
+     "value": "1",
+     "label": "view of duty exposure"
+    },
+    {
+     "value": "What-if",
+     "label": "tariff simulations"
+    },
+    {
+     "value": "HS",
+     "label": "code level detail"
+    }
+   ],
+   "audience": "Trade compliance, procurement and finance teams of importers.",
+   "mock": {
+    "kind": "kpi",
+    "title": "Duty exposure · Q4",
+    "kpis": [
+     [
+      "Exposure",
+      "$2.4M"
+     ],
+     [
+      "If +10% on steel",
+      "+$310K"
+     ],
+     [
+      "Lanes affected",
+      "42"
+     ]
+    ],
+    "bars": [
+     40,
+     46,
+     52,
+     49,
+     61,
+     66,
+     72
+    ]
+   }
+  },
+  {
+   "id": "goai",
+   "group": "platform",
+   "family": "Intelligence",
+   "name": "GoAI",
+   "tagline": "AI that does the work, not just the talking.",
+   "headline": "Ask it, and let it clear the queue.",
+   "intro": "GoAI is the assistant, agents and document capture built into every GoHubX product. It answers questions about your own data, reads documents into records, and runs agents that work a queue within rules you set. Each customer can switch AI off.",
+   "features": [
+    {
+     "icon": "message-circle",
+     "title": "Assistant",
+     "text": "Ask in plain language about shipments, messages or settings, with the record linked."
+    },
+    {
+     "icon": "bot",
+     "title": "Agents",
+     "text": "Clear a queue within rules: suggest only, or act within limits you set."
+    },
+    {
+     "icon": "scan-text",
+     "title": "Document capture",
+     "text": "Invoices, BOLs and PODs read into fields you can check before saving."
+    },
+    {
+     "icon": "database",
+     "title": "SQL assistant",
+     "text": "Write, explain and fix read-only SQL against your connected systems."
+    },
+    {
+     "icon": "sliders-horizontal",
+     "title": "Smart model choice",
+     "text": "Picks the model by task, cost and speed, with your own keys per provider."
+    },
+    {
+     "icon": "power",
+     "title": "Off switch",
+     "text": "AI on or off per customer, with every call recorded."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "message-circle",
+     "title": "Ask",
+     "text": "Or set a rule"
+    },
+    {
+     "icon": "search",
+     "title": "Read",
+     "text": "Your own data"
+    },
+    {
+     "icon": "bot",
+     "title": "Act",
+     "text": "Within limits"
+    },
+    {
+     "icon": "user-check",
+     "title": "Approve",
+     "text": "When you want to"
+    },
+    {
+     "icon": "scroll-text",
+     "title": "Record",
+     "text": "Every call audited"
+    }
+   ],
+   "facts": [
+    {
+     "value": "Per customer",
+     "label": "AI on/off switch"
+    },
+    {
+     "value": "Your keys",
+     "label": "one per AI provider"
+    },
+    {
+     "value": "Every",
+     "label": "AI call recorded"
+    }
+   ],
+   "audience": "Operations teams with queues to clear and documents to key in.",
+   "mock": {
+    "kind": "chat",
+    "title": "GoAI",
+    "messages": [
+     [
+      "you",
+      "Which shipments to Mexico are late this week?"
+     ],
+     [
+      "ai",
+      "4 shipments are past their ETA. 3 wait at the Laredo border; 1 missed pickup. Open the list?"
+     ],
+     [
+      "you",
+      "Email the carrier for the missed pickup."
+     ],
+     [
+      "ai",
+      "Draft ready for review: “Pickup for SHP-10236 was missed on 27 Oct…”"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "goonboard",
+   "group": "platform",
+   "family": "Partner onboarding",
+   "name": "GoOnboard",
+   "tagline": "Onboard suppliers, carriers and customers.",
+   "headline": "Build the form, chase the documents, track the status.",
+   "intro": "GoOnboard brings suppliers, carriers and customers on board with forms you build yourself, document requests that chase themselves and a status board for every partner. What they send lands in the right record, not in an inbox.",
+   "features": [
+    {
+     "icon": "file-pen",
+     "title": "Form builder",
+     "text": "Questionnaires and forms without code, per partner type."
+    },
+    {
+     "icon": "paperclip",
+     "title": "Document requests",
+     "text": "Insurance, certificates and contracts requested and tracked to expiry."
+    },
+    {
+     "icon": "mail",
+     "title": "Email templates",
+     "text": "Invitations and reminders in your words and branding."
+    },
+    {
+     "icon": "list-checks",
+     "title": "Status board",
+     "text": "Every partner by stage: invited, in progress, approved."
+    },
+    {
+     "icon": "shield-check",
+     "title": "Approvals",
+     "text": "Review and approve with a record of who approved what."
+    },
+    {
+     "icon": "plug",
+     "title": "Into your systems",
+     "text": "Approved partner data sent to GoLogix, OTM or your ERP."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "file-pen",
+     "title": "Build",
+     "text": "Form and checklist"
+    },
+    {
+     "icon": "send",
+     "title": "Invite",
+     "text": "Partner gets a link"
+    },
+    {
+     "icon": "paperclip",
+     "title": "Collect",
+     "text": "Answers and documents"
+    },
+    {
+     "icon": "shield-check",
+     "title": "Approve",
+     "text": "With an audit trail"
+    },
+    {
+     "icon": "plug",
+     "title": "Activate",
+     "text": "Into your systems"
+    }
+   ],
+   "facts": [
+    {
+     "value": "0",
+     "label": "code to build a form"
+    },
+    {
+     "value": "1",
+     "label": "board for every partner"
+    },
+    {
+     "value": "Auto",
+     "label": "document reminders"
+    }
+   ],
+   "audience": "Procurement, carrier relations and customer onboarding teams.",
+   "mock": {
+    "kind": "board",
+    "title": "Carrier onboarding",
+    "columns": [
+     {
+      "name": "Invited",
+      "cards": [
+       "North Freight LLC",
+       "Ruta Sur SA"
+      ]
+     },
+     {
+      "name": "In progress",
+      "cards": [
+       "BlueLine Haulage · 3 of 5 docs"
+      ]
+     },
+     {
+      "name": "Review",
+      "cards": [
+       "Coastal Reefer · insurance"
+      ]
+     },
+     {
+      "name": "Approved",
+      "cards": [
+       "Prime Parcel Co."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "goinspect",
+   "group": "otm",
+   "family": "GoBeyond-OTM · OTM Health Check",
+   "name": "GoInspect",
+   "tagline": "Know how healthy your OTM is, and what differs between environments.",
+   "headline": "An OTM health check that shows the fix, not just the problem.",
+   "intro": "GoInspect (formerly GoCompare) reads your Oracle OTM read-only and explains it. The Health check turns every agent into a plain-language story, runs its SQL against best practice, proposes fixes and deploys them as new versions you can roll back. Comparisons show exactly what differs between DEV, TEST and PROD.",
+   "features": [
+    {
+     "icon": "heart-pulse",
+     "title": "Health report",
+     "text": "Every agent scored, with the reasons and the fix, in plain words."
+    },
+    {
+     "icon": "book-open",
+     "title": "Agent stories",
+     "text": "What each agent does, step by step, without reading XML."
+    },
+    {
+     "icon": "activity",
+     "title": "Live board",
+     "text": "Watch agents fire on a real object, see where each one stops."
+    },
+    {
+     "icon": "database-zap",
+     "title": "SQL check and bench",
+     "text": "Saved queries scored, rewritten and timed against the original."
+    },
+    {
+     "icon": "git-compare",
+     "title": "Comparisons",
+     "text": "Agents, saved queries and configuration compared between environments."
+    },
+    {
+     "icon": "rotate-ccw",
+     "title": "Safe deploys",
+     "text": "Fixes go to OTM as new versions, with one-click rollback."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "plug",
+     "title": "Connect",
+     "text": "Read-only to OTM"
+    },
+    {
+     "icon": "scan-search",
+     "title": "Read",
+     "text": "Agents, SQL, config"
+    },
+    {
+     "icon": "heart-pulse",
+     "title": "Score",
+     "text": "Health report"
+    },
+    {
+     "icon": "wrench",
+     "title": "Fix",
+     "text": "Draft new versions"
+    },
+    {
+     "icon": "rocket",
+     "title": "Deploy",
+     "text": "With rollback"
+    }
+   ],
+   "facts": [
+    {
+     "value": "Read-only",
+     "label": "reads from OTM"
+    },
+    {
+     "value": "1-click",
+     "label": "rollback of every deployed fix"
+    },
+    {
+     "value": "DEV ↔ PROD",
+     "label": "environment comparison"
+    }
+   ],
+   "audience": "OTM owners, support teams and partners who inherit an OTM nobody fully understands.",
+   "mock": {
+    "kind": "health",
+    "title": "Health check · SHIPMENT agents",
+    "rows": [
+     [
+      "SHIP_CREATED_NOTIFY",
+      92
+     ],
+     [
+      "ORDER_RELEASE_PLAN",
+      74
+     ],
+     [
+      "INVOICE_APPROVE_V3",
+      58
+     ],
+     [
+      "TENDER_RESPONSE_SYNC",
+      41
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gocontract",
+   "group": "otm",
+   "family": "GoBeyond-OTM · Contract rates",
+   "name": "GoContract",
+   "tagline": "Rates, commitments, capacity and allocations, into OTM clean and auditable.",
+   "headline": "Load a whole bid into OTM without a single manual rate record.",
+   "intro": "GoContract takes rates, commitments, capacity and allocations from your bid spreadsheets, checks them against OTM master data, and loads them into OTM. Every upload is versioned and every change is in the audit trail, so the rates in OTM are the rates you agreed.",
+   "features": [
+    {
+     "icon": "upload",
+     "title": "Data upload",
+     "text": "Bid files mapped with templates, checked before anything reaches OTM."
+    },
+    {
+     "icon": "database",
+     "title": "OTM master data check",
+     "text": "Locations, service providers and equipment matched to what OTM holds."
+    },
+    {
+     "icon": "list-checks",
+     "title": "Upload manager",
+     "text": "Each load with its status, errors and the records it created."
+    },
+    {
+     "icon": "table",
+     "title": "Rate viewer",
+     "text": "Lane rates, accessorials and validity in a readable grid."
+    },
+    {
+     "icon": "scale",
+     "title": "Commitments and capacity",
+     "text": "Carrier commitments and capacity allocations, not only prices."
+    },
+    {
+     "icon": "scroll-text",
+     "title": "Audit trail",
+     "text": "Who loaded what, when, and what it replaced."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "file-spreadsheet",
+     "title": "Bid file",
+     "text": "Your format"
+    },
+    {
+     "icon": "git-merge",
+     "title": "Map",
+     "text": "Template once"
+    },
+    {
+     "icon": "search-check",
+     "title": "Check",
+     "text": "Against OTM data"
+    },
+    {
+     "icon": "upload",
+     "title": "Load",
+     "text": "Into OTM"
+    },
+    {
+     "icon": "scroll-text",
+     "title": "Audit",
+     "text": "Every change kept"
+    }
+   ],
+   "facts": [
+    {
+     "value": "4",
+     "label": "kinds: rates, commitments, capacity, allocations"
+    },
+    {
+     "value": "0",
+     "label": "rate records keyed by hand"
+    },
+    {
+     "value": "Every",
+     "label": "upload versioned and audited"
+    }
+   ],
+   "audience": "Transport procurement and OTM rate teams after every tender.",
+   "mock": {
+    "kind": "table",
+    "title": "Upload manager",
+    "cols": [
+     "Upload",
+     "Lanes",
+     "Checked",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Q1 LTL bid v3",
+      "1,204",
+      "1,204",
+      "Loaded"
+     ],
+     [
+      "FTL Midwest",
+      "386",
+      "379",
+      "7 to fix"
+     ],
+     [
+      "Ocean 2027",
+      "214",
+      "214",
+      "Ready"
+     ],
+     [
+      "Accessorials",
+      "58",
+      "58",
+      "Loaded"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gomaster",
+   "group": "otm",
+   "family": "GoBeyond-OTM · Master data",
+   "name": "GoMaster",
+   "tagline": "OTM master data collected, checked and loaded object by object, from any workbook.",
+   "headline": "OTM master data, straight from the workbook you already have.",
+   "intro": "GoMaster takes a whole workbook, finds which OTM object each sheet holds even when the headings sit below the guidance rows, and checks every row before anything reaches OTM. Ids follow each customer's own naming rules, and each object is built on its own as DB.XML or CSV, so a change to one object never touches another. A simulation builds the files without asking OTM anything. Rate offerings come first; the other master-data objects follow.",
+   "features": [
+    {
+     "icon": "file-spreadsheet",
+     "title": "Whole workbook",
+     "text": "Every sheet read once and matched to its OTM object; you choose which to load."
+    },
+    {
+     "icon": "list-checks",
+     "title": "Checked first",
+     "text": "Required fields, lengths, Y/N, numbers, dates and the client's own words for OTM values."
+    },
+    {
+     "icon": "tag",
+     "title": "Your naming rules",
+     "text": "Ids built by the project's rule, else the shared default, and the report says which."
+    },
+    {
+     "icon": "blocks",
+     "title": "One object at a time",
+     "text": "Each object has its own rules and file, so one change never reaches another."
+    },
+    {
+     "icon": "file-code",
+     "title": "DB.XML or CSV",
+     "text": "The same rows wrapped either way, ready for OTM."
+    },
+    {
+     "icon": "flask-conical",
+     "title": "Simulation",
+     "text": "Files and findings with no call to OTM, before the first real load."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "upload",
+     "title": "Upload",
+     "text": "The whole workbook"
+    },
+    {
+     "icon": "list-checks",
+     "title": "Choose",
+     "text": "Sheets and objects"
+    },
+    {
+     "icon": "shield-check",
+     "title": "Check",
+     "text": "Every row"
+    },
+    {
+     "icon": "tag",
+     "title": "Name",
+     "text": "Project rules"
+    },
+    {
+     "icon": "file-code",
+     "title": "Build",
+     "text": "DB.XML or CSV"
+    }
+   ],
+   "facts": [
+    {
+     "value": "1",
+     "label": "upload for the whole workbook"
+    },
+    {
+     "value": "2",
+     "label": "formats from the same rows: DB.XML and CSV"
+    },
+    {
+     "value": "0",
+     "label": "calls to OTM in a simulation"
+    }
+   ],
+   "audience": "OTM implementation teams and the customers who own the data, loading master data at go-live and every day after.",
+   "mock": {
+    "kind": "journey",
+    "title": "Load · Carrier rate workbook",
+    "stages": [
+     [
+      "Rate offerings",
+      100
+     ],
+     [
+      "Rate records",
+      0
+     ],
+     [
+      "Accessorials",
+      0
+     ]
+    ],
+    "note": "Simulation · files built, nothing sent to OTM"
+   }
+  },
+  {
+   "id": "gomigratepro",
+   "group": "otm",
+   "family": "GoBeyond-OTM · Migration",
+   "name": "GoMigratePro",
+   "tagline": "Plan an OTM migration as a journey of stages, and always see where it stands.",
+   "headline": "Move or upgrade OTM without surprises.",
+   "intro": "GoMigratePro runs an OTM migration as a journey: domains and tables grouped into stages, loaded in the right order, checked before and after, and approved at each gate. A table catalogue knows OTM’s tables, their load order and dependencies, so nothing is moved before what it needs.",
+   "features": [
+    {
+     "icon": "route",
+     "title": "Journeys and stages",
+     "text": "The migration as stages with owners, gates and a live status."
+    },
+    {
+     "icon": "library",
+     "title": "Table catalogue",
+     "text": "OTM tables with category, load order and dependencies."
+    },
+    {
+     "icon": "clipboard-check",
+     "title": "Preflight",
+     "text": "Counts, keys and settings checked before a run starts."
+    },
+    {
+     "icon": "play",
+     "title": "Runs you can follow",
+     "text": "Every table and row count per run, with events and errors."
+    },
+    {
+     "icon": "stamp",
+     "title": "Approvals",
+     "text": "A stage moves on only when its owner signs it off."
+    },
+    {
+     "icon": "calendar-clock",
+     "title": "Schedules",
+     "text": "Runs timed for cut-over windows."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "map",
+     "title": "Plan",
+     "text": "Journey and stages"
+    },
+    {
+     "icon": "clipboard-check",
+     "title": "Preflight",
+     "text": "Check source and target"
+    },
+    {
+     "icon": "play",
+     "title": "Run",
+     "text": "In dependency order"
+    },
+    {
+     "icon": "search-check",
+     "title": "Verify",
+     "text": "Counts and keys"
+    },
+    {
+     "icon": "stamp",
+     "title": "Approve",
+     "text": "Gate by gate"
+    }
+   ],
+   "facts": [
+    {
+     "value": "384",
+     "label": "OTM tables catalogued with load order"
+    },
+    {
+     "value": "Every",
+     "label": "stage gated by an approval"
+    },
+    {
+     "value": "Cloud ↔ on-prem",
+     "label": "and version upgrades"
+    }
+   ],
+   "audience": "OTM programme leads and partners running a migration or an upgrade.",
+   "mock": {
+    "kind": "journey",
+    "title": "Journey · PROD cut-over",
+    "stages": [
+     [
+      "Master data",
+      100
+     ],
+     [
+      "Rates",
+      100
+     ],
+     [
+      "Orders",
+      64
+     ],
+     [
+      "Shipments",
+      0
+     ],
+     [
+      "Invoices",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "goobject",
+   "group": "otm",
+   "family": "GoBeyond-OTM · Test data",
+   "name": "GoObject",
+   "tagline": "Extend OTM with your own objects and forms.",
+   "headline": "Create OTM test and sample data from simple forms.",
+   "intro": "GoObject puts friendly forms over OTM business objects, so testers and trainers create order releases, shipments and locations without XML or the OTM screens. Sample data for a demo or a test cycle is built in minutes and repeatable.",
+   "features": [
+    {
+     "icon": "file-pen",
+     "title": "Forms over OTM objects",
+     "text": "Order releases, shipments, locations and more, as plain forms."
+    },
+    {
+     "icon": "copy",
+     "title": "Repeatable samples",
+     "text": "Save a set of test data and create it again for the next cycle."
+    },
+    {
+     "icon": "send",
+     "title": "Straight into OTM",
+     "text": "Records posted to OTM through its own integration."
+    },
+    {
+     "icon": "check-check",
+     "title": "Checked first",
+     "text": "Required fields and references checked before posting."
+    },
+    {
+     "icon": "rotate-ccw-clock",
+     "title": "History",
+     "text": "What was created, where and by whom."
+    },
+    {
+     "icon": "graduation-cap",
+     "title": "For training",
+     "text": "Trainers set up classroom data without help from IT."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "list",
+     "title": "Pick",
+     "text": "An OTM object"
+    },
+    {
+     "icon": "file-pen",
+     "title": "Fill",
+     "text": "A simple form"
+    },
+    {
+     "icon": "check-check",
+     "title": "Check",
+     "text": "References valid"
+    },
+    {
+     "icon": "send",
+     "title": "Post",
+     "text": "Into OTM"
+    },
+    {
+     "icon": "copy",
+     "title": "Repeat",
+     "text": "Next cycle"
+    }
+   ],
+   "facts": [
+    {
+     "value": "0",
+     "label": "XML to write"
+    },
+    {
+     "value": "Minutes",
+     "label": "to a full test data set"
+    },
+    {
+     "value": "Any",
+     "label": "OTM environment you connect"
+    }
+   ],
+   "audience": "OTM testers, trainers and pre-sales teams.",
+   "mock": {
+    "kind": "form",
+    "title": "New order release",
+    "fields": [
+     [
+      "Source location",
+      "CHICAGO_DC"
+     ],
+     [
+      "Destination",
+      "ATLANTA_STORE_12"
+     ],
+     [
+      "Early pickup",
+      "04 Nov 08:00"
+     ],
+     [
+      "Weight",
+      "8,400 lb"
+     ],
+     [
+      "Commodity",
+      "GENERAL_FREIGHT"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "goocean",
+   "group": "otm",
+   "family": "GoBeyond-OTM · Ocean",
+   "name": "GoOcean",
+   "tagline": "Every carrier sailing on your lanes in one search, with cut-offs and what changed.",
+   "headline": "Book ocean freight and follow every container.",
+   "intro": "GoOcean gives OTM and GoLogix users vessel schedules, a booking desk for raising and amending bookings, and container visibility. Carrier messages arrive through the Ocean Network connectors, so there is no separate integration per line.",
+   "features": [
+    {
+     "icon": "calendar-days",
+     "title": "Vessel schedules",
+     "text": "Sailings by lane, carrier and cut-off."
+    },
+    {
+     "icon": "notebook-pen",
+     "title": "Booking desk",
+     "text": "Raise, amend and follow bookings with their confirmations."
+    },
+    {
+     "icon": "container",
+     "title": "Container visibility",
+     "text": "Container events from the ocean lines on one timeline."
+    },
+    {
+     "icon": "plug",
+     "title": "Ocean connectors",
+     "text": "Carrier messages arrive through one network, not one integration per line."
+    },
+    {
+     "icon": "link",
+     "title": "Linked to OTM",
+     "text": "Bookings and events tied to the OTM shipment."
+    },
+    {
+     "icon": "triangle-alert",
+     "title": "Exceptions",
+     "text": "Rolled bookings and missed cut-offs raised early."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "calendar-days",
+     "title": "Find",
+     "text": "A sailing"
+    },
+    {
+     "icon": "notebook-pen",
+     "title": "Book",
+     "text": "From the desk"
+    },
+    {
+     "icon": "circle-check",
+     "title": "Confirm",
+     "text": "Carrier reply"
+    },
+    {
+     "icon": "container",
+     "title": "Follow",
+     "text": "Container events"
+    },
+    {
+     "icon": "anchor",
+     "title": "Arrive",
+     "text": "Port to door"
+    }
+   ],
+   "facts": [
+    {
+     "value": "1",
+     "label": "desk for every booking"
+    },
+    {
+     "value": "1",
+     "label": "connector network for the lines"
+    },
+    {
+     "value": "OTM",
+     "label": "shipments linked"
+    }
+   ],
+   "audience": "Ocean freight teams of OTM shippers and forwarders.",
+   "mock": {
+    "kind": "table",
+    "title": "Sailings · Shanghai → Rotterdam",
+    "cols": [
+     "Vessel",
+     "Cut-off",
+     "Departs",
+     "Transit"
+    ],
+    "rows": [
+     [
+      "MSC ARIANE",
+      "03 Nov",
+      "05 Nov",
+      "31 days"
+     ],
+     [
+      "CMA CGM RIVOLI",
+      "06 Nov",
+      "08 Nov",
+      "29 days"
+     ],
+     [
+      "MAERSK HALIFAX",
+      "09 Nov",
+      "11 Nov",
+      "33 days"
+     ],
+     [
+      "ONE CRANE",
+      "12 Nov",
+      "14 Nov",
+      "30 days"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "otmcontroltower",
+   "group": "otm",
+   "family": "GoBeyond-OTM · Control tower",
+   "name": "OTM Control Tower",
+   "tagline": "Every OTM shipment, exception, invoice and document on one screen and one map.",
+   "headline": "See your OTM network without opening OTM.",
+   "intro": "OTM Control Tower reads your Oracle OTM and shows every shipment in motion on one map, with its exceptions, invoices and documents beside it. Carriers get their own dashboard view of the loads they carry.",
+   "features": [
+    {
+     "icon": "map",
+     "title": "One map",
+     "text": "Every OTM shipment in motion, by status and lane."
+    },
+    {
+     "icon": "triangle-alert",
+     "title": "Exceptions",
+     "text": "Late, unassigned and stuck shipments first."
+    },
+    {
+     "icon": "receipt",
+     "title": "Invoices",
+     "text": "Freight invoices and their approval status beside the shipment."
+    },
+    {
+     "icon": "files",
+     "title": "Documents",
+     "text": "BOLs, PODs and labels in one click."
+    },
+    {
+     "icon": "truck",
+     "title": "Carrier dashboard",
+     "text": "Each carrier sees only its own loads."
+    },
+    {
+     "icon": "gauge",
+     "title": "KPIs",
+     "text": "On-time, tender acceptance and cost per lane."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "plug",
+     "title": "Connect",
+     "text": "Your OTM"
+    },
+    {
+     "icon": "map",
+     "title": "See",
+     "text": "Every shipment"
+    },
+    {
+     "icon": "triangle-alert",
+     "title": "Focus",
+     "text": "Exceptions first"
+    },
+    {
+     "icon": "files",
+     "title": "Open",
+     "text": "Invoice and documents"
+    },
+    {
+     "icon": "users",
+     "title": "Share",
+     "text": "Carrier view"
+    }
+   ],
+   "facts": [
+    {
+     "value": "1",
+     "label": "screen and one map"
+    },
+    {
+     "value": "0",
+     "label": "OTM screens to open"
+    },
+    {
+     "value": "Carrier",
+     "label": "view included"
+    }
+   ],
+   "audience": "OTM shippers’ logistics control and carrier management teams.",
+   "mock": {
+    "kind": "kpi",
+    "title": "OTM network · this week",
+    "kpis": [
+     [
+      "In motion",
+      "1,284"
+     ],
+     [
+      "Exceptions",
+      "23"
+     ],
+     [
+      "Tender acceptance",
+      "91%"
+     ]
+    ],
+    "bars": [
+     55,
+     60,
+     58,
+     66,
+     71,
+     69,
+     74
+    ]
+   }
+  },
+  {
+   "id": "gosupplydesk",
+   "group": "otm",
+   "family": "GoBeyond-OTM · Supplier portal",
+   "name": "GoSupplyDesk",
+   "tagline": "Suppliers tell you what is ready, and OTM gets the order release.",
+   "headline": "Ready-to-ship information straight from your suppliers into OTM.",
+   "intro": "GoSupplyDesk is a supplier portal on top of Oracle OTM. Suppliers see their open purchase orders, enter what is ready to ship, go through the same checks your team would, and an order release is created in OTM on the spot. Emails from suppliers are read and checked the same way.",
+   "features": [
+    {
+     "icon": "store",
+     "title": "Supplier portal",
+     "text": "Each supplier sees its own open OTM purchase orders."
+    },
+    {
+     "icon": "package-check",
+     "title": "Ready to ship",
+     "text": "Quantities, weights, dates and documents entered once."
+    },
+    {
+     "icon": "search-check",
+     "title": "Same checks",
+     "text": "Your rules applied before anything reaches OTM."
+    },
+    {
+     "icon": "file-plus",
+     "title": "Order release created",
+     "text": "In OTM, on the spot, with supplier refnums."
+    },
+    {
+     "icon": "mail",
+     "title": "Email intake",
+     "text": "Supplier emails read and compared with the PO."
+    },
+    {
+     "icon": "clock",
+     "title": "Retention",
+     "text": "Data kept 30 days by default, configurable."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "store",
+     "title": "Open POs",
+     "text": "Supplier logs in"
+    },
+    {
+     "icon": "package-check",
+     "title": "Ready",
+     "text": "Enter what ships"
+    },
+    {
+     "icon": "search-check",
+     "title": "Check",
+     "text": "Your rules"
+    },
+    {
+     "icon": "file-plus",
+     "title": "Release",
+     "text": "Created in OTM"
+    },
+    {
+     "icon": "truck",
+     "title": "Plan",
+     "text": "OTM takes over"
+    }
+   ],
+   "facts": [
+    {
+     "value": "0",
+     "label": "retyping of supplier emails"
+    },
+    {
+     "value": "On the spot",
+     "label": "order release in OTM"
+    },
+    {
+     "value": "Many",
+     "label": "senders per supplier"
+    }
+   ],
+   "audience": "OTM shippers with inbound freight from many suppliers.",
+   "mock": {
+    "kind": "form",
+    "title": "PO 4500018832 · Ready to ship",
+    "fields": [
+     [
+      "Supplier",
+      "Acme Components"
+     ],
+     [
+      "Ready date",
+      "06 Nov 2026"
+     ],
+     [
+      "Pallets",
+      "12"
+     ],
+     [
+      "Gross weight",
+      "6,980 kg"
+     ],
+     [
+      "Check",
+      "All rules passed ✓"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "otmtoolkit",
+   "group": "otm",
+   "family": "GoBeyond-OTM · Expert tools",
+   "name": "OTM Expert toolkit",
+   "tagline": "Everything an OTM consultant reaches for, in one place.",
+   "headline": "Answers about OTM in seconds, from people and data you trust.",
+   "intro": "The OTM Expert toolkit puts an OTM specialist beside every user: an AI Employee that knows OTM’s tables, APIs and screens, Oracle’s data dictionary inside GoHubX, read-only SQL tools against your OTM, a query library, and a traffic debugger that shows every call made to OTM.",
+   "features": [
+    {
+     "icon": "graduation-cap",
+     "title": "OTM Expert",
+     "text": "Ask how OTM works: tables, joins, APIs, screens and agent events."
+    },
+    {
+     "icon": "book-open",
+     "title": "OTM data dictionary",
+     "text": "Oracle’s table and column reference, 2,411 tables, searchable."
+    },
+    {
+     "icon": "database",
+     "title": "SQL tools",
+     "text": "Read-only SQL against OTM, with paging, explain plan and an AI fixer."
+    },
+    {
+     "icon": "library",
+     "title": "Query library",
+     "text": "Shared and private saved SQL, with notes and history."
+    },
+    {
+     "icon": "radio-tower",
+     "title": "Traffic debugger",
+     "text": "Every OTM call with time, rows and errors; passwords masked."
+    },
+    {
+     "icon": "lock",
+     "title": "Safe by design",
+     "text": "Reads only, roles per screen, every view audited."
+    }
+   ],
+   "steps": [
+    {
+     "icon": "message-circle",
+     "title": "Ask",
+     "text": "The OTM Expert"
+    },
+    {
+     "icon": "book-open",
+     "title": "Look up",
+     "text": "Tables and columns"
+    },
+    {
+     "icon": "database",
+     "title": "Query",
+     "text": "Read-only SQL"
+    },
+    {
+     "icon": "radio-tower",
+     "title": "Trace",
+     "text": "Every OTM call"
+    },
+    {
+     "icon": "library",
+     "title": "Share",
+     "text": "Save to the library"
+    }
+   ],
+   "facts": [
+    {
+     "value": "2,411",
+     "label": "OTM tables in the dictionary"
+    },
+    {
+     "value": "Read-only",
+     "label": "SQL against OTM"
+    },
+    {
+     "value": "Every",
+     "label": "OTM call traceable"
+    }
+   ],
+   "audience": "OTM support teams, consultants and power users.",
+   "mock": {
+    "kind": "sql",
+    "title": "SQL tools · OTM",
+    "sql": "SELECT s.shipment_gid, s.start_time, s.total_actual_cost\n  FROM shipment s\n WHERE s.domain_name = :domain\n   AND s.start_time > SYSDATE - 7\n ORDER BY s.start_time DESC",
+    "rows": [
+     [
+      "DOM.SH-88120",
+      "27 Oct 06:10",
+      "1,240.00"
+     ],
+     [
+      "DOM.SH-88117",
+      "27 Oct 04:55",
+      "986.50"
+     ],
+     [
+      "DOM.SH-88109",
+      "26 Oct 22:30",
+      "2,115.75"
+     ]
+    ]
+   }
+  }
+ ],
+ "catalogue": [
+  {
+   "id": "gologix",
+   "name": "GoLogix",
+   "family": "GoLogix",
+   "line": "From Order to Delivery to Settlement."
+  },
+  {
+   "id": "goparcel",
+   "name": "GoParcel",
+   "family": "GoParcel",
+   "line": "Every parcel carrier through one integration."
+  },
+  {
+   "id": "gosettle",
+   "name": "GoSettle",
+   "family": "GoSettle",
+   "line": "Pay what you agreed."
+  },
+  {
+   "id": "gofuel",
+   "name": "GoFuel",
+   "family": "GoFuel",
+   "line": "Fuel prices you can trust, and surcharges that follow them."
+  },
+  {
+   "id": "godispatch",
+   "name": "GoDispatch",
+   "family": "GoDispatch",
+   "line": "A small carrier's own TMS."
+  },
+  {
+   "id": "goyms",
+   "name": "GoYMS",
+   "family": "GoYMS",
+   "line": "Every trailer and dock in one view."
+  },
+  {
+   "id": "govisibility",
+   "name": "GoVisibility",
+   "family": "GoVisibility",
+   "line": "Know where every shipment is."
+  },
+  {
+   "id": "gocontrol",
+   "name": "GoControl",
+   "family": "GoLogix",
+   "line": "One screen for everything in motion."
+  },
+  {
+   "id": "gohubx",
+   "name": "GoHubX integration platform",
+   "family": "Connect",
+   "line": "Connect. Orchestrate. Automate."
+  },
+  {
+   "id": "goinspect",
+   "name": "GoInspect",
+   "family": "GoBeyond-OTM",
+   "line": "Know how healthy your OTM is, and what differs between environments."
+  },
+  {
+   "id": "gocontract",
+   "name": "GoContract",
+   "family": "GoBeyond-OTM",
+   "line": "Rates, commitments, capacity and allocations, into OTM clean and auditable."
+  },
+  {
+   "id": "gomaster",
+   "name": "GoMaster",
+   "family": "GoBeyond-OTM",
+   "line": "OTM master data collected, checked and loaded object by object, from any workbook."
+  },
+  {
+   "id": "gomigratepro",
+   "name": "GoMigratePro",
+   "family": "GoBeyond-OTM",
+   "line": "Plan an OTM migration as a journey of stages, and always see where it stands."
+  },
+  {
+   "id": "goobject",
+   "name": "GoObject",
+   "family": "GoBeyond-OTM",
+   "line": "Extend OTM with your own objects and forms."
+  },
+  {
+   "id": "goocean",
+   "name": "GoOcean",
+   "family": "GoBeyond-OTM",
+   "line": "Every carrier sailing on your lanes in one search, with cut-offs and what changed."
+  },
+  {
+   "id": "otmcontroltower",
+   "name": "OTM Control Tower",
+   "family": "GoBeyond-OTM",
+   "line": "Every OTM shipment, exception, invoice and document on one screen and one map."
+  },
+  {
+   "id": "gosupplydesk",
+   "name": "GoSupplyDesk",
+   "family": "GoBeyond-OTM",
+   "line": "Suppliers tell you what is ready, and OTM gets the order release."
+  },
+  {
+   "id": "otmtoolkit",
+   "name": "OTM Expert toolkit",
+   "family": "GoBeyond-OTM",
+   "line": "Everything an OTM consultant reaches for, in one place."
+  },
+  {
+   "id": "goai",
+   "name": "GoAI",
+   "family": "Intelligence",
+   "line": "AI that does the work, not just the talking."
+  },
+  {
+   "id": "gotariff",
+   "name": "GoTariff",
+   "family": "Trade & Compliance",
+   "line": "See duty and tariff exposure before it lands."
+  },
+  {
+   "id": "goonboard",
+   "name": "GoOnboard",
+   "family": "Connect",
+   "line": "Onboard suppliers, carriers and customers."
+  }
+ ]
+}
