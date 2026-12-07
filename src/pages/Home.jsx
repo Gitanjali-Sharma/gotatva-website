@@ -7,7 +7,7 @@ import Closing from '../components/Closing.jsx'
 import Statement from '../components/Statement.jsx'
 import Showcase from '../components/Showcase.jsx'
 import Words from '../components/Words.jsx'
-import { PostRows } from '../components/PostList.jsx'
+import { RecentPostsSlider } from '../components/PostList.jsx'
 import { HAS_BLOG, POSTS } from '../blog.js'
 import { FOUNDED, IMPACT, LOCATIONS, SERVICES } from '../data/company.js'
 import { Impact, PartnerLogos } from '../components/Partners.jsx'
@@ -176,7 +176,7 @@ export default function Home() {
             <h2 className="h2"><Words text="From the blog" /></h2>
             <ArrowLink to="/blog/">All posts</ArrowLink>
           </div>
-          <PostRows posts={POSTS.slice(0, 3)} />
+          <RecentPostsSlider posts={POSTS.slice(0, 6)} />
         </Section>
       )}
 

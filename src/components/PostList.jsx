@@ -1,7 +1,9 @@
 // Blog listings. The newest post leads with its picture; earlier posts read as a dated list, so the
 // order of the blog is visible at a glance. Hovering a post starts loading its text.
+import { useRef } from 'react'
 import { Link } from '../router.jsx'
 import { loadPostBody } from '../blog.js'
+import { Icon } from './ui.jsx'
 
 const preload = (slug) => () => loadPostBody(slug).catch(() => {})
 
@@ -55,5 +57,41 @@ export function PostRows({ posts, level = 3 }) {
         </li>
       ))}
     </ol>
+  )
+}
+
+/** A horizontally scrollable selection of the newest posts, with visible previous/next controls. */
+export function RecentPostsSlider({ posts, level = 3 }) {
+  const track = useRef(null)
+  const H = `h${level}`
+  const move = (direction) => track.current?.scrollBy({ left: track.current.clientWidth * direction * 0.86, behavior: 'smooth' })
+  return (
+    <div className="post-slider">
+      {posts.length > 1 && (
+        <div className="post-slider-controls" aria-label="Recent posts controls">
+          <button type="button" className="post-slider-button" onClick={() => move(-1)} aria-label="Show previous posts">
+            <Icon name="arrow-left" size={18} />
+          </button>
+          <button type="button" className="post-slider-button" onClick={() => move(1)} aria-label="Show next posts">
+            <Icon name="arrow-right" size={18} />
+          </button>
+        </div>
+      )}
+      <ol ref={track} className="post-slider-track" aria-label="Recent posts">
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <article className="post-slide" onPointerEnter={preload(post.slug)}>
+              {post.cover && <img src={post.cover.src} srcSet={post.cover.srcset || undefined} sizes="(min-width: 760px) 360px, 82vw" alt="" width={post.cover.width} height={post.cover.height} loading="lazy" decoding="async" />}
+              <div className="post-slide-copy">
+                {post.topic && <p className="post-topic">{post.topic}</p>}
+                <H className="post-slide-title"><Link to={post.path} className="post-link">{post.title}</Link></H>
+                <p className="post-summary">{post.summary}</p>
+                <PostMeta post={post} />
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }

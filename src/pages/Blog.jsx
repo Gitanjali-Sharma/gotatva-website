@@ -1,11 +1,11 @@
 import { COMPANY } from '../data/site.js'
 import { POSTS } from '../blog.js'
 import { Button, PageHero, Section } from '../components/ui.jsx'
-import { FeaturedPost, PostRows } from '../components/PostList.jsx'
+import { PostRows } from '../components/PostList.jsx'
 import Closing from '../components/Closing.jsx'
 
 export default function Blog() {
-  const [latest, ...earlier] = POSTS
+  const hasPosts = POSTS.length > 0
   return (
     <>
       <PageHero
@@ -16,21 +16,15 @@ export default function Blog() {
         actions={
           <>
             <Button to={COMPANY.linkedin} kind="ghost" icon="arrow-up-right">Follow GoTatva on LinkedIn</Button>
-            {latest && <a className="hero-feed" href="/blog/rss.xml">RSS feed</a>}
+            {hasPosts && <a className="hero-feed" href="/blog/rss.xml">RSS feed</a>}
           </>
         }
       />
-      <Section label="Posts" className="band-first blog-band">
-        {latest ? (
+      <Section label="All posts" className="band-first blog-band">
+        {hasPosts ? (
           <>
-            <h2 className="sr-only">Latest post</h2>
-            <FeaturedPost post={latest} level={3} />
-            {earlier.length > 0 && (
-              <div className="blog-earlier">
-                <h2 className="blog-earlier-title">Earlier posts</h2>
-                <PostRows posts={earlier} />
-              </div>
-            )}
+            <h2 className="h2">All posts</h2>
+            <PostRows posts={POSTS} />
           </>
         ) : (
           <div className="blog-empty">
