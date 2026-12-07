@@ -6,13 +6,13 @@ partners:
   - { name: Tri-Med, logo: /uploads/partners/tri-med.jpg, show: true }
   - { name: Ruan, logo: /uploads/partners/ruan.jpg, show: true }
   - { name: Oracle, logo: /uploads/partners/oracle.png, show: true }
+  - { name: KSAP, logo: /uploads/partners/ksap-logo-color.webp, website: https://ksap.ai/, show: true }
   - { name: Justransform, logo: /uploads/partners/justransform.png, show: true }
   - { name: CloudLeap, logo: /uploads/partners/cloudleap.png, show: true }
   - { name: ShipmentX, logo: /uploads/partners/shipmentx.jpg, show: true }
   - { name: ASR, logo: /uploads/partners/asr.jpg, show: true }
   - { name: Flo, logo: /uploads/partners/flo.jpg, show: true }
   - { name: Vinitri, logo: /uploads/partners/vinitri.jpg, show: true }
-  - { name: KSAP, logo: /uploads/partners/ksap-logo-color.webp, website: https://ksap.ai/, show: true }
   - { name: VPS Softtech, logo: /uploads/partners/vps-softtech.jpg, show: true }
   - { name: Genpak, logo: /uploads/partners/genpak.jpg, show: true }
   - { name: Brompton, logo: /uploads/partners/brompton.png, show: true }
