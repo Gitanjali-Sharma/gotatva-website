@@ -12,7 +12,6 @@ partners:
   - { name: ASR, logo: /uploads/partners/asr.jpg, show: true }
   - { name: Flo, logo: /uploads/partners/flo.jpg, show: true }
   - { name: Vinitri, logo: /uploads/partners/vinitri.jpg, show: true }
-  - { name: Tech Mahindra, logo: /uploads/partners/tech-mahindra.jpg, show: true }
   - { name: KSAP, logo: /uploads/partners/ksap.jpg, show: true }
   - { name: VPS Softtech, logo: /uploads/partners/vps-softtech.jpg, show: true }
   - { name: Genpak, logo: /uploads/partners/genpak.jpg, show: true }
