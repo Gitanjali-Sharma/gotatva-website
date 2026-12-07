@@ -32,3 +32,4 @@ photos:
   - { image: /uploads/partners/photos/placeholder-4.jpg, alt: "Placeholder photo 4", show: true }
   - { image: /uploads/partners/photos/placeholder-5.jpg, alt: "Placeholder photo 5", show: true }
   - { image: /uploads/partners/photos/placeholder-6.jpg, alt: "Placeholder photo 6", show: true }
+  - { image: /uploads/partners/photos/ksap-logo-color.webp, alt: KSAP, show: true }
