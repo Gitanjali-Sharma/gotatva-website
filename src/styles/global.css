@@ -141,6 +141,11 @@ main:focus { outline: none; }
 .mega-links { display: grid; gap: 2px; margin-top: auto; }
 .mega-links a { display: block; padding: 8px 0; color: #fff; font-weight: 600; font-size: 0.9375rem; text-decoration: none; border-top: 1px solid rgb(255 255 255 / 0.08); }
 .mega-links a:hover { color: var(--gold-hi); }
+.mega-quick { left: auto; right: 0; width: 260px; display: block; padding: 10px; transform: translate(0, 10px) scale(0.985); transform-origin: top right; }
+.mega-quick[data-open='true'] { transform: translate(0, 0) scale(1); }
+.mega-quick ul { display: grid; gap: 2px; }
+.mega-quick a { display: block; padding: 11px 12px; border-radius: var(--r-sm); color: #fff; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+.mega-quick a:hover { background: rgb(255 255 255 / 0.06); color: var(--gold-hi); }
 
 .burger { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: #fff; }
 .burger span { position: absolute; left: 12px; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s var(--ease-out), opacity 0.2s var(--ease); }
@@ -158,7 +163,7 @@ main:focus { outline: none; }
 .mobile-sub a { display: block; padding: 11px 0; color: var(--on-dark-2); text-decoration: none; font-size: 1.0625rem; }
 .mobile-sub a:hover { color: #fff; }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .header-inner { height: 76px; transition: height 0.25s var(--ease); }
   .scrolled .header-inner { height: 62px; }
   .brand img { height: 40px; }
@@ -167,13 +172,8 @@ main:focus { outline: none; }
   .header-actions { margin-left: 8px; }
   .burger, .mobile-nav { display: none; }
 }
-/* Menu labels and the header button stay on one line; between 1024 and 1200 pixels the links sit closer. */
+/* Menu labels and the header button stay on one line. */
 .nav-link, .header-actions .btn { white-space: nowrap; }
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .nav-desktop .nav-link { padding-inline: 10px; }
-  .nav-desktop .nav-link[aria-current='page']::after { left: 10px; right: 10px; }
-  .header-inner .brand img { height: 34px; }
-}
 @media (max-width: 400px) {
   .brand img { height: 28px; }
   .header-actions .btn-sm { padding: 0 12px; }
@@ -782,6 +782,9 @@ main:focus { outline: none; }
 .footer-brand img { height: 36px; width: auto; }
 .footer-tag { margin: 12px 0 18px; font-size: 0.875rem; color: var(--on-dark-3); }
 .footer-brand p:not(.footer-tag) { font-size: 0.9375rem; max-width: 46ch; }
+.footer-oracle { display: inline-flex; align-items: center; gap: 16px; margin-top: 24px; padding: 12px 0; color: var(--on-dark-2); font-size: 0.875rem; font-weight: 600; }
+.footer-oracle img { width: min(180px, 48vw); height: auto; max-height: 34px; object-fit: contain; object-position: left center; }
+.footer-oracle span { padding-left: 16px; border-left: 1px solid rgb(255 255 255 / 0.45); }
 .footer-contacts { display: grid; gap: 10px; margin: 22px 0 0; }
 .footer-contacts dt { font-size: 0.8125rem; color: var(--on-dark-3); }
 .footer-contacts dd { margin: 0; }
@@ -797,7 +800,7 @@ main:focus { outline: none; }
 .footer-legal a { display: inline-block; padding: 4px 0; text-decoration: none; }
 .footer-legal a:hover { color: #fff; text-decoration: underline; }
 @media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .footer-grid { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .footer-grid { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); } }
 
 /* ---------- scroll-linked motion ----------
    src/motion.js sets --p (0 to 1) on [data-scroll] elements as the visitor scrolls. Every rule here

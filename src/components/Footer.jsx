@@ -1,7 +1,6 @@
 import { Link } from '../router.jsx'
 import { COMPANY, FAMILIES, PRODUCTS } from '../data/site.js'
-import { HAS_BLOG } from '../blog.js'
-import { HAS_TEAM } from '../company.js'
+import { HAS_TEAM, PARTNERS } from '../company.js'
 import { HQ, PHONE, SERVICES } from '../data/company.js'
 
 const COLUMNS = [
@@ -15,13 +14,25 @@ const COLUMNS = [
   },
   {
     title: 'Company',
-    links: [['About GoTatva', '/company/'], ['Why GoTatva', '/why-gotatva/'], ...(HAS_TEAM ? [['Meet the team', '/company/team/']] : []), ['Partners and customers', '/company/partners/'], ...(HAS_BLOG ? [['Blog', '/blog/']] : []), ['Careers', '/careers/'], ['Brochures and documentation', '/resources/'], ['Contact', '/contact/']],
+    links: [['About GoTatva', '/company/'], ['Why GoTatva', '/why-gotatva/'], ...(HAS_TEAM ? [['Meet the team', '/company/team/']] : []), ['Partners and customers', '/company/partners/'], ['Blog', '/blog/']],
+  },
+  {
+    title: 'Resources',
+    links: [['Industries', '/industries/'], ['Careers', '/careers/'], ['Brochures and documentation', '/resources/'], ['Contact', '/contact/']],
   },
 ]
 
 const LEGAL = [['Privacy', '/privacy/'], ['Terms', '/terms/'], ['Accessibility', '/accessibility/'], ['Site map', '/sitemap/']]
 
 export default function Footer() {
+  // This is a normal partner logo, managed in the dashboard's Partners section.
+  const oracle = PARTNERS.find((partner) => partner.name.trim().toLowerCase() === 'oracle')
+  const oracleLogo = oracle && (
+    <div className="footer-oracle" aria-label="Oracle Partner">
+      <img src={oracle.logo.src} alt="Oracle" width={oracle.logo.width} height={oracle.logo.height} loading="lazy" decoding="async" />
+      <span>Partner</span>
+    </div>
+  )
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
@@ -29,6 +40,7 @@ export default function Footer() {
           <img src="/brand/gotatva-on-dark.webp" alt="GoTatva" width="223" height="40" loading="lazy" />
           <p className="footer-tag">{COMPANY.tagline}</p>
           <p>{COMPANY.statement}</p>
+          {oracleLogo}
           <dl className="footer-contacts">
             <div><dt>New projects</dt><dd><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
             <div><dt>Customer support</dt><dd><a href={`mailto:${COMPANY.support}`}>{COMPANY.support}</a></dd></div>

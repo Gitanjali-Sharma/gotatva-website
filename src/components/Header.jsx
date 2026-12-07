@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useRouter } from '../router.jsx'
 import { FAMILIES, PRODUCTS, productsIn } from '../data/site.js'
 import { Icon } from './ui.jsx'
-import { HAS_BLOG } from '../blog.js'
 import { HAS_TEAM } from '../company.js'
 import { SERVICES } from '../data/company.js'
 
@@ -10,10 +9,10 @@ const NAV_AFTER = [
   { to: '/why-gotatva/', label: 'Why GoTatva' },
   { to: '/industries/', label: 'Industries' },
   { to: '/company/', label: 'Company' },
-  // The blog joins the menu with its first post.
-  ...(HAS_BLOG ? [{ to: '/blog/', label: 'Blog' }] : []),
+  { to: '/blog/', label: 'Blog' },
 ]
-const MOBILE_AFTER = [...NAV_AFTER, ...(HAS_TEAM ? [{ to: '/company/team/', label: 'Meet the team' }] : []), { to: '/company/partners/', label: 'Partners' }, { to: '/careers/', label: 'Careers' }, { to: '/resources/', label: 'Brochures' }, { to: '/contact/', label: 'Contact' }]
+const MORE_LINKS = [...(HAS_TEAM ? [{ to: '/company/team/', label: 'Meet the team' }] : []), { to: '/company/partners/', label: 'Partners' }, { to: '/careers/', label: 'Careers' }, { to: '/resources/', label: 'Brochures and documentation' }]
+const MOBILE_AFTER = [...NAV_AFTER, ...MORE_LINKS, { to: '/contact/', label: 'Contact' }]
 
 function NavLink({ to, children, className = '', ...rest }) {
   const { path } = useRouter()
@@ -28,12 +27,12 @@ function NavLink({ to, children, className = '', ...rest }) {
 export default function Header() {
   const { path } = useRouter()
   const [scrolled, setScrolled] = useState(false)
-  // Which desktop menu is open: 'services', 'products' or null. Only one is open at a time.
+  // Which desktop menu is open. Only one is open at a time.
   const [menu, setMenu] = useState(null)
   const [mobile, setMobile] = useState(false)
   const [mobileSub, setMobileSub] = useState(null)
-  const menuItems = { services: useRef(null), products: useRef(null) }
-  const menuButtons = { services: useRef(null), products: useRef(null) }
+  const menuItems = { services: useRef(null), products: useRef(null), more: useRef(null) }
+  const menuButtons = { services: useRef(null), products: useRef(null), more: useRef(null) }
   const burger = useRef(null)
   const mobilePanel = useRef(null)
   const closeTimer = useRef(0)
@@ -123,8 +122,10 @@ export default function Header() {
   })
   const services = menuProps('services')
   const products = menuProps('products')
+  const more = menuProps('more')
   const inServices = path.startsWith('/services/') || path.startsWith('/oracle-otm/')
   const inProducts = path.startsWith('/gohubx/') || path.startsWith('/products/')
+  const inMore = MORE_LINKS.some((n) => path.startsWith(n.to))
 
   return (
     <header className={`site-header${scrolled ? ' scrolled' : ''}${mobile ? ' menu-open' : ''}`}>
@@ -196,6 +197,18 @@ export default function Header() {
                 <NavLink to={n.to}>{n.label}</NavLink>
               </li>
             ))}
+            <li {...more.item}>
+              <button {...more.button} aria-current={inMore ? 'page' : undefined}>
+                More <Icon name="chevron-down" size={16} className="chev" />
+              </button>
+              <div {...more.panel} className="mega mega-quick">
+                <ul>
+                  {MORE_LINKS.map((n) => (
+                    <li key={n.to}><Link to={n.to}>{n.label}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            </li>
           </ul>
         </nav>
 
