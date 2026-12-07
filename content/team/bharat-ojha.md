@@ -7,6 +7,7 @@ show: true
 expertise:
   - "Sales and marketing"
   - "Partnership development"
+photo: /uploads/team/gotatva-logo.png
 ---
 Bharat Ojha is a dynamic sales and marketing leader with a proven track record of driving revenue growth and building high-performing teams. As Vice President of Sales and Marketing at GoTatva, he spearheads strategic initiatives to expand market presence, enhance brand visibility, and accelerate business growth.
 
