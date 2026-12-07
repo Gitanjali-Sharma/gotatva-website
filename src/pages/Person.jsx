@@ -1,6 +1,6 @@
 // One team member's profile: photo, role and bio, from content/team/<slug>.md.
 import { LEADERSHIP, STAFF } from '../company.js'
-import { ArrowLink, Button, PageHero, Section } from '../components/ui.jsx'
+import { Button, PageHero, Section } from '../components/ui.jsx'
 import { PeopleGrid, PersonPhoto, PersonTags } from '../components/People.jsx'
 import Closing from '../components/Closing.jsx'
 
@@ -24,10 +24,9 @@ function PersonView({ person }) {
             {/* Made at build time from the Markdown bio, with raw HTML escaped (scripts/company-content.mjs). */}
             {/* eslint-disable-next-line react/no-danger */}
             <div className="profile-bio" dangerouslySetInnerHTML={{ __html: person.html }} />
-            {(person.linkedin || others.length === 0) && (
+            {person.linkedin && (
               <div className="profile-actions">
                 {person.linkedin && <Button to={person.linkedin} kind="ink" icon="arrow-up-right">{person.name} on LinkedIn</Button>}
-                {others.length === 0 && <ArrowLink to="/company/team/">Meet the team</ArrowLink>}
               </div>
             )}
           </div>
@@ -37,7 +36,6 @@ function PersonView({ person }) {
         <Section tone="soft" label={person.group === 'leadership' ? 'More of the leadership' : 'More of the team'}>
           <div className="post-more-head" data-reveal>
             <h2 className="h2">{person.group === 'leadership' ? 'Leadership' : 'The team'}</h2>
-            <ArrowLink to="/company/team/">Meet the team</ArrowLink>
           </div>
           <PeopleGrid people={others} size={person.group === 'leadership' ? 'lead' : 'team'} />
         </Section>

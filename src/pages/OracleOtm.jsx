@@ -89,9 +89,7 @@ export default function OracleOtm() {
       </Section>
 
       <Section tone="soft" label="Oracle partner">
-        <OraclePartner>
-          <Link to="/services/oracle-fusion/" className="arrow-link">Oracle Fusion consulting</Link>
-        </OraclePartner>
+        <OraclePartner />
       </Section>
 
       <Closing title="Make OTM faster, cheaper and easier to run." interest="otm" cta="Talk to an OTM consultant" />

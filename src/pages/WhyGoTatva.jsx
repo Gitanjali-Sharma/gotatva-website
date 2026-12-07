@@ -92,7 +92,6 @@ export default function WhyGoTatva() {
         <Section label="Leadership">
           <div className="post-more-head" data-reveal>
             <h2 className="h2">Leadership</h2>
-            <ArrowLink to="/company/team/">Meet the team</ArrowLink>
           </div>
           <PeopleGrid people={LEADERSHIP} size="lead" showExpertise />
         </Section>
@@ -140,9 +139,7 @@ export default function WhyGoTatva() {
 
       <Section tone="soft" label="Partners and customers">
         <PartnerLogos />
-        <OraclePartner>
-          <ArrowLink to="/services/oracle-fusion/">Oracle Fusion consulting</ArrowLink>
-        </OraclePartner>
+        <OraclePartner />
       </Section>
 
       <Closing title="See whether GoTatva fits your project." text="Tell us which systems and partners are involved, and a consultant who works on them will come back to you." />

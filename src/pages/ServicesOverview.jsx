@@ -43,9 +43,7 @@ export default function ServicesOverview() {
       </Section>
 
       <Section label="Oracle partner">
-        <OraclePartner>
-          <Link to="/services/oracle-fusion/" className="arrow-link">Oracle Fusion consulting</Link>
-        </OraclePartner>
+        <OraclePartner />
       </Section>
 
       <Closing title="Tell us what you need." text="Describe the project or the problem, and we will tell you which service fits and who will work on it." />

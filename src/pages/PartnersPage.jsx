@@ -1,7 +1,7 @@
 // Partners and customers: the logos and the partner photos from content/partners.yml (admin
 // dashboard), each in rows that scroll sideways on their own, then the Oracle partnership.
 import { PARTNERS, PARTNER_PHOTOS } from '../company.js'
-import { ArrowLink, Button, Head, PageHero, Section } from '../components/ui.jsx'
+import { Button, Head, PageHero, Section } from '../components/ui.jsx'
 import { LogoTile, MovingRows, OraclePartner, PhotoTile } from '../components/Partners.jsx'
 import Closing from '../components/Closing.jsx'
 
@@ -33,7 +33,7 @@ export default function PartnersPage() {
               <h2 id="partners-logos" className="h2">Companies we work with</h2>
             </div>
           </div>
-          <MovingRows rows={logoRows()} label="Partner and customer logos" what="logos" render={(p, hidden) => <LogoTile partner={p} hidden={hidden} />} />
+          <MovingRows rows={logoRows()} label="Partner and customer logos" render={(p, hidden) => <LogoTile partner={p} hidden={hidden} />} />
         </section>
       )}
 
@@ -45,18 +45,13 @@ export default function PartnersPage() {
               <div className="lead"><p>Photos from partner meetings, events and projects.</p></div>
             </div>
           </div>
-          <MovingRows rows={[PARTNER_PHOTOS]} label="Partner photos" what="photos" secondsPerItem={7} tone="dark" render={(p, hidden) => <PhotoTile photo={p} hidden={hidden} />} />
+          <MovingRows rows={[PARTNER_PHOTOS]} label="Partner photos" secondsPerItem={7} tone="dark" render={(p, hidden) => <PhotoTile photo={p} hidden={hidden} />} />
         </section>
       )}
 
       <Section label="Oracle partnership">
         <Head title="Our Oracle partnership" align="center" />
-        <OraclePartner>
-          <div className="oracle-links">
-            <ArrowLink to="/oracle-otm/">Oracle OTM</ArrowLink>
-            <ArrowLink to="/services/oracle-fusion/">Oracle Fusion consulting</ArrowLink>
-          </div>
-        </OraclePartner>
+        <OraclePartner />
       </Section>
 
       <Closing title="Work with GoTatva." text="Tell us which systems and partners are involved, and the right person will reply." />

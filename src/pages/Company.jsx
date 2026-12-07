@@ -60,7 +60,6 @@ export default function Company() {
         <Section label="Leadership">
           <div className="post-more-head" data-reveal>
             <h2 className="h2">Leadership</h2>
-            <ArrowLink to="/company/team/">Meet the team</ArrowLink>
           </div>
           <PeopleGrid people={LEADERSHIP} size="lead" showExpertise />
         </Section>

@@ -1,9 +1,8 @@
 // The partner and customer logos and partner photos from content/partners.yml, the strips that
 // scroll them sideways, the Oracle partnership line, and the company's numbers from gotatva.com.
-import { useState } from 'react'
 import { PARTNERS } from '../company.js'
 import { IMPACT, ORACLE } from '../data/company.js'
-import { ArrowLink, Head, Icon } from './ui.jsx'
+import { Head } from './ui.jsx'
 
 // Logos are drawn at roughly the same area, so a square mark is not dwarfed by a wide wordmark.
 const LOGO_AREA = 5200
@@ -15,19 +14,14 @@ export function PartnerLogos({ title = 'Our partners and customers', lead = 'Com
   if (!PARTNERS.length) return null
   return (
     <>
-      <Head title={title} lead={lead} level={level}>
-        <ArrowLink to="/company/partners/">All partners and customers</ArrowLink>
-      </Head>
-      <ul className="logos" aria-label="Partner and customer logos">
-        {PARTNERS.map((p, i) => {
-          const img = <img src={p.logo.src} alt={p.name} width={p.logo.width} height={p.logo.height} loading="lazy" decoding="async" style={{ '--logo-h': `${logoHeight(p.logo)}px` }} />
-          return (
-            <li key={p.name} data-reveal style={{ '--i': i % 5 }}>
-              {p.website ? <a href={p.website}>{img}</a> : img}
-            </li>
-          )
-        })}
-      </ul>
+      <Head title={title} lead={lead} level={level} />
+      <MovingRows
+        rows={[PARTNERS]}
+        label="Partner and customer logos"
+        what="logos"
+        secondsPerItem={4}
+        render={(partner, hidden) => <LogoTile partner={partner} hidden={hidden} />}
+      />
     </>
   )
 }
@@ -58,11 +52,11 @@ const STRIP_MIN = 8
  * the repeats are hidden from screen readers and skipped by the keyboard. Hovering or focusing the
  * row stops it. With "reduce motion" the row stands still and wraps, showing each item once.
  */
-function Strip({ items, render, label, reverse, paused, secondsPerItem }) {
+function Strip({ items, render, label, reverse, secondsPerItem }) {
   const repeat = Math.ceil(STRIP_MIN / items.length)
   const copy = Array.from({ length: repeat }, () => items).flat()
   return (
-    <div className="strip" role="group" aria-label={label} data-reverse={reverse || undefined} data-paused={paused || undefined} style={{ '--strip-s': `${copy.length * secondsPerItem}s` }}>
+    <div className="strip" role="group" aria-label={label} data-reverse={reverse || undefined} style={{ '--strip-s': `${copy.length * secondsPerItem}s` }}>
       <ul className="strip-track">
         {[0, 1].map((half) => copy.map((item, i) => {
           const hidden = half === 1 || i >= items.length
@@ -74,22 +68,15 @@ function Strip({ items, render, label, reverse, paused, secondsPerItem }) {
 }
 
 /**
- * One or more scrolling rows (every other one runs the other way) with a button that stops and
- * starts them, since anything that moves for more than five seconds needs a way to stop it.
+ * One or more scrolling rows (every other one runs the other way). Hovering or focusing a row
+ * pauses it; visitors who prefer reduced motion see a static, wrapping list.
  */
-export function MovingRows({ rows, render, label, what, secondsPerItem = 4, tone = 'light' }) {
-  const [paused, setPaused] = useState(false)
+export function MovingRows({ rows, render, label, secondsPerItem = 4, tone = 'light' }) {
   return (
     <div className={`moving moving-${tone}`}>
       {rows.map((items, i) => (
-        <Strip key={i} items={items} render={render} label={rows.length > 1 ? `${label}, row ${i + 1}` : label} reverse={i % 2 === 1} paused={paused} secondsPerItem={secondsPerItem} />
+        <Strip key={i} items={items} render={render} label={rows.length > 1 ? `${label}, row ${i + 1}` : label} reverse={i % 2 === 1} secondsPerItem={secondsPerItem} />
       ))}
-      <div className="wrap moving-controls">
-        <button type="button" className="moving-toggle" onClick={() => setPaused((v) => !v)}>
-          <Icon name={paused ? 'play' : 'pause'} size={16} />
-          {paused ? `Play the ${what}` : `Pause the ${what}`}
-        </button>
-      </div>
     </div>
   )
 }
