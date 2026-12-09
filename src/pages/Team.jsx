@@ -1,12 +1,7 @@
 // Meet the team: the leadership, then everyone else marked "show" in content/team (admin dashboard).
 import { JOBS, LEADERSHIP, STAFF } from '../company.js'
-import { IMPACT } from '../data/company.js'
 import { ArrowLink, Button, Head, PageHero, Section } from '../components/ui.jsx'
 import { PeopleCards, TeamWork } from '../components/People.jsx'
-import { Impact } from '../components/Partners.jsx'
-
-// The team numbers from gotatva.com: experience and the size of each discipline.
-const TEAM_NUMBERS = ['Collective years of experience', 'Integration specialists', 'Oracle consultants', 'Full-stack developers']
 import Closing from '../components/Closing.jsx'
 
 export default function Team() {
@@ -31,10 +26,7 @@ export default function Team() {
 
       <Section label="What the team brings">
         <Head title="What the team brings" lead="Consultants and engineers across integration, Oracle and the GoHubX platform, and the systems each team works with." />
-        <Impact items={TEAM_NUMBERS.map((label) => IMPACT.find((n) => n.label === label)).filter(Boolean)} />
-        <div className="team-work">
-          <TeamWork />
-        </div>
+        <TeamWork />
       </Section>
 
       {STAFF.length > 0 && (

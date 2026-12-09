@@ -20,18 +20,11 @@ export const HQ = LOCATIONS.find((l) => l.hq)
  *  December 2026. gotatva.com still said 69+ when it was read; this newer figure is used everywhere here. */
 export const PROJECTS = { total: 120, otm: 50 }
 
-/** "Our impact, in numbers" on gotatva.com, with the newer project count. `plus` shows the number as a minimum;
- *  `icon` is the picture beside it on the home page's numbers card. */
-export const IMPACT = [
-  { value: FOUNDED, label: 'Founded', still: true, icon: 'calendar-days' },
-  { value: PROJECTS.total, plus: true, label: 'Integration projects', icon: 'clipboard-check' },
-  { value: 627, plus: true, label: 'TL and LTL carrier integrations', icon: 'truck' },
-  { value: 316, plus: true, label: 'Collective years of experience', icon: 'clock' },
-  { value: 40, plus: true, label: 'Integration specialists', icon: 'users' },
-  { value: 16, plus: true, label: 'Oracle consultants', icon: 'database' },
-  { value: 20, plus: true, label: 'Full-stack developers', icon: 'square-terminal' },
-  { value: LOCATIONS.length, label: 'Locations', icon: 'map-pin' },
-]
+/** Figures stated in the GoHubX Products Overview (December 2026): business solutions on GoHubX, and the
+ *  prebuilt carrier connectors and telematics providers ready to connect. Each is shown as a minimum ("200+"). */
+export const SOLUTIONS = 30
+export const CONNECTORS = { carriers: 200, telematics: 100 }
+
 
 export const PURPOSE = [
   {
@@ -170,8 +163,8 @@ export const OPERATIONS = {
 
 /** "GoHubX at a glance". `still` shows the value as written; `note` qualifies the label. */
 export const GOHUBX_AT_A_GLANCE = [
-  { value: 200, plus: true, label: 'Carrier network', note: 'Ready connections: TL, LTL, ocean, air and rail' },
-  { value: 100, plus: true, label: 'Telematics network', note: 'Ready connections' },
+  { value: CONNECTORS.carriers, plus: true, label: 'Carrier network', note: 'Ready connections: TL, LTL, ocean, air and rail' },
+  { value: CONNECTORS.telematics, plus: true, label: 'Telematics network', note: 'Ready connections' },
   { value: PROJECTS.total, plus: true, label: 'Projects delivered', note: `${PROJECTS.otm}+ on Oracle OTM` },
   { value: '1 day', still: true, label: 'Integration go-live', note: 'With specs and rules' },
   { value: 'Days', still: true, label: 'Carrier onboarding', note: 'Days, not months' },

@@ -501,8 +501,22 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: 
 .proof-card svg { color: var(--gold); margin-bottom: 6px; }
 .proof-card dd { order: 1; margin: 0; font-family: var(--font-head); font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .proof-card dt { order: 2; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.4; }
+.proof-note { display: block; margin-top: 4px; color: var(--ink-3); font-size: 0.8125rem; line-height: 1.45; }
+/* A value in words is set smaller, on a line as tall as the figures beside it. */
+.proof-card dd.is-words { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); letter-spacing: -0.02em; line-height: clamp(1.75rem, 1.35rem + 1.3vw, 2.6rem); }
+/* Any number of figures: two per row on phones, then three over two, then one row. */
+.proof-card > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .proof-band + .ways-band { padding-top: clamp(56px, 7vw, 96px); }
-@media (min-width: 900px) { .proof-card { grid-template-columns: repeat(4, minmax(0, 1fr)); } .proof-card > div { padding: 30px 32px; } }
+@media (min-width: 700px) {
+  .proof-card { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .proof-card > div, .proof-card > div:last-child:nth-child(odd) { grid-column: span 2; }
+  .proof-card > div:nth-last-child(2):nth-child(3n + 1), .proof-card > div:last-child:nth-child(3n + 2) { grid-column: span 3; }
+  .proof-card > div:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .proof-card { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .proof-card > div, .proof-card > div:last-child:nth-child(odd), .proof-card > div:nth-last-child(2):nth-child(3n + 1), .proof-card > div:last-child:nth-child(3n + 2), .proof-card > div:last-child:nth-child(3n + 1) { grid-column: auto; padding: 28px 26px; }
+}
 
 /* Three ways: white cards with an icon and a ruled list of what each covers. */
 .ways { display: grid; gap: 24px; }
@@ -1060,9 +1074,11 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: 
 /* Recent posts scroll horizontally by button, touch or trackpad; posts remain ordinary links. */
 .post-slider { position: relative; }
 .post-slider-controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
-.post-slider-button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-2); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; transition: border-color 0.2s var(--ease), background 0.2s var(--ease); }
-.post-slider-button:hover { border-color: var(--ink-3); background: var(--soft); }
-.post-slider-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.post-slider-button, .slider-button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-2); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; transition: border-color 0.2s var(--ease), background 0.2s var(--ease); }
+.post-slider-button:hover, .slider-button:hover:not(:disabled) { border-color: var(--ink-3); background: var(--soft); }
+.slider-button:disabled { opacity: 0.4; cursor: default; }
+.post-slider-button:focus-visible, .slider-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.band-dark .slider-button:focus-visible { outline-color: #fff; }
 .post-slider-track { display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 360px); gap: 16px; overflow-x: auto; overscroll-behavior-inline: contain; padding: 2px; scroll-snap-type: inline mandatory; scrollbar-width: thin; }
 .post-slider-track > li { scroll-snap-align: start; }
 .post-slide { position: relative; display: grid; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
@@ -1170,7 +1186,9 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: 
 .impact dd { margin: 0; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
 .impact dt { color: var(--ink-2); font-size: 0.9875rem; line-height: 1.4; }
 .impact-note { display: block; margin-top: 2px; color: var(--ink-3); font-size: 0.875rem; }
-@media (min-width: 900px) { .impact { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; } .impact-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.impact dd.is-words { font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); letter-spacing: -0.02em; line-height: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); }
+@media (min-width: 900px) { .impact { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; } .impact-cols-3, .impact-cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { .impact-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); gap: 12px; }
 .logos > li { display: grid; place-items: center; height: 88px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
 .logos > li > a { display: grid; place-items: center; width: 100%; height: 100%; }
@@ -1286,16 +1304,17 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: 
   .logo-tile { width: 156px; height: 84px; padding: 12px 16px; }
   .logo-tile img { height: calc(var(--logo-h, 44px) * 0.82); }
 }
+/* With "reduce motion" the strip is still a slider, moved by swiping, scrolling or the arrows. */
+.strip-controls { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .strip { -webkit-mask-image: none; mask-image: none; }
-  .strip-track { width: auto; flex-wrap: wrap; justify-content: center; gap: 12px; padding-inline: max(20px, 4vw); }
-  .wrap .strip-track { padding-inline: 0; }
-  .strip-track > li { padding-right: 0; }
+  .strip { -webkit-mask-image: none; mask-image: none; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: max(20px, 4vw); scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip-track { gap: 12px; padding-inline: max(20px, 4vw); }
+  .strip-track > li { padding-right: 0; scroll-snap-align: start; }
   .strip-track > li[aria-hidden] { display: none; }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 639px) {
-  .strip-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .strip-track .logo-tile { width: 100%; }
+  .strip-controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; padding-inline: max(20px, 4vw); }
+  .strip-controls[hidden] { display: none; }
+  .wrap .strip, .wrap .strip-track, .wrap .strip-controls { scroll-padding-inline: 0; padding-inline: 0; }
 }
 .head + .oracle-partner { margin-top: 0; }
 .reasons { display: grid; gap: 36px 32px; }
@@ -1315,7 +1334,6 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: 
 .offer-list em { font-style: normal; font-weight: 500; font-size: 0.875rem; color: var(--ink-3); margin-left: 4px; font-variant-numeric: tabular-nums; }
 .offer-list span { color: var(--ink-2); font-size: 0.9375rem; }
 @media (min-width: 900px) { .offer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; } }
-.team-work { margin-top: 56px; }
 
 /* Rules inside .wrap line up with the text, not the padding. */
 .hero-foot::before, .footer-base::before { content: ''; position: absolute; top: 0; left: max(20px, 4vw, env(safe-area-inset-left, 0px)); right: max(20px, 4vw, env(safe-area-inset-right, 0px)); height: 1px; background: rgb(255 255 255 / 0.1); }

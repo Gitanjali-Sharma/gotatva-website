@@ -2,7 +2,7 @@
 // three ways to work with GoTatva, the operating principle, the GoHubX platform band, logos, the integration
 // story, product screens, an about block, the readiness review, questions, the blog and the closing band.
 import { Link } from '../router.jsx'
-import { COMPANY, DATA_SOURCES, EDI_CYCLE, FAMILIES, MIDDLEWARE, OTM_CAPABILITIES, PRODUCTS, PRODUCT_BY_ID, inWords, listOf, productsIn } from '../data/site.js'
+import { COMPANY, DATA_SOURCES, EDI_CYCLE, FAMILIES, IMPACT, inWords, listOf, MIDDLEWARE, OTM_CAPABILITIES, PRODUCTS, productsIn, PRODUCT_BY_ID } from '../data/site.js'
 import { ArrowLink, Button, Head, Icon, Section } from '../components/ui.jsx'
 import FlowStory from '../components/FlowStory.jsx'
 import Closing from '../components/Closing.jsx'
@@ -12,19 +12,15 @@ import Showcase from '../components/Showcase.jsx'
 import Words from '../components/Words.jsx'
 import { RecentPostsSlider } from '../components/PostList.jsx'
 import { HAS_BLOG, POSTS } from '../blog.js'
-import { FOUNDED, HQ, IMPACT, LOCATIONS, ONE_PLATFORM, OPERATING_PRINCIPLE, SERVICES } from '../data/company.js'
+import { FOUNDED, HQ, LOCATIONS, ONE_PLATFORM, OPERATING_PRINCIPLE, SERVICES } from '../data/company.js'
 import { PartnerLogos } from '../components/Partners.jsx'
 import { ABOUT_PHOTO, HOME_PHOTO, PHOTOS, photoFiles } from '../data/photos.js'
 
 const SHOWCASE = ['goparcel', 'gosettle', 'goai', 'goinspect']
 const platformNames = productsIn('platform').map((p) => p.name)
 const home = photoFiles(HOME_PHOTO)
-/** A number from "GoTatva in numbers", as shown there ("40+"). Stops the build if the label is not in IMPACT. */
-const stat = (label) => {
-  const n = IMPACT.find((i) => i.label === label)
-  if (!n) throw new Error(`IMPACT in src/data/company.js has no "${label}"`)
-  return `${n.value}${n.plus ? '+' : ''}`
-}
+/** A value written in words ("ISO & SOC 2") rather than a short figure, set smaller so it fits its column. */
+const isWords = (value) => typeof value === 'string' && value.length > 6
 const about = photoFiles(ABOUT_PHOTO)
 
 /** The three ways to work with GoTatva, each with what it covers, taken from the lists the rest of the site uses. */
@@ -114,11 +110,11 @@ export default function Home() {
       <div className="proof-band">
         <div className="wrap">
           <dl className="proof-card" aria-label="GoTatva in numbers">
-            {IMPACT.slice(0, 4).map((n) => (
+            {IMPACT.map((n) => (
               <div key={n.label}>
                 <Icon name={n.icon} size={30} />
-                <dt>{n.label}</dt>
-                <dd>{n.still ? n.value : <span data-count>{n.value}</span>}{n.plus && <><span aria-hidden="true">+</span><span className="sr-only"> or more</span></>}</dd>
+                <dt>{n.label}{n.note && <span className="proof-note">{n.note}</span>}</dt>
+                <dd className={isWords(n.value) ? 'is-words' : undefined}>{n.still ? n.value : <span data-count>{n.value}</span>}{n.plus && <><span aria-hidden="true">+</span><span className="sr-only"> or more</span></>}</dd>
               </div>
             ))}
           </dl>
@@ -197,7 +193,7 @@ export default function Home() {
         <div className="about">
           <div className="about-copy" data-reveal>
             <Head title="About GoTatva" align="stack" />
-            <p>{COMPANY.architecture} {stat('Integration specialists')} integration specialists, {stat('Oracle consultants')} Oracle consultants and {stat('Full-stack developers')} full-stack developers, with {stat('Collective years of experience')} years of experience between them.</p>
+            <p>{COMPANY.architecture} Integration consultants, Oracle OTM consultants and the engineers who build GoHubX work in one company.</p>
             <Button to="/company/" kind="outline">More about GoTatva</Button>
           </div>
           <img className="about-photo" src={about.large} srcSet={`${about.small} 960w, ${about.large} 1920w`} sizes="(min-width: 960px) 50vw, 100vw" alt={PHOTOS[ABOUT_PHOTO].alt} width="1920" height="1280" loading="lazy" decoding="async" data-reveal />

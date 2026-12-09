@@ -33,7 +33,7 @@ export default function PartnersPage() {
               <h2 id="partners-logos" className="h2">Companies we work with</h2>
             </div>
           </div>
-          <MovingRows rows={logoRows()} label="Partner and customer logos" render={(p, hidden) => <LogoTile partner={p} hidden={hidden} />} />
+          <MovingRows rows={logoRows()} label="Partner and customer logos" what="logos" render={(p, hidden) => <LogoTile partner={p} hidden={hidden} />} />
         </section>
       )}
 
@@ -45,7 +45,7 @@ export default function PartnersPage() {
               <div className="lead"><p>Photos from partner meetings, events and projects.</p></div>
             </div>
           </div>
-          <MovingRows rows={[PARTNER_PHOTOS]} label="Partner photos" secondsPerItem={7} tone="dark" render={(p, hidden) => <PhotoTile photo={p} hidden={hidden} />} />
+          <MovingRows rows={[PARTNER_PHOTOS]} label="Partner photos" what="photos" secondsPerItem={7} tone="dark" render={(p, hidden) => <PhotoTile photo={p} hidden={hidden} />} />
         </section>
       )}
 
