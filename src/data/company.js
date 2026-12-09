@@ -16,10 +16,14 @@ export const LOCATIONS = [
 ]
 export const HQ = LOCATIONS.find((l) => l.hq)
 
-/** "Our impact, in numbers" on gotatva.com. `plus` shows the number as a minimum. */
+/** Integration projects delivered, from the GoTatva customer email and the GoHubX Products Overview of
+ *  December 2026. gotatva.com still said 69+ when it was read; this newer figure is used everywhere here. */
+export const PROJECTS = { total: 120, otm: 50 }
+
+/** "Our impact, in numbers" on gotatva.com, with the newer project count. `plus` shows the number as a minimum. */
 export const IMPACT = [
   { value: FOUNDED, label: 'Founded', still: true },
-  { value: 69, plus: true, label: 'Projects' },
+  { value: PROJECTS.total, plus: true, label: 'Integration projects' },
   { value: 627, plus: true, label: 'TL and LTL carrier integrations' },
   { value: 316, plus: true, label: 'Collective years of experience' },
   { value: 40, plus: true, label: 'Integration specialists' },
@@ -131,3 +135,57 @@ export const PRINCIPLES = [
   { title: 'Nothing claimed that is not built', text: 'If a feature is on our site or in a brochure, it exists. Plans are called plans.' },
   { title: 'Security built in', text: 'SSO, tenant isolation, encryption, a Secret Vault and an audit trail of every change, on every GoHubX workspace.' },
 ]
+
+// GoHubX, the operating principle behind it and how it is run: from the GoTatva customer email and the GoHubX
+// Products Overview, both December 2026, rewritten in the company's voice. Pages read them from here.
+
+/** The operating principle, shown as the large statement on the home page. */
+export const OPERATING_PRINCIPLE =
+  'Integration is not a SaaS productivity tool. It is infrastructure. It sits between your ERP, WMS, carriers, suppliers and customers, and when it fails, shipments stall, invoices stop and your partners notice before you do. Operational excellence is not a feature. It is table stakes.'
+
+/** One connected platform: what every GoHubX product shares. */
+export const ONE_PLATFORM = ['One sign-on', 'One audit trail', 'One support desk', 'One contract']
+
+/** "Run as infrastructure, not just hosted". */
+export const OPERATIONS = {
+  title: 'Run as infrastructure, not just hosted',
+  lead: 'Integration that is always on needs infrastructure and processes watched and managed 24x7. Change control, incident management and disaster recovery are documented, practised and backed by evidence, not just described on a product slide.',
+  items: [
+    { title: 'Watched 24x7', text: 'Continuous monitoring, with one support desk for every product.' },
+    { title: '99.9% uptime', text: 'Hosted on AWS, with availability committed in the SLA.' },
+    { title: 'One audit trail', text: 'Every flow can be traced, which matters more as AI agents start acting on your integrated data.' },
+    { title: 'Security', text: 'Controls aligned with ISO 27001 and SOC 2.' },
+  ],
+  results: {
+    title: 'Results as a Service',
+    text: 'With most software you buy a licence and the rest is up to you. GoHubX is delivered as Results as a Service: GoTatva owns the outcomes that matter to you, such as partners connected, shipments visible and issues resolved, and stays accountable for them. You get the result, not just another login.',
+  },
+}
+
+/** "GoHubX at a glance". `still` shows the value as written; `note` qualifies the label. */
+export const GOHUBX_AT_A_GLANCE = [
+  { value: 200, plus: true, label: 'Carrier network', note: 'Ready connections: TL, LTL, ocean, air and rail' },
+  { value: 100, plus: true, label: 'Telematics network', note: 'Ready connections' },
+  { value: PROJECTS.total, plus: true, label: 'Projects delivered', note: `${PROJECTS.otm}+ on Oracle OTM` },
+  { value: '1 day', still: true, label: 'Integration go-live', note: 'With specs and rules' },
+  { value: 'Days', still: true, label: 'Carrier onboarding', note: 'Days, not months' },
+  { value: '24x7', still: true, label: 'Operations', note: 'One support desk' },
+]
+
+/** The questions every integration vendor should answer, and the review GoTatva offers against them. */
+export const READINESS_REVIEW = {
+  lead: 'Whether you stay where you are or look at alternatives, put these to any integration vendor.',
+  questions: [
+    'Walk me through your change management: approvals, windows, rollback and customer notification.',
+    'Show me your SLA commitments and the last 90 days of measurement against them.',
+    'When did you last test disaster recovery? Show me the results, not the plan.',
+    'How are my integration processes and connections proactively monitored to prevent business impact?',
+    'What is my contractual remedy if you deploy outside an agreed change window?',
+  ],
+  offer: {
+    title: 'A 30-minute Operational Readiness Review',
+    text: 'A short review with no obligation. We go through these questions against your current set-up, then answer every one of them for GoHubX, with our own evidence on the table. It is not a migration pitch: you come away with a clear view of where your integration risk sits today.',
+    migration: 'If the review does point to a move, the risk is low. Automated migration tools carry your partner connections, maps and EDI flows across, old and new run side by side, and you cut over only when the results match.',
+    cta: 'Book your review',
+  },
+}

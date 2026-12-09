@@ -447,6 +447,24 @@ main:focus { outline: none; }
 @media (min-width: 640px) { .families, .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .families { grid-template-columns: repeat(3, minmax(0, 1fr)); } .why { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
+/* ---------- readiness review ---------- */
+.review-grid { display: grid; gap: 40px; }
+.review-questions { display: grid; counter-reset: question; border-top: 1px solid rgb(255 255 255 / 0.2); }
+.review-questions li { counter-increment: question; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 12px; padding-block: 18px; border-bottom: 1px solid rgb(255 255 255 / 0.12); color: var(--on-dark); font-size: 1.0625rem; line-height: 1.5; }
+.review-questions li::before { content: counter(question); color: var(--gold-hi); font-size: 1.25rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.review-verdict { margin-top: 20px; color: var(--on-dark-2); max-width: 58ch; }
+.review-offer { display: grid; gap: 14px; justify-items: start; align-content: start; padding: clamp(24px, 3vw, 36px); border-radius: var(--r-lg); background: var(--navy-2); border: 1px solid rgb(255 255 255 / 0.12); }
+.review-offer h3 { color: #fff; font-size: 1.375rem; }
+.review-offer p { color: var(--on-dark-2); }
+.review-offer .btn { margin-top: 8px; }
+@media (min-width: 960px) { .review-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: start; } }
+
+/* ---------- GoHubX: how it is run ---------- */
+.raas { display: grid; gap: 12px 48px; margin-top: clamp(40px, 5vw, 64px); padding: clamp(24px, 3vw, 40px); border-radius: var(--r-lg); background: var(--navy); }
+.raas h3 { color: #fff; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.02em; }
+.raas p { color: var(--on-dark-2); font-size: 1.0625rem; max-width: 62ch; }
+@media (min-width: 900px) { .raas { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); align-items: start; } }
+
 /* ---------- FAQ ---------- */
 .faq-wrap { display: grid; gap: 8px 64px; }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -724,6 +742,7 @@ main:focus { outline: none; }
 .fam-name h3 a { text-decoration: none; }
 .fam-name h3 a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
 .fam-name p { margin-top: 4px; color: var(--ink-2); }
+.fam-name .fam-promise { color: var(--ink); font-weight: 580; }
 .fam-products { display: flex; flex-wrap: wrap; gap: 8px; align-content: start; }
 .fam-products a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.9375rem; text-decoration: none; }
 .fam-products a { transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease); }
@@ -1049,7 +1068,8 @@ main:focus { outline: none; }
 .impact > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding-top: 18px; border-top: 1px solid var(--ink); }
 .impact dd { margin: 0; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
 .impact dt { color: var(--ink-2); font-size: 0.9875rem; line-height: 1.4; }
-@media (min-width: 900px) { .impact { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; } }
+.impact-note { display: block; margin-top: 2px; color: var(--ink-3); font-size: 0.875rem; }
+@media (min-width: 900px) { .impact { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; } .impact-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); gap: 12px; }
 .logos > li { display: grid; place-items: center; height: 88px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
 .logos > li > a { display: grid; place-items: center; width: 100%; height: 100%; }

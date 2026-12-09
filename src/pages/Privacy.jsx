@@ -1,6 +1,7 @@
 // Privacy notice for gotatva.com. It describes what this site actually does: no cookies, no analytics,
 // fonts served from the site itself, and a contact form that either opens the visitor's email app or,
 // when VITE_CONTACT_ENDPOINT is set at build time, posts to that service (named here automatically).
+// The booking buttons open COMPANY.booking, a page on another service, also named here automatically.
 // Update this page before adding analytics, chat or any other third-party script.
 import { COMPANY } from '../data/site.js'
 import DocPage from '../components/DocPage.jsx'
@@ -14,6 +15,7 @@ const endpointHost = (() => {
   }
 })()
 const mail = <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+const bookingHost = new URL(COMPANY.booking).host
 
 const SECTIONS = [
   {
@@ -51,6 +53,13 @@ const SECTIONS = [
         <p>The contact form does not send anything by itself. When you press the button, it opens your own email app with your message filled in, addressed to {mail}. Nothing is sent until you send that email.</p>
         <p>When you email us, we receive your email address, your message and anything else you include.</p>
       </>
+    ),
+  },
+  {
+    id: 'booking',
+    title: 'When you book a demo or a review',
+    body: (
+      <p>The Book a demo and Book your review buttons open GoTatva’s booking page on Microsoft Bookings ({bookingHost}), a Microsoft 365 service. The details you enter there, such as your name, email address and any notes, are handled by Microsoft and reach GoTatva’s calendar so that we can hold the meeting. Microsoft’s privacy statement covers that page.</p>
     ),
   },
   {

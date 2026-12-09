@@ -1,5 +1,6 @@
 // All six services, then managed services and the Oracle partnership. Content: src/data/company.js.
 import { Link } from '../router.jsx'
+import { inWords } from '../data/site.js'
 import { MANAGED, SERVICES } from '../data/company.js'
 import { Button, Head, PageHero, Section } from '../components/ui.jsx'
 import { OraclePartner } from '../components/Partners.jsx'
@@ -12,7 +13,7 @@ export default function ServicesOverview() {
         id="svc-title"
         className="hero-compact"
         title="Services"
-        lead="Six ways to work with GoTatva, from a single interface to a full Oracle programme, and the people to run it afterwards."
+        lead={`${inWords(SERVICES.length)} ways to work with GoTatva, from a single interface to a full Oracle programme, and the people to run it afterwards.`}
         actions={<Button to="/contact/">Talk to us about a project</Button>}
       />
 

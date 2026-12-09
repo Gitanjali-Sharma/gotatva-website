@@ -1,4 +1,4 @@
-import { COMPANY, FAMILIES, PAGED_PRODUCTS, PRODUCTS, PRODUCT_BY_ID, SEARCH_TITLES } from './data/site.js'
+import { COMPANY, FAMILIES, PAGED_PRODUCTS, PRODUCTS, PRODUCT_BY_ID, SEARCH_TITLES, listOf } from './data/site.js'
 import { POSTS, POST_BY_SLUG } from './blog.js'
 import { PERSON_BY_SLUG, TEAM } from './company.js'
 import { SERVICES } from './data/company.js'
@@ -68,12 +68,12 @@ const PAGES = {
   '/gohubx/': {
     page: 'gohubx',
     title: 'GoHubX integration platform | GoTatva',
-    description: `GoHubX connects, orchestrates and automates: integration, connectors, EDI, monitoring and security under ${PRODUCTS.length} products for logistics, trade, AI and Oracle OTM.`,
+    description: `GoHubX is one connected platform for ${PRODUCTS.length} business solutions in logistics, trade, AI, Oracle OTM and integration, with one sign-on, one audit trail and one support desk.`,
   },
   '/products/': {
     page: 'products',
     title: `All ${PRODUCTS.length} GoHubX products | GoTatva`,
-    description: `Browse and search ${PRODUCTS.length} GoHubX products in ${FAMILIES.length} families: logistics, trade and compliance, intelligence, GoBeyond-OTM, connect and platform.`,
+    description: `Browse and search ${PRODUCTS.length} GoHubX products in ${FAMILIES.length} families: ${listOf(FAMILIES.map((f) => f.name))}.`,
   },
   '/industries/': {
     page: 'industries',
