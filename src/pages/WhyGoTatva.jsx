@@ -4,20 +4,13 @@
 // read from those lists, never typed here.
 import { Link } from '../router.jsx'
 import { FAMILIES, MIDDLEWARE, PRODUCTS, listOf, productsIn } from '../data/site.js'
-import { FOUNDED, HQ, IMPACT, LOCATIONS, PRINCIPLES, SERVICES } from '../data/company.js'
+import { FOUNDED, HQ, LOCATIONS, PRINCIPLES, PROJECTS, SERVICES } from '../data/company.js'
 import { HAS_TEAM, LEADERSHIP } from '../company.js'
 import { ArrowLink, Button, Head, PageHero, Section } from '../components/ui.jsx'
 import { Impact, OraclePartner, PartnerLogos } from '../components/Partners.jsx'
 import { PeopleGrid } from '../components/People.jsx'
 import Closing from '../components/Closing.jsx'
 import ReadinessReview from '../components/ReadinessReview.jsx'
-
-/** A number from "GoTatva in numbers", as it reads on the page ("627+"). Stops the build if the label is gone. */
-function stat(label) {
-  const n = IMPACT.find((i) => i.label === label)
-  if (!n) throw new Error(`Why GoTatva: no number labelled "${label}" in IMPACT (src/data/company.js)`)
-  return `${n.value}${n.plus ? '+' : ''}`
-}
 
 const middleware = MIDDLEWARE.filter((m) => !/OTM|EDI|API/.test(m.name)).map((m) => m.name)
 const elsewhere = LOCATIONS.filter((l) => !l.hq).map((l) => l.country)
@@ -35,17 +28,17 @@ const REASONS = [
   },
   {
     title: 'Oracle OTM, end to end',
-    text: `From planning to freight payment: implementation, on-premise upgrades, configuration, carrier connectivity and support, with ${stat('TL and LTL carrier integrations')} TL and LTL carrier integrations behind us.`,
+    text: `From planning to freight payment: implementation, on-premise upgrades, configuration, carrier connectivity and support, with ${PROJECTS.otm}+ Oracle OTM projects behind us.`,
     link: ['/oracle-otm/', 'Oracle OTM'],
   },
   {
     title: 'Across Oracle, not only OTM',
-    text: `${stat('Oracle consultants')} Oracle consultants who implement and run Oracle Fusion Cloud, from Finance and HR to supply chain and trade.`,
+    text: 'Our Oracle consultants implement and run Oracle Fusion Cloud, from Finance and HR to supply chain and trade.',
     link: ['/services/oracle-fusion/', 'Oracle Fusion consulting'],
   },
   {
     title: 'Experience on every project',
-    text: `${stat('Collective years of experience')} collective years of experience across ${stat('Integration specialists')} integration specialists, ${stat('Oracle consultants')} Oracle consultants and ${stat('Full-stack developers')} full-stack developers.`,
+    text: `${PROJECTS.total}+ integration projects, delivered by integration consultants, Oracle OTM consultants and the engineers who build GoHubX.`,
     link: HAS_TEAM ? ['/company/team/', 'Meet the team'] : ['/careers/', 'The work each team does'],
   },
   {

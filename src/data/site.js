@@ -2,6 +2,7 @@
 // (brochures.json); company copy is taken from GoTatva's capability statement and OTM brochure covers.
 // Counts are derived from the lists, never typed, so they cannot drift apart.
 import data from './brochures.json'
+import { CONNECTORS, PROJECTS, SOLUTIONS } from './company.js'
 
 export const COMPANY = {
   name: 'GoTatva',
@@ -141,6 +142,17 @@ export const PLATFORM_MODULES = data.platform.modules || []
 /** A count as a word, for headings such as "Five families": derived counts read naturally and still cannot drift. */
 const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
 export const inWords = (n) => NUMBER_WORDS[n] || String(n)
+
+/** "GoTatva experience and capabilities at a glance", as in the GoHubX Products Overview (December 2026).
+ *  Kept here, beside the families it counts. Shown on the home page's numbers card and in "GoTatva in numbers". `plus` shows the number as a minimum,
+ *  `still` shows the value as written, `note` is the line under the label and `icon` the picture on the home card. */
+export const IMPACT = [
+  { value: SOLUTIONS, plus: true, label: 'Business solutions', note: `Across ${inWords(FAMILIES.length).toLowerCase()} solution families`, icon: 'layers' },
+  { value: CONNECTORS.carriers, plus: true, label: 'Prebuilt carrier connectors', note: 'Across TL/LTL, ocean, air and rail', icon: 'truck' },
+  { value: CONNECTORS.telematics, plus: true, label: 'Prebuilt telematics providers', note: 'Ready to connect across fleets', icon: 'radio-tower' },
+  { value: PROJECTS.total, plus: true, label: 'Integration project experience', note: `Including ${PROJECTS.otm}+ Oracle OTM projects`, icon: 'clipboard-check' },
+  { value: 'ISO & SOC 2', still: true, label: 'Security readiness', note: 'ISO and SOC 2 readiness, so customer data stays secure', icon: 'shield-check' },
+]
 
 /** "a, b and c" */
 export const listOf = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`)

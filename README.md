@@ -141,10 +141,12 @@ cross-origin requests from the site's domain.
 
 Counts on the site (products per family, products, families, the vendor questions, open roles,
 locations) are worked out from these lists, never typed by hand, so they cannot drift apart. The
-numbers in "GoTatva in numbers" (carrier integrations, years of experience, specialists) are copied
-from gotatva.com as published; change them in `IMPACT` in `src/data/company.js`. The project count
-(120+, 50+ on Oracle OTM) is the newer figure from December 2026 and lives in `PROJECTS` in the same
-file, so the home page and "GoHubX at a glance" always agree.
+numbers on the home page's numbers card and in "GoTatva in numbers" are "GoTatva experience and
+capabilities at a glance" from the GoHubX Products Overview (December 2026): 30+ business
+solutions, 200+ prebuilt carrier connectors, 100+ prebuilt telematics providers, 120+ integration
+projects (50+ on Oracle OTM) and ISO and SOC 2 readiness. The figures live in `SOLUTIONS`,
+`CONNECTORS` and `PROJECTS` in `src/data/company.js`, so the home page and "GoHubX at a glance"
+always agree; the list of figures with their labels is `IMPACT` in `src/data/site.js`.
 
 When products or brochures change in GT-GoHubX, regenerate `src/data/brochures.json` from those two
 files, copy the new PDFs into `public/downloads/brochures/`, and rebuild. To add a product, put its
@@ -338,10 +340,11 @@ the order listed. Photos are cropped to 3:2, so keep people away from the edges.
 there now are placeholders**: replace each one with a real photo, or set `show: false`, before
 launch. With no photos shown, the strip is left out of the page.
 
-On the partners page, both strips move slowly to the side on their own and loop without a seam.
-They stop while the pointer is over them or a link inside has focus, and the button under each
-strip stops and starts it. Visitors who set "reduce motion" see the logos and photos standing still,
-each one once.
+The logos (on the home, Why GoTatva, Company and partners pages) and the partner photos are in
+sliders that move slowly to the side on their own and loop without a seam. A slider stops while the
+pointer is over it or a link inside has focus. Visitors who set "reduce motion" get the same slider
+without the automatic movement: they move it by swiping, scrolling or pressing the arrow buttons
+above it, and see each logo once.
 
 The build stops with the file and field named when something is missing or wrong: a required field,
 a group other than leadership or team, a photo or logo that is not uploaded to the site, a website
@@ -372,9 +375,10 @@ actually does, but they are not legal advice. Have them approved before launch:
 
 ## Before launch: confirm the content taken from gotatva.com
 
-- **Numbers**: projects, carrier integrations, years of experience and team sizes are copied from
-  gotatva.com as published. Confirm they are current. The gotatva.com stat "3 markets: US, Europe,
-  Asia" is left out, because no European location is listed.
+- **Numbers**: the figures come from the GoHubX Products Overview (see Where the content comes
+  from). The gotatva.com figures (627+ carrier integrations, 316+ years of experience and the team
+  sizes) are no longer shown. The founding year (2019) and the locations still come from gotatva.com:
+  confirm they are current.
 - **Partner and customer logos**: get written permission from each company before showing its
   logo, and remove any you do not have (set `show: false` in the dashboard).
 - **Oracle**: the site says GoTatva is an Oracle partner and shows the Oracle logo. Confirm the
