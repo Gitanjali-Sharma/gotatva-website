@@ -1,7 +1,9 @@
+// Home page, laid out after the December 2026 redesign brief: a photo hero, a numbers card over its edge,
+// three ways to work with GoTatva, the operating principle, the GoHubX platform band, logos, the integration
+// story, product screens, an about block, the readiness review, questions, the blog and the closing band.
 import { Link } from '../router.jsx'
-import { COMPANY, DATA_SOURCES, EDI_CYCLE, FAMILIES, MIDDLEWARE, PRODUCTS, PRODUCT_BY_ID, listOf, productsIn } from '../data/site.js'
-import { ArrowLink, Button, Chips, Head, Icon, Section } from '../components/ui.jsx'
-import LayerStack from '../components/LayerStack.jsx'
+import { COMPANY, DATA_SOURCES, EDI_CYCLE, FAMILIES, MIDDLEWARE, OTM_CAPABILITIES, PRODUCTS, PRODUCT_BY_ID, inWords, listOf, productsIn } from '../data/site.js'
+import { ArrowLink, Button, Head, Icon, Section } from '../components/ui.jsx'
 import FlowStory from '../components/FlowStory.jsx'
 import Closing from '../components/Closing.jsx'
 import Statement from '../components/Statement.jsx'
@@ -10,11 +12,48 @@ import Showcase from '../components/Showcase.jsx'
 import Words from '../components/Words.jsx'
 import { RecentPostsSlider } from '../components/PostList.jsx'
 import { HAS_BLOG, POSTS } from '../blog.js'
-import { FOUNDED, IMPACT, LOCATIONS, OPERATING_PRINCIPLE, SERVICES } from '../data/company.js'
-import { Impact, PartnerLogos } from '../components/Partners.jsx'
+import { FOUNDED, HQ, IMPACT, LOCATIONS, ONE_PLATFORM, OPERATING_PRINCIPLE, SERVICES } from '../data/company.js'
+import { PartnerLogos } from '../components/Partners.jsx'
+import { ABOUT_PHOTO, HOME_PHOTO, PHOTOS, photoFiles } from '../data/photos.js'
 
 const SHOWCASE = ['goparcel', 'gosettle', 'goai', 'goinspect']
 const platformNames = productsIn('platform').map((p) => p.name)
+const home = photoFiles(HOME_PHOTO)
+/** A number from "GoTatva in numbers", as shown there ("40+"). Stops the build if the label is not in IMPACT. */
+const stat = (label) => {
+  const n = IMPACT.find((i) => i.label === label)
+  if (!n) throw new Error(`IMPACT in src/data/company.js has no "${label}"`)
+  return `${n.value}${n.plus ? '+' : ''}`
+}
+const about = photoFiles(ABOUT_PHOTO)
+
+/** The three ways to work with GoTatva, each with what it covers, taken from the lists the rest of the site uses. */
+const WAYS = [
+  {
+    icon: 'cable',
+    title: 'Integration services',
+    line: 'Interfaces designed, built and run on the middleware you already license.',
+    items: MIDDLEWARE.filter((m) => m.name !== 'Oracle OTM').slice(0, 5).map((m) => m.name),
+    to: '/services/integration/',
+    link: 'Enterprise integration',
+  },
+  {
+    icon: 'route',
+    title: 'Oracle OTM',
+    line: 'A dedicated practice for the transportation system your freight runs on.',
+    items: OTM_CAPABILITIES.filter((c) => c !== 'Oracle OTM'),
+    to: '/oracle-otm/',
+    link: 'Oracle OTM practice',
+  },
+  {
+    icon: 'layers',
+    title: 'GoHubX platform',
+    line: `${PRODUCTS.length} products on the platform GoTatva engineers itself.`,
+    items: FAMILIES.map((f) => `${f.name}: ${productsIn(f.id).length}`),
+    to: '/gohubx/',
+    link: 'The GoHubX platform',
+  },
+]
 
 const FAQ = [
   {
@@ -49,69 +88,97 @@ const WHY = [
 export default function Home() {
   return (
     <>
-      <section data-scroll="leave" className="hero band-dark" aria-labelledby="hero-title">
-        <div className="wrap hero-grid">
+      <section className="hero hero-home" aria-labelledby="hero-title" style={{ '--hero-photo': `url(${home.large})`, '--hero-photo-sm': `url(${home.small})` }}>
+        <div className="wrap">
           <div className="hero-copy">
             <p className="hero-kicker">{COMPANY.tagline}</p>
             <h1 id="hero-title" className="h1"><Words text="We connect the systems your supply chain runs on." /></h1>
             <p className="hero-lead">{COMPANY.statement}</p>
             <div className="hero-actions">
-              <Button to="/contact/?interest=integration">Talk to an integration expert</Button>
+              <Button to={COMPANY.booking}>Book a demo</Button>
               <Button to="/gohubx/" kind="ghost">Explore GoHubX</Button>
             </div>
           </div>
-          <div className="hero-art">
-            <LayerStack
-              label="Diagram: trading partners connect through the integration layer to enterprise applications."
-              layers={[{ label: 'Trading partners' }, { label: 'Integration layer', tone: 'gold' }, { label: 'Enterprise applications' }]}
-            />
-          </div>
-        </div>
-        <div className="wrap hero-foot">
-          <p>We work on the middleware you already run</p>
-          <Chips items={MIDDLEWARE.map((m) => m.name)} tone="dark" />
+          <ol className="lane" aria-label="One load tender, as a GoTatva integration carries it between OTM and a carrier">
+            {EDI_CYCLE.map((m, i) => (
+              <li key={m.code} className={`lane-msg lane-${m.dir}`} style={{ '--i': i }}>
+                <b>EDI {m.code}</b>
+                <span>{m.short}</span>
+                <small>{m.dir === 'out' ? 'OTM to carrier' : 'Carrier to OTM'}</small>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <Statement label="Our operating principle" text={OPERATING_PRINCIPLE} />
-
-      <Section tone="soft" label="GoTatva in numbers" className="home-proof">
-        <Head title="GoTatva in numbers" lead={`Founded in ${FOUNDED}, headquartered in Hyderabad, with locations in ${LOCATIONS.filter((l) => !l.hq).map((l) => l.country).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`} />
-        <Impact items={IMPACT.slice(0, 4)} />
-        <div className="home-logos">
-          <PartnerLogos level={3} title="Our partners and customers" lead="" />
+      <div className="proof-band">
+        <div className="wrap">
+          <dl className="proof-card" aria-label="GoTatva in numbers">
+            {IMPACT.slice(0, 4).map((n) => (
+              <div key={n.label}>
+                <Icon name={n.icon} size={30} />
+                <dt>{n.label}</dt>
+                <dd>{n.still ? n.value : <span data-count>{n.value}</span>}{n.plus && <><span aria-hidden="true">+</span><span className="sr-only"> or more</span></>}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+      </div>
+
+      <Section tone="soft" label="What we do" className="ways-band">
+        <Head title="Three ways we keep your supply chain connected" lead={`Founded in ${FOUNDED} and headquartered in ${HQ.place}, with locations in ${listOf(LOCATIONS.filter((l) => !l.hq).map((l) => l.country))}.`} />
+        <ul className="ways">
+          {WAYS.map((w, i) => (
+            <li key={w.title} className="way" data-reveal style={{ '--i': i }}>
+              <Icon name={w.icon} size={40} className="way-icon" />
+              <h3>{w.title}</h3>
+              <p>{w.line}</p>
+              <ul className="way-list">
+                {w.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <Link to={w.to} className="arrow-link">{w.link}</Link>
+            </li>
+          ))}
+        </ul>
+        <p className="tiles-more" data-reveal><ArrowLink to="/services/">{`All ${SERVICES.length} services, including Oracle Fusion, software development and staff augmentation`}</ArrowLink></p>
       </Section>
 
-      <Section label="Three ways to work with us">
-        <Head title="Three ways we keep your supply chain connected" lead="Integration services on your platforms, a dedicated Oracle OTM practice, and GoHubX for the problems no middleware solves on its own." />
-        <div className="tiles">
-          <Link to="/services/integration/" className="tile" data-reveal style={{ '--i': 0 }}>
-            <span className="tile-art tile-mw" aria-hidden="true">
-              {MIDDLEWARE.slice(0, 7).map((m) => <span key={m.name}>{m.name}</span>)}
-            </span>
-            <h3>Integration services</h3>
-            <p>Interfaces designed, built and run on Oracle Integration Cloud, SOA Suite, MuleSoft, SAP PI/PO, IBM Sterling and Justransform.</p>
-            <span className="arrow-link">Enterprise integration</span>
-          </Link>
-          <Link to="/oracle-otm/" className="tile" data-reveal style={{ '--i': 1 }}>
-            <span className="tile-art tile-edi" aria-hidden="true">
-              {EDI_CYCLE.map((m) => <span key={m.code}><b>{m.code}</b>{m.short}</span>)}
-            </span>
-            <h3>Oracle OTM</h3>
-            <p>Integration architecture, carrier connectivity, rates and master data, OTM migration and products built for OTM.</p>
-            <span className="arrow-link">Oracle OTM practice</span>
-          </Link>
-          <Link to="/gohubx/" className="tile" data-reveal style={{ '--i': 2 }}>
-            <span className="tile-art tile-fam" aria-hidden="true">
-              {FAMILIES.map((f) => <span key={f.id}><Icon name={f.icon} size={16} /><i>{f.name}</i><b>{productsIn(f.id).length}</b></span>)}
-            </span>
-            <h3>GoHubX platform</h3>
-            <p>{PRODUCTS.length} products for logistics, trade, AI, Oracle OTM and integration, on the platform we engineer ourselves.</p>
-            <span className="arrow-link">The GoHubX platform</span>
-          </Link>
+      <Statement label="Our operating principle" text={OPERATING_PRINCIPLE} />
+
+      <section className="band band-dark platform-band" aria-labelledby="platform-title">
+        <div className="wrap">
+          <div className="platform-grid">
+            <div className="platform-copy">
+              <img src="/brand/gohubx-on-dark.webp" alt="GoHubX" width="229" height="40" loading="lazy" />
+              <h2 id="platform-title" className="h2"><Words text="One connected platform for every logistics need" /></h2>
+              <p>{PRODUCTS.length} business solutions in {inWords(FAMILIES.length).toLowerCase()} families. Each solves one business problem and sells on its own; the Platform family comes with every subscription.</p>
+              <div className="hero-actions">
+                <Button to="/gohubx/">Explore GoHubX</Button>
+                <Button to="/products/" kind="ghost">All {PRODUCTS.length} products</Button>
+              </div>
+            </div>
+            <ul className="platform-families">
+              {FAMILIES.map((f, i) => (
+                <li key={f.id} data-reveal style={{ '--i': i }}>
+                  <Link to={`/products/#${f.id}`}>
+                    <Icon name={f.icon} size={26} />
+                    <strong>{f.name}</strong>
+                    <span>{productsIn(f.id).length} {productsIn(f.id).length === 1 ? 'product' : 'products'}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ul className="platform-ones" aria-label="What every GoHubX product shares">
+            {ONE_PLATFORM.map((o) => (
+              <li key={o.label}><Icon name={o.icon} size={30} />{o.label}</li>
+            ))}
+          </ul>
         </div>
-        <p className="tiles-more" data-reveal><ArrowLink to="/services/">{`All ${SERVICES.length} services, including Oracle Fusion, software development and staff augmentation`}</ArrowLink></p>
+      </section>
+
+      <Section label="Partners and customers" className="logos-band">
+        <PartnerLogos level={2} title="Our partners and customers" lead="" />
       </Section>
 
       <Section tone="soft" label="How an integration works">
@@ -126,27 +193,19 @@ export default function Home() {
         <Showcase products={SHOWCASE.map((id) => PRODUCT_BY_ID[id])} />
       </Section>
 
-      <Section label="Product families">
-        <Head title={`${PRODUCTS.length} products. Each one solves a single business problem.`} lead="Start with the problem that costs you most, and add products as you need them." />
-        <div className="families">
-          {FAMILIES.map((f, i) => (
-            <Link key={f.id} to={`/products/#${f.id}`} className="family" data-reveal style={{ '--i': i }}>
-              <div className="family-head">
-                <h3>{f.name}</h3>
-                <span className="family-count"><b data-count>{productsIn(f.id).length}</b> {productsIn(f.id).length === 1 ? 'product' : 'products'}</span>
-              </div>
-              <p>{f.promise}</p>
-              <span className="family-list">{productsIn(f.id).map((p) => p.name).join(', ')}</span>
-            </Link>
-          ))}
+      <Section tone="soft" label="About GoTatva">
+        <div className="about">
+          <div className="about-copy" data-reveal>
+            <Head title="About GoTatva" align="stack" />
+            <p>{COMPANY.architecture} {stat('Integration specialists')} integration specialists, {stat('Oracle consultants')} Oracle consultants and {stat('Full-stack developers')} full-stack developers, with {stat('Collective years of experience')} years of experience between them.</p>
+            <Button to="/company/" kind="outline">More about GoTatva</Button>
+          </div>
+          <img className="about-photo" src={about.large} srcSet={`${about.small} 960w, ${about.large} 1920w`} sizes="(min-width: 960px) 50vw, 100vw" alt={PHOTOS[ABOUT_PHOTO].alt} width="1920" height="1280" loading="lazy" decoding="async" data-reveal />
         </div>
-      </Section>
-
-      <Section tone="soft" label="Why GoTatva">
-        <Head title="Why teams choose GoTatva" />
-        <ul className="why">
+        <ul className="values">
           {WHY.map((w, i) => (
             <li key={w.title} data-reveal style={{ '--i': i }}>
+              <Icon name={w.icon} size={36} />
               <h3>{w.title}</h3>
               <p>{w.text}</p>
             </li>

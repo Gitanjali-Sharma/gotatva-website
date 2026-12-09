@@ -49,7 +49,7 @@ function Plate({ cy, layer, index, count, variant, first }) {
     return [lerp(L, Tp, s), lerp(B, R, s), lerp(L, B, s), lerp(Tp, R, s)]
   })
   const k = index - (count - 1) / 2
-  const lines = splitLabel(layer.label.toUpperCase())
+  const lines = splitLabel(layer.label)
   return (
     <g className="spread" style={{ '--k': k }}>
       <g className="drop" style={{ '--d': `${0.12 + index * 0.14}s` }}>

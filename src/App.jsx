@@ -1,9 +1,11 @@
-// Inter with its optical-size axis: large headlines get Inter Display's tighter shapes automatically.
+// Inter with its optical-size axis for reading; Sora, a geometric sans, for headings.
 import '@fontsource-variable/inter/opsz.css'
+import '@fontsource-variable/sora/wght.css'
 import './styles/global.css'
 import { useEffect } from 'react'
 import { Router, useRouter } from './router.jsx'
 import { metaFor } from './routes.js'
+import { heroPhotoFor, photoFiles } from './data/photos.js'
 import { useCountUp, useScrollScenes } from './motion.js'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -88,12 +90,18 @@ function Shell() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Header />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} style={heroPhotoStyle(path)}>
         <Page meta={meta} />
       </main>
       <Footer />
     </>
   )
+}
+
+/** Every page hero shows a photo behind a navy veil; which photo depends on the section of the site. */
+function heroPhotoStyle(path) {
+  const { large, small } = photoFiles(heroPhotoFor(path))
+  return { '--hero-photo': `url(${large})`, '--hero-photo-sm': `url(${small})` }
 }
 
 export default function App({ url }) {
