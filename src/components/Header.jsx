@@ -128,10 +128,12 @@ export default function Header() {
   const inMore = MORE_LINKS.some((n) => path.startsWith(n.to))
 
   return (
-    <header className={`site-header${scrolled ? ' scrolled' : ''}${mobile ? ' menu-open' : ''}`}>
+    // Over a page's photo hero the header is transparent; once the page scrolls, or a menu opens, it turns white.
+    <header className={`site-header${scrolled ? ' scrolled' : ''}${mobile ? ' menu-open' : ''}${menu ? ' menu-shown' : ''}`}>
       <div className="header-inner wrap">
         <Link to="/" className="brand" aria-label="GoTatva home">
-          <img src="/brand/gotatva-on-dark.webp" alt="GoTatva" width="223" height="40" />
+          <img className="brand-on-dark" src="/brand/gotatva-on-dark.webp" alt="GoTatva" width="223" height="40" />
+          <img className="brand-on-light" src="/brand/gotatva-on-light.webp" alt="" width="223" height="40" />
         </Link>
 
         <nav className="nav-desktop" aria-label="Main">
@@ -182,7 +184,7 @@ export default function Header() {
                   ))}
                 </ul>
                 <div className="mega-aside">
-                  <img src="/brand/gohubx-on-dark.webp" alt="GoHubX" width="183" height="32" loading="lazy" />
+                  <img src="/brand/gohubx-on-light.webp" alt="GoHubX" width="183" height="32" loading="lazy" />
                   <p>Connect. Orchestrate. Automate. {PRODUCTS.length} products on one integration platform.</p>
                   <ul className="mega-links">
                     <li><Link to="/gohubx/">The platform</Link></li>

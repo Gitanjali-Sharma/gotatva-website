@@ -14,7 +14,7 @@ export default function GoHubX() {
           <div className="hero-copy">
             <img className="hero-logo" src="/brand/gohubx-on-dark.webp" alt="GoHubX" width="274" height="48" />
             <h1 id="gx-title" className="h1"><Words text="Connect. Orchestrate. Automate." /></h1>
-            <p className="hero-lead">{PRODUCTS.length} business solutions in {inWords(FAMILIES.length).toLowerCase()} families, for logistics, trade, AI, Oracle OTM and integration, on one connected platform: {listOf(ONE_PLATFORM.map((o) => o.toLowerCase()))}. Start with the problem that costs you most.</p>
+            <p className="hero-lead">{PRODUCTS.length} business solutions in {inWords(FAMILIES.length).toLowerCase()} families, for logistics, trade, AI, Oracle OTM and integration, on one connected platform: {listOf(ONE_PLATFORM.map((o) => o.label.toLowerCase()))}. Start with the problem that costs you most.</p>
             <div className="hero-actions">
               <Button to="/products/">Browse the products</Button>
               <Button to={DOWNLOADS[0].file} kind="ghost" icon="download" download>Portfolio PDF</Button>

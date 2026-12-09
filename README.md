@@ -417,6 +417,7 @@ it stronger. Add them only where they are true and approved:
 - Case studies with numbers the client has agreed to publish.
 - Photos for team members who have none, and LinkedIn profile links.
 - Real partner photos in place of the six placeholders on `/company/partners/` (or hide them).
+- GoTatva's own photos in place of the Unsplash placeholders in `src/data/photos.js` (see Photos and the header).
 - Street addresses for the offices outside India, if you want them shown.
 - Certifications, only once they are held.
 - A dedicated careers email address, if you would rather not receive applications through the
@@ -441,11 +442,11 @@ src/blog.js             the list of posts, and loading each post's text
 src/company.js          team members, open positions and logos, from the content files
 src/routes.js           every route with its title and description (titles of 60 characters or fewer)
 src/motion.js           scroll engine (--p on [data-scroll] elements) and number count-up
-src/data/               site.js (company facts, lists), company.js (services, numbers, Oracle, locations from gotatva.com), brochures.json (product content)
+src/data/               site.js (company facts, lists), company.js (services, numbers, Oracle, locations from gotatva.com), photos.js (hero and about photos), brochures.json (product content)
 src/components/         header, footer, page hero, policy page layout, LayerStack, FlowStory, product screens, cards, People (team cards), Partners (logos, scrolling strips, Oracle, numbers), ReadinessReview (vendor questions and the booking offer)
 src/pages/              one file per page (see Pages above), plus NotFound
 src/styles/global.css   design tokens, layout and all motion
-public/                 logos, icons, Open Graph image, brochure PDFs, uploads/ (blog pictures, team photos, partner logos)
+public/                 logos, icons, Open Graph image, brochure PDFs, photos/ (hero photos), uploads/ (blog pictures, team photos, partner logos)
 ```
 
 ## Design rules
@@ -454,14 +455,35 @@ Keep these when you add a page, so the site stays consistent:
 
 - **Navy and white carry the page; gold means "moving or current"**: a message in transit, the step
   you are on, the main action. Do not use gold to decorate a word or a card.
-- **Type is Inter with optical sizes**, the brochures' typeface. Headlines get the Display cut
-  automatically; do not add a second display font.
+- **Two typefaces**: Sora (600) for headings, numbers and the statement, Inter for everything else.
+  Both are self-hosted through `@fontsource-variable`, so the site makes no font requests to Google.
+  Headings are in sentence case.
 - **Buttons say what happens** ("Write to us about a role") and carry an icon only when it adds
   meaning: download, a jump down the page, or a link that leaves the site.
 - **Structure is information.** Numbers only for real sequences (Design, Build, Run; how to apply).
-  Rules and borders group content; there are no decorative icon tiles.
+  Rules, borders and cards group content. An icon always sits next to the heading or number it
+  describes, never on its own.
+- **Section headings** are centred with a short gold rule under them (`<Head>`); `align="stack"`
+  left-aligns a heading that sits beside other content.
 - **Lists in sentences**: "A, B and C", not "A · B · C". The only middle dots are in the brand
   tagline from the brochure covers.
+
+## Photos and the header
+
+The layout follows a corporate pattern: full-width photo heroes behind a navy veil, a header that
+sits clear over the photo and turns white once you scroll, then alternating white, mist (`#EEF2F7`)
+and navy sections.
+
+- **Photos** are listed in `src/data/photos.js`. `HERO_PHOTOS` picks the hero photo for each part of
+  the site by path (the longest matching prefix wins); `HOME_PHOTO` and `ABOUT_PHOTO` are the two on
+  the home page. Each photo has two files in `public/photos/`, `<name>-1920.webp` for wide screens and
+  `<name>-960.webp` for phones, both cropped to 3:2.
+- **The current photos are placeholders** from Unsplash (free under the Unsplash License). Before
+  launch, replace them with GoTatva's own: keep the file names, or add a new name to `PHOTOS` and
+  point `HERO_PHOTOS` at it. The build stops if a page asks for a photo that is not listed.
+- **The header** is clear only while a photo hero is the first thing on the page and the visitor has
+  not scrolled. A page without a photo hero (today only Contact) gets the white header straight away. Both
+  logos are in the header; CSS shows the one that fits the background.
 
 ## Motion and accessibility
 
@@ -476,7 +498,7 @@ turns `--p` into movement.
 | Hero drifts away: copy rises and fades, picture sinks back | Every page hero | `data-scroll="leave"` on the section |
 | Statement lights up word by word | Home, below the hero | `<Statement text="..." accent={[...]} />` |
 | Pinned showcase: the window grows, then the products take turns | Home, product screens (wide screens only) | `<Showcase products={[...]} />` |
-| Dark section widens from a rounded card to full width | Home showcase, OTM screens, every closing band | `data-scroll="expand"` |
+| Dark section widens from a rounded card to full width | Home showcase, OTM screens | `data-scroll="expand"` |
 | Numbers count up | Product facts, home family counts | `data-count` on the element holding the number |
 | Product window tilts up into place | Product page hero | Automatic |
 | Layer diagram plates drop in, messages travel, plates spread on scroll | Heroes with the layer diagram | `<LayerStack />` |

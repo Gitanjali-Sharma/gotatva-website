@@ -20,16 +20,17 @@ export const HQ = LOCATIONS.find((l) => l.hq)
  *  December 2026. gotatva.com still said 69+ when it was read; this newer figure is used everywhere here. */
 export const PROJECTS = { total: 120, otm: 50 }
 
-/** "Our impact, in numbers" on gotatva.com, with the newer project count. `plus` shows the number as a minimum. */
+/** "Our impact, in numbers" on gotatva.com, with the newer project count. `plus` shows the number as a minimum;
+ *  `icon` is the picture beside it on the home page's numbers card. */
 export const IMPACT = [
-  { value: FOUNDED, label: 'Founded', still: true },
-  { value: PROJECTS.total, plus: true, label: 'Integration projects' },
-  { value: 627, plus: true, label: 'TL and LTL carrier integrations' },
-  { value: 316, plus: true, label: 'Collective years of experience' },
-  { value: 40, plus: true, label: 'Integration specialists' },
-  { value: 16, plus: true, label: 'Oracle consultants' },
-  { value: 20, plus: true, label: 'Full-stack developers' },
-  { value: LOCATIONS.length, label: 'Locations' },
+  { value: FOUNDED, label: 'Founded', still: true, icon: 'calendar-days' },
+  { value: PROJECTS.total, plus: true, label: 'Integration projects', icon: 'clipboard-check' },
+  { value: 627, plus: true, label: 'TL and LTL carrier integrations', icon: 'truck' },
+  { value: 316, plus: true, label: 'Collective years of experience', icon: 'clock' },
+  { value: 40, plus: true, label: 'Integration specialists', icon: 'users' },
+  { value: 16, plus: true, label: 'Oracle consultants', icon: 'database' },
+  { value: 20, plus: true, label: 'Full-stack developers', icon: 'square-terminal' },
+  { value: LOCATIONS.length, label: 'Locations', icon: 'map-pin' },
 ]
 
 export const PURPOSE = [
@@ -144,7 +145,12 @@ export const OPERATING_PRINCIPLE =
   'Integration is not a SaaS productivity tool. It is infrastructure. It sits between your ERP, WMS, carriers, suppliers and customers, and when it fails, shipments stall, invoices stop and your partners notice before you do. Operational excellence is not a feature. It is table stakes.'
 
 /** One connected platform: what every GoHubX product shares. */
-export const ONE_PLATFORM = ['One sign-on', 'One audit trail', 'One support desk', 'One contract']
+export const ONE_PLATFORM = [
+  { label: 'One sign-on', icon: 'lock' },
+  { label: 'One audit trail', icon: 'scroll-text' },
+  { label: 'One support desk', icon: 'life-buoy' },
+  { label: 'One contract', icon: 'file-pen' },
+]
 
 /** "Run as infrastructure, not just hosted". */
 export const OPERATIONS = {
