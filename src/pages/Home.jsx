@@ -5,11 +5,12 @@ import LayerStack from '../components/LayerStack.jsx'
 import FlowStory from '../components/FlowStory.jsx'
 import Closing from '../components/Closing.jsx'
 import Statement from '../components/Statement.jsx'
+import ReadinessReview from '../components/ReadinessReview.jsx'
 import Showcase from '../components/Showcase.jsx'
 import Words from '../components/Words.jsx'
 import { RecentPostsSlider } from '../components/PostList.jsx'
 import { HAS_BLOG, POSTS } from '../blog.js'
-import { FOUNDED, IMPACT, LOCATIONS, SERVICES } from '../data/company.js'
+import { FOUNDED, IMPACT, LOCATIONS, OPERATING_PRINCIPLE, SERVICES } from '../data/company.js'
 import { Impact, PartnerLogos } from '../components/Partners.jsx'
 
 const SHOWCASE = ['goparcel', 'gosettle', 'goai', 'goinspect']
@@ -72,10 +73,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Statement
-        label="What we do"
-        text="Orders, load tenders, shipment status and invoices pass between carriers, suppliers and your own systems every day. Each handover is an integration. GoTatva designs, builds and runs them, on the middleware you already use or on GoHubX."
-      />
+      <Statement label="Our operating principle" text={OPERATING_PRINCIPLE} />
 
       <Section tone="soft" label="GoTatva in numbers" className="home-proof">
         <Head title="GoTatva in numbers" lead={`Founded in ${FOUNDED}, headquartered in Hyderabad, with locations in ${LOCATIONS.filter((l) => !l.hq).map((l) => l.country).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`} />
@@ -155,6 +153,8 @@ export default function Home() {
           ))}
         </ul>
       </Section>
+
+      <ReadinessReview />
 
       <Section label="Questions">
         <div className="faq-wrap">

@@ -10,6 +10,7 @@ import { ArrowLink, Button, Head, PageHero, Section } from '../components/ui.jsx
 import { Impact, OraclePartner, PartnerLogos } from '../components/Partners.jsx'
 import { PeopleGrid } from '../components/People.jsx'
 import Closing from '../components/Closing.jsx'
+import ReadinessReview from '../components/ReadinessReview.jsx'
 
 /** A number from "GoTatva in numbers", as it reads on the page ("627+"). Stops the build if the label is gone. */
 function stat(label) {
@@ -136,6 +137,8 @@ export default function WhyGoTatva() {
           ))}
         </ul>
       </Section>
+
+      <ReadinessReview />
 
       <Section tone="soft" label="Partners and customers">
         <PartnerLogos />

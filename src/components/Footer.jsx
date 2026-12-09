@@ -10,15 +10,15 @@ const COLUMNS = [
   },
   {
     title: 'GoHubX',
-    links: [['The platform', '/gohubx/'], [`All ${PRODUCTS.length} products`, '/products/'], ...FAMILIES.map((f) => [f.name, `/products/#${f.id}`])],
+    links: [['The platform', '/gohubx/'], [`All ${PRODUCTS.length} products`, '/products/'], ...FAMILIES.map((f) => [f.name, `/products/#${f.id}`]), ['Brochures and documentation', '/resources/']],
   },
   {
     title: 'Company',
-    links: [['About GoTatva', '/company/'], ['Why GoTatva', '/why-gotatva/'], ...(HAS_TEAM ? [['Meet the team', '/company/team/']] : []), ['Partners and customers', '/company/partners/'], ['Blog', '/blog/']],
+    links: [['About GoTatva', '/company/'], ['Why GoTatva', '/why-gotatva/'], ...(HAS_TEAM ? [['Meet the team', '/company/team/']] : []), ['Partners and customers', '/company/partners/'], ['Careers', '/careers/'], ['Blog', '/blog/']],
   },
   {
-    title: 'Resources',
-    links: [['Industries', '/industries/'], ['Careers', '/careers/'], ['Brochures and documentation', '/resources/'], ['Contact', '/contact/']],
+    title: 'Connect',
+    links: [['Book a demo', COMPANY.booking], ['Contact', '/contact/'], ['LinkedIn', COMPANY.linkedin]],
   },
 ]
 
@@ -66,7 +66,6 @@ export default function Footer() {
         <p>© {__BUILD_YEAR__} {COMPANY.legal}. GoHubX is a product of GoTatva.</p>
         <ul className="footer-legal" aria-label="About this site">
           {LEGAL.map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}
-          <li><a href={COMPANY.linkedin}>LinkedIn</a></li>
           {COMPANY.sites.filter((s) => !s.href.includes('gotatva.com')).map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}
         </ul>
       </div>

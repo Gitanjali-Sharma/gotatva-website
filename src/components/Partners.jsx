@@ -93,13 +93,14 @@ export function OraclePartner({ children }) {
   )
 }
 
-/** The numbers, as on gotatva.com. Each holds its real value in the HTML and counts up on screen. */
-export function Impact({ items = IMPACT, tone = 'light' }) {
+/** Numbers with their labels. Each holds its real value in the HTML and counts up on screen; `still` values
+ *  (a year, or words such as "24x7") show as written, and a `note` qualifies the label. */
+export function Impact({ items = IMPACT, tone = 'light', columns = 4 }) {
   return (
-    <dl className={`impact impact-${tone}`}>
+    <dl className={`impact impact-${tone} impact-cols-${columns}`}>
       {items.map((n, i) => (
-        <div key={n.label} data-reveal style={{ '--i': i % 4 }}>
-          <dt>{n.label}</dt>
+        <div key={n.label} data-reveal style={{ '--i': i % columns }}>
+          <dt>{n.label}{n.note && <> <span className="impact-note">{n.note}</span></>}</dt>
           <dd>
             {n.still ? n.value : <span data-count>{n.value}</span>}
             {n.plus && <><span className="impact-plus" aria-hidden="true">+</span><span className="sr-only"> or more</span></>}

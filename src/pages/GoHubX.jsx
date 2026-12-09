@@ -1,5 +1,7 @@
 import { Link } from '../router.jsx'
-import { DOWNLOADS, FAMILIES, PLATFORM_LAYERS, PLATFORM_MODULES, PRODUCTS, productsIn } from '../data/site.js'
+import { DOWNLOADS, FAMILIES, PLATFORM_LAYERS, PLATFORM_MODULES, PRODUCTS, inWords, listOf, productsIn } from '../data/site.js'
+import { GOHUBX_AT_A_GLANCE, ONE_PLATFORM, OPERATIONS } from '../data/company.js'
+import { Impact } from '../components/Partners.jsx'
 import { ArrowLink, Button, Head, Icon, Section, fileSize } from '../components/ui.jsx'
 import Closing from '../components/Closing.jsx'
 import Words from '../components/Words.jsx'
@@ -12,7 +14,7 @@ export default function GoHubX() {
           <div className="hero-copy">
             <img className="hero-logo" src="/brand/gohubx-on-dark.webp" alt="GoHubX" width="274" height="48" />
             <h1 id="gx-title" className="h1"><Words text="Connect. Orchestrate. Automate." /></h1>
-            <p className="hero-lead">{PRODUCTS.length} GoHubX products for logistics, trade, AI, Oracle OTM and integration, on one platform. Start with the problem that costs you most.</p>
+            <p className="hero-lead">{PRODUCTS.length} business solutions in {inWords(FAMILIES.length).toLowerCase()} families, for logistics, trade, AI, Oracle OTM and integration, on one connected platform: {listOf(ONE_PLATFORM.map((o) => o.toLowerCase()))}. Start with the problem that costs you most.</p>
             <div className="hero-actions">
               <Button to="/products/">Browse the products</Button>
               <Button to={DOWNLOADS[0].file} kind="ghost" icon="download" download>Portfolio PDF</Button>
@@ -32,7 +34,7 @@ export default function GoHubX() {
       </section>
 
       <Section id="families" label="Product families">
-        <Head title="Six families on one platform" lead="Every product solves one business problem and sells on its own. The Platform family comes with every subscription.">
+        <Head title={`${inWords(FAMILIES.length)} families on one platform`} lead="Every product solves one business problem and sells on its own. The Platform family comes with every subscription.">
           <ArrowLink to="/products/">Browse and search all {PRODUCTS.length} products</ArrowLink>
         </Head>
         <div className="fam-map">
@@ -40,7 +42,8 @@ export default function GoHubX() {
             <section key={f.id} className="fam-row" aria-labelledby={`fam-${f.id}`} data-reveal style={{ '--i': i % 3 }}>
               <div className="fam-name">
                 <h3 id={`fam-${f.id}`}><Link to={`/products/#${f.id}`}>{f.name}</Link></h3>
-                <p>{f.promise}</p>
+                <p className="fam-promise">{f.promise}</p>
+                <p>{f.summary}</p>
               </div>
               <ul className="fam-products">
                 {productsIn(f.id).map((p) => (
@@ -50,6 +53,27 @@ export default function GoHubX() {
             </section>
           ))}
         </div>
+      </Section>
+
+      <Section tone="soft" label="How GoHubX is run">
+        <Head title={OPERATIONS.title} lead={OPERATIONS.lead} />
+        <ul className="why">
+          {OPERATIONS.items.map((o, i) => (
+            <li key={o.title} data-reveal style={{ '--i': i }}>
+              <h3>{o.title}</h3>
+              <p>{o.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="raas" data-reveal>
+          <h3>{OPERATIONS.results.title}</h3>
+          <p>{OPERATIONS.results.text}</p>
+        </div>
+      </Section>
+
+      <Section label="GoHubX at a glance">
+        <Head title="GoHubX at a glance" />
+        <Impact items={GOHUBX_AT_A_GLANCE} columns={3} />
       </Section>
 
       <Section tone="soft" label="Platform modules">

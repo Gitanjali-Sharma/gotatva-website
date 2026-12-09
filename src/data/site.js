@@ -12,6 +12,9 @@ export const COMPANY = {
   support: 'support@gotatva.com',
   linkedin: 'https://www.linkedin.com/company/gotatva-scl/',
   docs: 'https://docs.gohubx.cloud',
+  // GoTatva's Microsoft Bookings page, from the GoTatva customer email of December 2026. Every "Book a demo"
+  // and "Book your review" button on the site opens it.
+  booking: 'https://bookings.cloud.microsoft/bookwithme/user/3c00e25c2d914463bfaae932789df3cf%40gotatva.com',
   sites: [
     { label: 'gotatva.com', href: 'https://gotatva.com' },
     { label: 'gohubx.cloud', href: 'https://gohubx.cloud' },
@@ -45,14 +48,15 @@ export const EDI_CYCLE = [
   { code: '210', name: 'Motor Carrier Freight Details and Invoice', short: 'Freight invoice', dir: 'in', text: 'The carrier bills the load, ready for freight audit and payment.' },
 ]
 
-/** Product families, as on the GoHubX product portfolio. */
+/** The five product families, as in the GoHubX Products Overview of December 2026: `promise` is the family's
+ *  tagline there. `summary` says what the family covers, after the GoTatva customer email of December 2026;
+ *  it names no counts, because the counts come from the product lists below. */
 export const FAMILIES = [
-  { id: 'logistics', name: 'Logistics', promise: 'Ship on time, at the right cost', icon: 'truck' },
-  { id: 'trade', name: 'Trade and compliance', promise: 'No surprises at the border', icon: 'scale' },
-  { id: 'intelligence', name: 'Intelligence', promise: 'More work done, value you can prove', icon: 'sparkles' },
-  { id: 'otm', name: 'GoBeyond-OTM', promise: 'More from the Oracle OTM you pay for', icon: 'layers' },
-  { id: 'connect', name: 'Connect', promise: 'Every partner connected, faster', icon: 'plug' },
-  { id: 'platform', name: 'Platform', promise: 'Included with every subscription', icon: 'shield-check' },
+  { id: 'logistics', name: 'Logistics', promise: 'Ship on time, at the right cost', summary: 'Parcel, freight audit, dispatch, yard and shipment visibility.', icon: 'truck' },
+  { id: 'intelligence', name: 'Intelligence and trade', promise: 'More work done, fewer surprises', summary: 'AI that reads invoices, BOLs and PODs, dashboards on your own numbers, and your duty and tariff exposure.', icon: 'sparkles' },
+  { id: 'otm', name: 'GoBeyond-OTM', promise: 'More from the Oracle OTM you already pay for', summary: 'Health checks, rates, master data, migration and a control tower for the Oracle OTM you already run.', icon: 'layers' },
+  { id: 'connect', name: 'Connect', promise: 'Integration without a new project each time', summary: 'Integration, EDI and partner onboarding, with ready carrier and ERP connections.', icon: 'plug' },
+  { id: 'platform', name: 'Platform', promise: 'Included with every subscription', summary: 'Monitoring, audit trail, low-code changes and one support desk, included.', icon: 'shield-check' },
 ]
 
 const MODULES = Object.fromEntries((data.platform.modules || []).map((m) => [m.name, m]))
@@ -76,8 +80,7 @@ const MODULE_LINES = {
 
 const ORDER = {
   logistics: ['gologix', 'goparcel', 'gosettle', 'gofuel', 'godispatch', 'goyms', 'govisibility', 'gocontrol', 'shipper-portal'],
-  trade: ['gotariff'],
-  intelligence: ['goai', 'goiq'],
+  intelligence: ['goai', 'goiq', 'gotariff'],
   otm: ['goinspect', 'gocontract', 'gomaster', 'gomigratepro', 'goobject', 'goocean', 'otmtoolkit', 'otmcontroltower', 'gosupplydesk'],
   connect: ['goflow', 'goconnect', 'goedi', 'goonboard'],
   platform: ['gomonitor', 'gotrustshield', 'gostudio', 'godocs', 'goassured', 'gorelease'],
@@ -120,6 +123,9 @@ export const SEARCH_TITLES = {
   otmtoolkit: 'OTM Expert toolkit for OTM consultants',
 }
 
+const unmatched = [...FAMILIES.map((f) => f.id).filter((id) => !ORDER[id]), ...Object.keys(ORDER).filter((id) => !FAMILIES.some((f) => f.id === id))]
+if (unmatched.length) throw new Error(`FAMILIES and ORDER in src/data/site.js must name the same families; these appear in only one: ${unmatched.join(', ')}`)
+
 export const PRODUCTS = FAMILIES.flatMap((f) => ORDER[f.id].map((id) => buildProduct(id, f.id)))
 export const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]))
 export const PAGED_PRODUCTS = PRODUCTS.filter((p) => p.brochure)
@@ -131,6 +137,10 @@ export const DATA_SOURCES = data.sources
 
 export const PLATFORM_LAYERS = data.platform.layers
 export const PLATFORM_MODULES = data.platform.modules || []
+
+/** A count as a word, for headings such as "Five families": derived counts read naturally and still cannot drift. */
+const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+export const inWords = (n) => NUMBER_WORDS[n] || String(n)
 
 /** "a, b and c" */
 export const listOf = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`)
@@ -150,7 +160,7 @@ export const contactHref = (interest, product) => {
 }
 
 /** The date the privacy notice, terms and accessibility statement were last reviewed. */
-export const LEGAL_UPDATED = '3 December 2026'
+export const LEGAL_UPDATED = '9 December 2026'
 
 /**
  * Who the products and services are for. Each business type lists the services that apply to it and the

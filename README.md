@@ -18,7 +18,7 @@ dashboard at `/admin/`.
 | `/services/staff-augmentation/` | Staff augmentation and the skills provided |
 | `/oracle-otm/` | Oracle OTM practice and the EDI tender cycle |
 | `/industries/` | Who we work with: six business types, the services and products for each |
-| `/gohubx/` | The GoHubX platform: layers, the six product families, modules |
+| `/gohubx/` | The GoHubX platform: layers, the five product families, how it is run, GoHubX at a glance, modules |
 | `/products/` | Every product, filterable by family and searchable (`/products/#otm` opens a family) |
 | `/products/<id>/` | One page per product with a brochure |
 | `/resources/` | All brochures with file sizes, the GoHubX documentation and support |
@@ -39,8 +39,8 @@ dashboard at `/admin/`.
 | `/admin/` | The website dashboard: blog posts, open positions, team, partner logos and photos (not linked from the site, kept out of search) |
 
 The header has a **Services** menu (the six services, each with one line on what it covers) and a
-**Products** menu (the GoHubX platform and the six product families), then Why GoTatva, Industries,
-Company and Blog. On phones the menu button opens the same two lists. A service's one-line summary
+**Products** menu (the GoHubX platform and the five product families), then Why GoTatva, Industries,
+Company and Blog, and a gold **Book a demo** button. On phones the menu button opens the same two lists. A service's one-line summary
 is its `short` field in `src/data/company.js`.
 
 The blog link in the header, the footer and the "From the blog" band on the home page appear once
@@ -129,6 +129,9 @@ cross-origin requests from the site's domain.
 | Open positions | `content/jobs/*.md`, taken from the gotatva.com careers page. Edited in the dashboard |
 | Partner and customer logos | `content/partners.yml` and `public/uploads/partners/`, taken from the logo strip on gotatva.com. Edited in the dashboard |
 | Legal name, support email, LinkedIn page, documentation address | `COMPANY` in `src/data/site.js`, taken from GT-GoHubX `documentation/brand.ts` |
+| Booking link behind every "Book a demo" and "Book your review" button (header, closing band, footer, review section) | `COMPANY.booking` in `src/data/site.js`, GoTatva's Microsoft Bookings page from the GoTatva customer email of December 2026 |
+| Family taglines and summaries | `FAMILIES` in `src/data/site.js`, from the GoHubX Products Overview and the GoTatva customer email of December 2026 |
+| Operating principle (home statement), "Run as infrastructure, not just hosted", Results as a Service, "GoHubX at a glance", the vendor questions and the Operational Readiness Review | `OPERATING_PRINCIPLE`, `OPERATIONS`, `GOHUBX_AT_A_GLANCE` and `READINESS_REVIEW` in `src/data/company.js`, from the same two December 2026 sources |
 | Industries | `SEGMENTS` in `src/data/site.js`; each product shows its brochure's own "Who it is for" line |
 | Careers | `TEAMS` in `src/data/site.js`, built from the practices, middleware and platform lists |
 | Product names, lines, families | `src/data/brochures.json` → `catalogue`, generated from GT-GoHubX `src/config/productCatalogue.js` |
@@ -136,10 +139,12 @@ cross-origin requests from the site's domain.
 | Brochure PDFs | `public/downloads/brochures/`, copied from the GT-GoHubX brochure build |
 | Logos and icons | `public/brand/`, `public/*.png`, made from GT-GoHubX `public/logo-gotatva.png` and the GoHubX logo |
 
-Counts on the site (products per family, 31 products, 9 GoBeyond-OTM products, open roles,
+Counts on the site (products per family, products, families, the vendor questions, open roles,
 locations) are worked out from these lists, never typed by hand, so they cannot drift apart. The
-numbers in "GoTatva in numbers" (projects, carrier integrations, years of experience, specialists)
-are copied from gotatva.com as published; change them in `IMPACT` in `src/data/company.js`.
+numbers in "GoTatva in numbers" (carrier integrations, years of experience, specialists) are copied
+from gotatva.com as published; change them in `IMPACT` in `src/data/company.js`. The project count
+(120+, 50+ on Oracle OTM) is the newer figure from December 2026 and lives in `PROJECTS` in the same
+file, so the home page and "GoHubX at a glance" always agree.
 
 When products or brochures change in GT-GoHubX, regenerate `src/data/brochures.json` from those two
 files, copy the new PDFs into `public/downloads/brochures/`, and rebuild. To add a product, put its
@@ -437,7 +442,7 @@ src/company.js          team members, open positions and logos, from the content
 src/routes.js           every route with its title and description (titles of 60 characters or fewer)
 src/motion.js           scroll engine (--p on [data-scroll] elements) and number count-up
 src/data/               site.js (company facts, lists), company.js (services, numbers, Oracle, locations from gotatva.com), brochures.json (product content)
-src/components/         header, footer, page hero, policy page layout, LayerStack, FlowStory, product screens, cards, People (team cards), Partners (logos, scrolling strips, Oracle, numbers)
+src/components/         header, footer, page hero, policy page layout, LayerStack, FlowStory, product screens, cards, People (team cards), Partners (logos, scrolling strips, Oracle, numbers), ReadinessReview (vendor questions and the booking offer)
 src/pages/              one file per page (see Pages above), plus NotFound
 src/styles/global.css   design tokens, layout and all motion
 public/                 logos, icons, Open Graph image, brochure PDFs, uploads/ (blog pictures, team photos, partner logos)

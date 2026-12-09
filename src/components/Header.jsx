@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useRouter } from '../router.jsx'
-import { FAMILIES, PRODUCTS, productsIn } from '../data/site.js'
+import { COMPANY, FAMILIES, PRODUCTS, inWords, productsIn } from '../data/site.js'
 import { Icon } from './ui.jsx'
 import { HAS_TEAM } from '../company.js'
 import { SERVICES } from '../data/company.js'
@@ -11,8 +11,8 @@ const NAV_AFTER = [
   { to: '/company/', label: 'Company' },
   { to: '/blog/', label: 'Blog' },
 ]
-const MORE_LINKS = [...(HAS_TEAM ? [{ to: '/company/team/', label: 'Meet the team' }] : []), { to: '/company/partners/', label: 'Partners' }, { to: '/careers/', label: 'Careers' }, { to: '/resources/', label: 'Brochures and documentation' }]
-const MOBILE_AFTER = [...NAV_AFTER, ...MORE_LINKS, { to: '/contact/', label: 'Contact' }]
+const MORE_LINKS = [...(HAS_TEAM ? [{ to: '/company/team/', label: 'Meet the team' }] : []), { to: '/company/partners/', label: 'Partners' }, { to: '/careers/', label: 'Careers' }, { to: '/resources/', label: 'Brochures and documentation' }, { to: '/contact/', label: 'Contact' }]
+const MOBILE_AFTER = [...NAV_AFTER, ...MORE_LINKS]
 
 function NavLink({ to, children, className = '', ...rest }) {
   const { path } = useRouter()
@@ -154,7 +154,7 @@ export default function Header() {
                   ))}
                 </ul>
                 <div className="mega-aside">
-                  <p>Six services from one team, and managed services that keep your systems secure, monitored and supported after go-live.</p>
+                  <p>{inWords(SERVICES.length)} services from one team, and managed services that keep your systems secure, monitored and supported after go-live.</p>
                   <ul className="mega-links">
                     <li><Link to="/services/">All services</Link></li>
                     <li><Link to="/why-gotatva/">Why GoTatva</Link></li>
@@ -213,7 +213,7 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
-          <Link to="/contact/" className="btn btn-gold btn-sm">Contact us</Link>
+          <a href={COMPANY.booking} className="btn btn-gold btn-sm">Book a demo</a>
           <button
             ref={burger}
             type="button"
