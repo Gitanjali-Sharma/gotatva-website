@@ -87,6 +87,9 @@ export const MANAGED = [
   { title: 'Support around the clock', text: 'Experienced IT professionals answer support requests 24 hours a day, 7 days a week.' },
 ]
 
+/** The GoTatva logo, in public/brand/: one file for light backgrounds, one for dark. width and height are the files' size in pixels. */
+export const LOGO = { onLight: '/brand/gotatva-on-light.webp', onDark: '/brand/gotatva-on-dark.webp', width: 474, height: 81 }
+
 export const ORACLE = {
   logo: { src: '/uploads/partners/oracle.png', width: 300, height: 47 },
   partner: 'GoTatva is an Oracle partner. We deliver Oracle OTM, SCM, GTM and OCI solutions: implementation, consulting, support and managed services.',

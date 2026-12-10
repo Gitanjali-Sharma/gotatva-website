@@ -1,7 +1,8 @@
 import { Link } from '../router.jsx'
 import { COMPANY, FAMILIES, PRODUCTS } from '../data/site.js'
 import { HAS_TEAM, PARTNERS } from '../company.js'
-import { HQ, PHONE, SERVICES } from '../data/company.js'
+import { HQ, LOGO, PHONE, SERVICES } from '../data/company.js'
+import { at } from '../base.js'
 import { Button } from './ui.jsx'
 
 const COLUMNS = [
@@ -29,15 +30,14 @@ export default function Footer() {
   // This is a normal partner logo, managed in the dashboard's Partners section.
   const oracle = PARTNERS.find((partner) => partner.name.trim().toLowerCase() === 'oracle')
   const oracleLogo = oracle && (
-    <img className="footer-oracle" src="/uploads/partners/footer-oracle-partner-transparent.png" alt="Oracle Partner" width="517" height="128" loading="lazy" decoding="async" />
+    <img className="footer-oracle" src={at('/uploads/partners/footer-oracle-partner-transparent.png')} alt="Oracle Partner" width="517" height="128" loading="lazy" decoding="async" />
   )
   return (
     <footer className="site-footer">
       <div className="wrap footer-main">
         <div className="footer-intro">
           <div>
-            <img className="footer-brand" src="/brand/gotatva-on-light.webp" alt="GoTatva" width="223" height="40" loading="lazy" />
-            <p className="footer-tag">{COMPANY.tagline}</p>
+            <img className="footer-brand" src={at(LOGO.onLight)} alt="GoTatva" width={LOGO.width} height={LOGO.height} loading="lazy" />
             <p className="footer-statement">{COMPANY.statement}</p>
           </div>
           <Button to={COMPANY.booking}>Book a demo</Button>

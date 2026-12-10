@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT, parsePost } from '../scripts/blog-content.mjs'
 import { parseJob, parsePartnerPhotos, parsePartners, parsePerson } from '../scripts/company-content.mjs'
-import { adminSettings, uploadsUsedByCode } from './settings.mjs'
+import { adminSettings, findRepo, repoFromRemote, uploadsUsedByCode } from './settings.mjs'
 import {
   DIRS, PARTNERS_FILE, blankJob, blankPerson, blankPost, checkJob, checkPartners, checkPerson, checkPost, hasErrors,
   readJob, readPartnersFile, readPerson, readPost, slugify, unusedAfter, uploadName, writeJob, writePartnersFile, writePerson, writePost,
@@ -152,4 +152,22 @@ test('the dashboard settings stop with a clear message instead of guessing', () 
   assert.deepEqual(ok.problems, [])
   assert.equal(ok.settings.repo, 'gotatva/website')
   assert.equal(ok.settings.branch, '', 'no branch set means the repository default branch, read from GitHub at sign-in')
+})
+
+test('the dashboard knows the folder the website is served from', () => {
+  assert.equal(adminSettings({ CMS_GITHUB_REPO: 'a/b' }, 'https://gotatva.com').settings.siteBase, '/')
+  assert.equal(adminSettings({ CMS_GITHUB_REPO: 'a/b' }, 'https://owner.github.io/website').settings.siteBase, '/website/')
+})
+
+test('without CMS_GITHUB_REPO the repository comes from GitHub Actions or the git remote', () => {
+  assert.deepEqual(findRepo({ CMS_GITHUB_REPO: ' a/b ', GITHUB_REPOSITORY: 'c/d' }), { repo: 'a/b', from: 'CMS_GITHUB_REPO' })
+  assert.deepEqual(findRepo({ GITHUB_REPOSITORY: 'c/d' }), { repo: 'c/d', from: 'GITHUB_REPOSITORY' })
+  assert.deepEqual(findRepo({}, '/'), { repo: '', from: '' }, 'a folder that is not a git checkout has no repository')
+  assert.equal(repoFromRemote('https://github.com/Owner/site'), 'Owner/site')
+  assert.equal(repoFromRemote('https://github.com/Owner/site.git\n'), 'Owner/site')
+  assert.equal(repoFromRemote('https://token@github.com/Owner/site.git'), 'Owner/site')
+  assert.equal(repoFromRemote('git@github.com:Owner/site.git'), 'Owner/site')
+  assert.equal(repoFromRemote('ssh://git@github.com/Owner/site.git'), 'Owner/site')
+  assert.equal(repoFromRemote('https://gitlab.com/Owner/site.git'), '', 'only GitHub repositories')
+  assert.equal(repoFromRemote(''), '')
 })

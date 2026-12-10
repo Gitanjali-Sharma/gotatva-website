@@ -2,9 +2,14 @@ import { hydrateRoot, createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import { metaFor } from './routes.js'
 import { loadPostBody } from './blog.js'
+import { at, sitePath } from './base.js'
+
+// The dashboard is a separate page at /admin/. A host that does not add the closing slash itself
+// serves the site's 404 page for /admin; send the browser on to the dashboard instead.
+if (sitePath(window.location.pathname) === '/admin') window.location.replace(at('/admin/') + window.location.hash)
 
 const root = document.getElementById('root')
-const here = window.location.pathname.replace(/\/?$/, '/')
+const here = sitePath(window.location.pathname).replace(/\/?$/, '/')
 const built = root.dataset.path
 const meta = metaFor(here)
 // A blog post's text is a separate file. Load it before hydrating, so the browser's first render

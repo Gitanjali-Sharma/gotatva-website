@@ -2,6 +2,7 @@
 // JavaScript and on any static host. In the browser, internal links swap pages without a reload.
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { at, sitePath } from './base.js'
 
 const RouterContext = createContext({ path: '/', search: '', hash: '', navigate: () => {} })
 
@@ -13,7 +14,7 @@ function fromUrl(url) {
 }
 
 function fromWindow() {
-  return { path: withSlash(window.location.pathname), search: window.location.search, hash: window.location.hash }
+  return { path: withSlash(sitePath(window.location.pathname)), search: window.location.search, hash: window.location.hash }
 }
 
 function scrollToTarget(hash) {
@@ -31,16 +32,17 @@ export function Router({ url, children }) {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
+  // `to` is a site path ('/company/'), or an address that already includes the site's folder.
   const navigate = useCallback((to) => {
     const u = new URL(to, window.location.href)
     if (u.origin !== window.location.origin) {
       window.location.href = u.href
       return
     }
-    const next = { path: withSlash(u.pathname), search: u.search, hash: u.hash }
-    const samePage = next.path === withSlash(window.location.pathname)
+    const next = { path: withSlash(sitePath(u.pathname)), search: u.search, hash: u.hash }
+    const samePage = next.path === withSlash(sitePath(window.location.pathname))
     const go = () => {
-      window.history.pushState(null, '', next.path + next.search + next.hash)
+      window.history.pushState(null, '', at(next.path) + next.search + next.hash)
       flushSync(() => setLoc(next))
       scrollToTarget(next.hash)
       if (!samePage) document.getElementById('main')?.focus({ preventScroll: true })
@@ -66,7 +68,7 @@ export function Link({ to, onClick, children, ...rest }) {
     navigate(to)
   }
   return (
-    <a href={to} onClick={handle} {...rest}>
+    <a href={at(to)} onClick={handle} {...rest}>
       {children}
     </a>
   )

@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 import { parsePost } from './scripts/blog-content.mjs'
 import { companyContent, TEAM_DIR, JOBS_DIR, PARTNERS_FILE } from './scripts/company-content.mjs'
 import { adminSettingsPlugin } from './admin/settings.mjs'
-import { SITE_URL } from './scripts/site-url.mjs'
+import { SITE_BASE, SITE_URL } from './scripts/site-url.mjs'
 
 // Sizes of the brochure PDFs, shown next to each download link.
 const dir = 'public/downloads/brochures'
@@ -82,10 +82,28 @@ function company() {
   }
 }
 
+/** In `npm run dev`, /admin without the closing slash opens the dashboard, as most hosts do. */
+function adminAddress() {
+  return {
+    name: 'gotatva-admin-address',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const [path, query] = req.url.split('?')
+        if (path !== `${SITE_BASE}admin`) return next()
+        res.statusCode = 302
+        res.setHeader('Location', `${SITE_BASE}admin/${query ? `?${query}` : ''}`)
+        res.end()
+      })
+    },
+  }
+}
+
 // `npm run dev` also serves the admin dashboard (admin/index.html) at /admin/. The production build
 // of the dashboard is a separate step: admin/vite.config.mjs.
+// `base` is the folder in SITE_URL ('/' unless the site is served from a folder; see src/base.js).
 export default defineConfig(({ mode }) => ({
-  plugins: [blog(), company(), adminSettingsPlugin({ ...loadEnv(mode, process.cwd(), 'CMS_'), ...process.env }), react()],
+  base: SITE_BASE,
+  plugins: [blog(), company(), adminAddress(), adminSettingsPlugin({ ...loadEnv(mode, process.cwd(), 'CMS_'), ...process.env }), react()],
   define: {
     // Fixed at build time so the server-rendered HTML and the browser agree on the footer year.
     __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),

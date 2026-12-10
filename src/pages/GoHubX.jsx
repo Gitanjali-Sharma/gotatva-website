@@ -2,6 +2,7 @@ import { Link } from '../router.jsx'
 import { DOWNLOADS, FAMILIES, PLATFORM_LAYERS, PLATFORM_MODULES, PRODUCTS, inWords, listOf, productsIn } from '../data/site.js'
 import { GOHUBX_AT_A_GLANCE, ONE_PLATFORM, OPERATIONS } from '../data/company.js'
 import { Impact } from '../components/Partners.jsx'
+import { at } from '../base.js'
 import { ArrowLink, Button, Head, Icon, Section, fileSize } from '../components/ui.jsx'
 import Closing from '../components/Closing.jsx'
 import Words from '../components/Words.jsx'
@@ -12,7 +13,7 @@ export default function GoHubX() {
       <section data-scroll="leave" className="hero band-dark hero-page hero-gohubx" aria-labelledby="gx-title">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <img className="hero-logo" src="/brand/gohubx-on-dark.webp" alt="GoHubX" width="274" height="48" />
+            <img className="hero-logo" src={at('/brand/gohubx-on-dark.webp')} alt="GoHubX" width="274" height="48" />
             <h1 id="gx-title" className="h1"><Words text="Connect. Orchestrate. Automate." /></h1>
             <p className="hero-lead">{PRODUCTS.length} business solutions in {inWords(FAMILIES.length).toLowerCase()} families, for logistics, trade, AI, Oracle OTM and integration, on one connected platform: {listOf(ONE_PLATFORM.map((o) => o.label.toLowerCase()))}. Start with the problem that costs you most.</p>
             <div className="hero-actions">
@@ -96,7 +97,7 @@ export default function GoHubX() {
         <ul className="downloads">
           {DOWNLOADS.map((d, i) => (
             <li key={d.file} data-reveal style={{ '--i': i }}>
-              <a href={d.file} download>
+              <a href={at(d.file)} download>
                 <Icon name="file-text" size={24} />
                 <span><strong>{d.title}</strong><span>{d.note}. PDF, {fileSize(d.file)}</span></span>
                 <Icon name="download" size={18} />

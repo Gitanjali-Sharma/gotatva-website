@@ -3,6 +3,7 @@ import { LEADERSHIP, STAFF } from '../company.js'
 import { Button, PageHero, Section } from '../components/ui.jsx'
 import { PeopleGrid, PersonPhoto, PersonTags } from '../components/People.jsx'
 import Closing from '../components/Closing.jsx'
+import { atHtml } from '../base.js'
 
 function PersonView({ person }) {
   const group = person.group === 'leadership' ? LEADERSHIP : STAFF
@@ -23,7 +24,7 @@ function PersonView({ person }) {
             {person.expertise.length > 0 && <PersonTags items={person.expertise} />}
             {/* Made at build time from the Markdown bio, with raw HTML escaped (scripts/company-content.mjs). */}
             {/* eslint-disable-next-line react/no-danger */}
-            <div className="profile-bio" dangerouslySetInnerHTML={{ __html: person.html }} />
+            <div className="profile-bio" dangerouslySetInnerHTML={{ __html: atHtml(person.html) }} />
             {person.linkedin && (
               <div className="profile-actions">
                 {person.linkedin && <Button to={person.linkedin} kind="ink" icon="arrow-up-right">{person.name} on LinkedIn</Button>}

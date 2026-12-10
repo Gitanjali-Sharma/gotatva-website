@@ -1,6 +1,10 @@
 // Small building blocks shared by the dashboard's screens.
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
 import { useRepo, usePicture } from './store.jsx'
+import SETTINGS from 'virtual:admin-settings'
+
+/** The address of a file in the website's public folder ('/brand/a.webp'), wherever the website is served from. */
+export const siteFile = (path) => `${SETTINGS.siteBase}${path.replace(/^\//, '')}`
 
 // ---------- navigation (hash addresses, so the dashboard works on any static host) ----------
 

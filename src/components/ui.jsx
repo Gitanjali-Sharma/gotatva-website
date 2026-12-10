@@ -1,4 +1,5 @@
 import { Link } from '../router.jsx'
+import { at } from '../base.js'
 import { ICONS } from './icons.js'
 import Words from './Words.jsx'
 
@@ -20,7 +21,7 @@ export function Button({ to, kind = 'gold', icon, children, download, ...rest })
   )
   if (download || to.startsWith('mailto:') || to.startsWith('http')) {
     return (
-      <a className={cls} href={to} download={download} {...rest}>
+      <a className={cls} href={at(to)} download={download} {...rest}>
         {inner}
       </a>
     )
@@ -66,7 +67,7 @@ export function ArrowLink({ to, children, ...rest }) {
   const offsite = to.startsWith('http')
   const plain = offsite || to.startsWith('/downloads/') || to.startsWith('mailto:')
   const Cmp = plain ? 'a' : Link
-  const props = plain ? { href: to } : { to }
+  const props = plain ? { href: at(to) } : { to }
   return (
     <Cmp className="arrow-link" {...props} {...rest}>
       {children}

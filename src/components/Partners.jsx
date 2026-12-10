@@ -5,6 +5,7 @@ import { ORACLE } from '../data/company.js'
 import { IMPACT } from '../data/site.js'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Head, Icon } from './ui.jsx'
+import { at, atSrcset } from '../base.js'
 
 // Logos are drawn at roughly the same area, so a square mark is not dwarfed by a wide wordmark.
 const LOGO_AREA = 5200
@@ -30,7 +31,7 @@ export function PartnerLogos({ title = 'Our partners and customers', lead = 'Com
 
 /** One logo on its tile. In the repeated copies of a strip the link is skipped by the keyboard. */
 export function LogoTile({ partner: p, hidden = false }) {
-  const img = <img src={p.logo.src} alt={hidden ? '' : p.name} width={p.logo.width} height={p.logo.height} decoding="async" style={{ '--logo-h': `${logoHeight(p.logo)}px` }} />
+  const img = <img src={at(p.logo.src)} alt={hidden ? '' : p.name} width={p.logo.width} height={p.logo.height} decoding="async" style={{ '--logo-h': `${logoHeight(p.logo)}px` }} />
   return <span className="logo-tile">{p.website ? <a href={p.website} tabIndex={hidden ? -1 : undefined}>{img}</a> : img}</span>
 }
 
@@ -39,7 +40,7 @@ export function PhotoTile({ photo: p, hidden = false }) {
   const { src, srcset, width, height } = p.image
   return (
     <figure className="photo-tile">
-      <img src={src} srcSet={srcset || undefined} sizes="(min-width: 1000px) 420px, 72vw" alt={hidden ? '' : p.alt} width={width} height={height} decoding="async" />
+      <img src={at(src)} srcSet={atSrcset(srcset) || undefined} sizes="(min-width: 1000px) 420px, 72vw" alt={hidden ? '' : p.alt} width={width} height={height} decoding="async" />
       {p.caption && <figcaption>{p.caption}</figcaption>}
     </figure>
   )
@@ -124,7 +125,7 @@ export function MovingRows({ rows, render, label, what, secondsPerItem = 4, tone
 export function OraclePartner({ children }) {
   return (
     <div className="oracle-partner" data-reveal>
-      <img src={ORACLE.logo.src} alt="Oracle" width={ORACLE.logo.width} height={ORACLE.logo.height} loading="lazy" decoding="async" />
+      <img src={at(ORACLE.logo.src)} alt="Oracle" width={ORACLE.logo.width} height={ORACLE.logo.height} loading="lazy" decoding="async" />
       <div>
         <p>{ORACLE.partner}</p>
         {children}

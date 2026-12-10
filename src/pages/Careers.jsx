@@ -5,6 +5,7 @@ import { JOBS } from '../company.js'
 import { ArrowLink, Button, Head, PageHero, Section } from '../components/ui.jsx'
 import { TeamWork } from '../components/People.jsx'
 import Closing from '../components/Closing.jsx'
+import { atHtml } from '../base.js'
 
 export default function Careers() {
   return (
@@ -33,7 +34,7 @@ export default function Careers() {
                   <p className="job-where">{j.location}</p>
                   {/* Made at build time from the Markdown file, with raw HTML escaped (scripts/company-content.mjs). */}
                   {/* eslint-disable-next-line react/no-danger */}
-                  {j.html && <div className="job-body" dangerouslySetInnerHTML={{ __html: j.html }} />}
+                  {j.html && <div className="job-body" dangerouslySetInnerHTML={{ __html: atHtml(j.html) }} />}
                   <ArrowLink to={`/contact/?interest=careers&role=${encodeURIComponent(j.title)}`}>Apply for {j.title}</ArrowLink>
                 </article>
               </li>
