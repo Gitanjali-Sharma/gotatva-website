@@ -5,6 +5,7 @@ import { COMPANY } from '../data/site.js'
 import { ArrowLink, Icon, PageHero } from '../components/ui.jsx'
 import { PostMeta, PostRows } from '../components/PostList.jsx'
 import Closing from '../components/Closing.jsx'
+import { at, atHtml, atSrcset, sitePath } from '../base.js'
 
 /** The article text. It is already in the page when the post is opened directly; after an in-site
  *  link it loads in a moment while the title and summary show. Links inside it stay in the site. */
@@ -23,7 +24,7 @@ function PostBody({ post }) {
   const onClick = (e) => {
     const a = e.target.closest('a[href^="/"]')
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    const href = a.getAttribute('href')
+    const href = sitePath(a.getAttribute('href'))
     if (href.startsWith('/downloads/') || href.startsWith('/uploads/') || href.endsWith('.xml')) return
     e.preventDefault()
     navigate(href)
@@ -32,14 +33,14 @@ function PostBody({ post }) {
   if (html === null) {
     return (
       <div className="post-body">
-        <p>This post did not load. <a href={post.path}>Open it again</a>.</p>
+        <p>This post did not load. <a href={at(post.path)}>Open it again</a>.</p>
       </div>
     )
   }
   if (html === undefined) return <div className="post-body post-loading" aria-busy="true" />
   // The HTML is made at build time from the Markdown file, with raw HTML escaped (scripts/blog-content.mjs).
   // eslint-disable-next-line react/no-danger
-  return <div className="post-body" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
+  return <div className="post-body" onClick={onClick} dangerouslySetInnerHTML={{ __html: atHtml(html) }} />
 }
 
 function CopyLink({ url }) {
@@ -84,7 +85,7 @@ function PostView({ post }) {
         <div className="wrap">
           {post.cover && (
             <figure className="post-cover">
-              <img src={post.cover.src} srcSet={post.cover.srcset || undefined} sizes="(min-width: 1320px) 1240px, 92vw" alt={post.cover.alt} width={post.cover.width} height={post.cover.height} fetchPriority="high" decoding="async" />
+              <img src={at(post.cover.src)} srcSet={atSrcset(post.cover.srcset) || undefined} sizes="(min-width: 1320px) 1240px, 92vw" alt={post.cover.alt} width={post.cover.width} height={post.cover.height} fetchPriority="high" decoding="async" />
             </figure>
           )}
           <div className="post-layout">

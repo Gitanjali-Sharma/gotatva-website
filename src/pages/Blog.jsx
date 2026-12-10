@@ -3,6 +3,7 @@ import { POSTS } from '../blog.js'
 import { Button, PageHero, Section } from '../components/ui.jsx'
 import { PostRows } from '../components/PostList.jsx'
 import Closing from '../components/Closing.jsx'
+import { at } from '../base.js'
 
 export default function Blog() {
   const hasPosts = POSTS.length > 0
@@ -16,7 +17,7 @@ export default function Blog() {
         actions={
           <>
             <Button to={COMPANY.linkedin} kind="ghost" icon="arrow-up-right">Follow GoTatva on LinkedIn</Button>
-            {hasPosts && <a className="hero-feed" href="/blog/rss.xml">RSS feed</a>}
+            {hasPosts && <a className="hero-feed" href={at('/blog/rss.xml')}>RSS feed</a>}
           </>
         }
       />

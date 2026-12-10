@@ -2,10 +2,11 @@ import { Link } from '../router.jsx'
 import { COMPANY, DOWNLOADS, FAMILIES, PAGED_PRODUCTS } from '../data/site.js'
 import { ArrowLink, Head, Icon, PageHero, Section, fileSize } from '../components/ui.jsx'
 import Closing from '../components/Closing.jsx'
+import { at } from '../base.js'
 
 function Pdf({ file, label }) {
   return (
-    <a className="pdf-link" href={file} download>
+    <a className="pdf-link" href={at(file)} download>
       <Icon name="download" size={18} />
       <span>{label}</span>
       <small>PDF, {fileSize(file)}</small>

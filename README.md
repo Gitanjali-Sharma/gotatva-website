@@ -86,7 +86,7 @@ Upload the contents of `dist/`. Every host below serves `dist/404.html` for unkn
 | Netlify | Build command `npm run build`, publish directory `dist` |
 | Cloudflare Pages | Build command `npm run build`, output directory `dist` |
 | Vercel | Framework preset "Other", build `npm run build`, output `dist` |
-| GitHub Pages | Run `npm run build` in a workflow and publish `dist/` |
+| GitHub Pages | `.github/workflows/deploy-pages.yml` builds and publishes on every push to `main`; see below |
 | AWS S3 + CloudFront | Upload `dist/`, set the index document to `index.html` and the error document to `404.html` |
 | Any web server (nginx, Apache, IIS) | Serve `dist/` as the web root, with `index.html` as the directory index |
 
@@ -94,15 +94,37 @@ Do **not** turn on a "single-page app" rewrite (every path to `index.html`). Eac
 own file. If a host does it anyway, the site still works, because it then renders the right page in
 the browser.
 
+### GitHub Pages
+
+1. In the repository's **Settings > Pages > Build and deployment**, set **Source** to
+   **GitHub Actions**. With "Deploy from a branch", GitHub publishes the repository's files as they
+   are, which replaces the built site a few seconds after each deploy. The workflow checks this
+   setting first and stops with this instruction if it is wrong.
+2. Push to `main`, or run the workflow from the Actions tab. It runs `npm test`, builds the site and
+   the dashboard, and publishes `dist/`.
+3. The workflow reads the address from the Pages settings and builds for it: without a custom
+   domain that is `https://<owner>.github.io/<repository>/`, and the site works in that folder.
+   Once a custom domain is set under Settings > Pages, the next deploy builds for the domain.
+4. The dashboard is at `<address>/admin/`. The workflow sets `CMS_GITHUB_REPO` to this repository
+   and `CMS_GITHUB_BRANCH` to `main`.
+
+### Served from a folder
+
+When `SITE_URL` ends in a folder (`https://<owner>.github.io/<repository>`), the site is built to be
+served from that folder: every link, picture, download and the dashboard use addresses that start
+with it. The code and the content files still write paths from the site's root (`/company/`,
+`/uploads/team/a.jpg`); `at()` and the helpers in `src/base.js` add the folder in the browser, and the
+build stops with "outside the folder" if a page has an address without it.
+
 ## Settings
 
 Set these when you run `npm run build` (the `CMS_` ones can also go in a `.env` file):
 
 | Variable | What it does | Default |
 | --- | --- | --- |
-| `SITE_URL` | The public address. Used in canonical links, the sitemap, `robots.txt` and link previews (Open Graph). | `https://gotatva.com` |
+| `SITE_URL` | The public address. Used in canonical links, the sitemap, `robots.txt` and link previews (Open Graph). It may end in a folder (see "Served from a folder"). The GitHub Pages workflow sets it from the Pages settings. | `https://gotatva.com` |
 | `VITE_CONTACT_ENDPOINT` | A URL that accepts the contact form as a JSON `POST`. Without it, the form opens the visitor's email app with the message filled in, addressed to the sales email. | not set |
-| `CMS_GITHUB_REPO` | The GitHub repository that holds this site, as `owner/name`. The website dashboard saves there. Without it, `/admin/` shows what to set and the rest of the site builds as normal. | not set; the dashboard needs it |
+| `CMS_GITHUB_REPO` | The GitHub repository that holds this site, as `owner/name`. The website dashboard saves there. When it is not set, the repository is taken from `GITHUB_REPOSITORY` (GitHub Actions) or from this folder's git remote `origin` when that is on GitHub. With none of these, `/admin/` shows what to set and the rest of the site builds as normal. | found as described |
 | `CMS_GITHUB_BRANCH` | The branch the host builds the site from. | the repository's default branch |
 | `CMS_AUTH_URL` | The address of a GitHub sign-in service, for a "Sign in with GitHub" button on the dashboard. See "Signing in to the dashboard". | not set: sign in with a token |
 | `GOOGLE_SITE_VERIFICATION` | The code Google Search Console gives you for the "HTML tag" method (the `content` value only). Added to the home page. | not set |
@@ -137,7 +159,7 @@ cross-origin requests from the site's domain.
 | Product names, lines, families | `src/data/brochures.json` → `catalogue`, generated from GT-GoHubX `src/config/productCatalogue.js` |
 | Product pages (headline, intro, features, steps, facts, audience, sample screen) | `src/data/brochures.json` → `products`, generated from GT-GoHubX `scripts/brochures/content.mjs` |
 | Brochure PDFs | `public/downloads/brochures/`, copied from the GT-GoHubX brochure build |
-| Logos and icons | `public/brand/`, `public/*.png`, made from GT-GoHubX `public/logo-gotatva.png` and the GoHubX logo |
+| Logos and icons | `public/brand/`: the GoTatva logo with the line "Integration, Technology, Consulting" (December 2026, from the logo GoTatva supplied, white background removed; the dark version draws the navy parts in white), and the GoHubX logo. `public/*.png` icons made from GT-GoHubX `public/logo-gotatva.png`. The logo's file names and pixel size are `LOGO` in `src/data/company.js`; `npm test` checks the size matches the files |
 
 Counts on the site (products per family, products, families, the vendor questions, open roles,
 locations) are worked out from these lists, never typed by hand, so they cannot drift apart. The
@@ -212,11 +234,14 @@ server or database to run.
    folder `dist`.
 3. In the host's build settings, set `CMS_GITHUB_REPO` to the repository, for example
    `gotatva/website`, and `SITE_URL` to the public address. Set `CMS_GITHUB_BRANCH` only if the
-   site is built from a branch other than the repository's default branch.
+   site is built from a branch other than the repository's default branch. On GitHub Pages the
+   workflow does this for you (see "GitHub Pages").
 4. Rebuild, open `https://<your site>/admin/` and sign in (next section).
 
-To use it on your computer, run `CMS_GITHUB_REPO=owner/name npm run dev` and open
-`http://localhost:5173/admin/`. It edits the real repository.
+To use it on your computer, run `npm run dev` in a clone of the repository and open
+`http://localhost:5173/admin/`. The dashboard saves to the repository the clone came from (the
+terminal says which), on its default branch unless `CMS_GITHUB_BRANCH` is set. It edits the real
+repository.
 
 ### Signing in to the dashboard
 
@@ -442,11 +467,12 @@ scripts/prerender.mjs   writes one HTML file per route, 404.html, sitemap.xml, r
 scripts/blog-content.mjs reads and checks blog posts, turns Markdown into HTML
 scripts/company-content.mjs reads and checks team, positions and logos (company-content.test.mjs tests it)
 scripts/gen-icons.mjs   writes src/components/icons.js
+src/base.js             the folder the site is served from, and at() to add it to addresses (src/addresses.js; tested in scripts/site-files.test.mjs)
 src/blog.js             the list of posts, and loading each post's text
 src/company.js          team members, open positions and logos, from the content files
 src/routes.js           every route with its title and description (titles of 60 characters or fewer)
 src/motion.js           scroll engine (--p on [data-scroll] elements) and number count-up
-src/data/               site.js (company facts, lists), company.js (services, numbers, Oracle, locations from gotatva.com), photos.js (hero and about photos), brochures.json (product content)
+src/data/               site.js (company facts, lists), company.js (services, numbers, the logo, Oracle, locations from gotatva.com), photos.js (hero and about photos), brochures.json (product content)
 src/components/         header, footer, page hero, policy page layout, LayerStack, FlowStory, product screens, cards, People (team cards), Partners (logos, scrolling strips, Oracle, numbers), ReadinessReview (vendor questions and the booking offer)
 src/pages/              one file per page (see Pages above), plus NotFound
 src/styles/global.css   design tokens, layout and all motion

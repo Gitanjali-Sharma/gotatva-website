@@ -3,7 +3,8 @@ import { Link, useRouter } from '../router.jsx'
 import { COMPANY, FAMILIES, PRODUCTS, inWords, productsIn } from '../data/site.js'
 import { Icon } from './ui.jsx'
 import { HAS_TEAM } from '../company.js'
-import { SERVICES } from '../data/company.js'
+import { LOGO, SERVICES } from '../data/company.js'
+import { at } from '../base.js'
 
 const NAV_AFTER = [
   { to: '/why-gotatva/', label: 'Why GoTatva' },
@@ -132,8 +133,8 @@ export default function Header() {
     <header className={`site-header${scrolled ? ' scrolled' : ''}${mobile ? ' menu-open' : ''}${menu ? ' menu-shown' : ''}`}>
       <div className="header-inner wrap">
         <Link to="/" className="brand" aria-label="GoTatva home">
-          <img className="brand-on-dark" src="/brand/gotatva-on-dark.webp" alt="GoTatva" width="223" height="40" />
-          <img className="brand-on-light" src="/brand/gotatva-on-light.webp" alt="" width="223" height="40" />
+          <img className="brand-on-dark" src={at(LOGO.onDark)} alt="GoTatva" width={LOGO.width} height={LOGO.height} />
+          <img className="brand-on-light" src={at(LOGO.onLight)} alt="" width={LOGO.width} height={LOGO.height} />
         </Link>
 
         <nav className="nav-desktop" aria-label="Main">
@@ -184,7 +185,7 @@ export default function Header() {
                   ))}
                 </ul>
                 <div className="mega-aside">
-                  <img src="/brand/gohubx-on-light.webp" alt="GoHubX" width="183" height="32" loading="lazy" />
+                  <img src={at('/brand/gohubx-on-light.webp')} alt="GoHubX" width="183" height="32" loading="lazy" />
                   <p>Connect. Orchestrate. Automate. {PRODUCTS.length} products on one integration platform.</p>
                   <ul className="mega-links">
                     <li><Link to="/gohubx/">The platform</Link></li>

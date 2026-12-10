@@ -5,7 +5,8 @@ import { useState } from 'react'
 import { KeyRound } from 'lucide-react'
 import SETTINGS from 'virtual:admin-settings'
 import { createGitHub } from '../lib/github.js'
-import { Button, Field, Notice, errorText } from '../ui.jsx'
+import { Button, Field, Notice, errorText, siteFile } from '../ui.jsx'
+import { LOGO } from '../../../src/data/company.js'
 
 const owner = SETTINGS.repo.split('/')[0]
 // GitHub fills in what it supports from these; the steps below say what to choose either way.
@@ -84,7 +85,7 @@ export default function SignIn({ onSignedIn }) {
   return (
     <main className="signin">
       <section className="signin-panel" aria-labelledby="signin-title">
-        <img className="solo-logo" src="/brand/gotatva-on-light.webp" alt="GoTatva" width="223" height="40" />
+        <img className="solo-logo" src={siteFile(LOGO.onLight)} alt="GoTatva" width={LOGO.width} height={LOGO.height} />
         <h1 id="signin-title">Manage the GoTatva website</h1>
         <p className="lead">Write blog posts, update open positions, team profiles and partner logos. Every change is saved to the website's GitHub repository and goes live with the next site build.</p>
 

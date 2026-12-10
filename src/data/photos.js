@@ -3,6 +3,8 @@
 // the redesign of December 2026. Replace them with GoTatva's own photos: put the new files in public/photos/
 // as <name>-1920.webp and <name>-960.webp (3:2, cropped), then change `alt` here. No other file needs to change.
 
+import { at } from '../base.js'
+
 export const PHOTOS = {
   'port-aerial': { alt: 'Container port from above, with cranes loading ships', source: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3' },
   'port-cranes': { alt: 'Container ship under port cranes', source: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec' },
@@ -42,8 +44,8 @@ export const ABOUT_PHOTO = 'team-laptops'
 for (const [, name] of HERO_PHOTOS) if (!PHOTOS[name]) throw new Error(`HERO_PHOTOS names "${name}", which is not in PHOTOS (src/data/photos.js)`)
 for (const name of [HOME_PHOTO, ABOUT_PHOTO]) if (!PHOTOS[name]) throw new Error(`"${name}" is not in PHOTOS (src/data/photos.js)`)
 
-/** The two file sizes of a photo. */
-export const photoFiles = (name) => ({ large: `/photos/${name}-1920.webp`, small: `/photos/${name}-960.webp` })
+/** The addresses of a photo's two file sizes. */
+export const photoFiles = (name) => ({ large: at(`/photos/${name}-1920.webp`), small: at(`/photos/${name}-960.webp`) })
 
 /** The hero photo for a path. */
 export function heroPhotoFor(path) {

@@ -14,6 +14,7 @@ import { RecentPostsSlider } from '../components/PostList.jsx'
 import { HAS_BLOG, POSTS } from '../blog.js'
 import { FOUNDED, HQ, LOCATIONS, ONE_PLATFORM, OPERATING_PRINCIPLE, SERVICES } from '../data/company.js'
 import { PartnerLogos } from '../components/Partners.jsx'
+import { at } from '../base.js'
 import { ABOUT_PHOTO, HOME_PHOTO, PHOTOS, photoFiles } from '../data/photos.js'
 
 const SHOWCASE = ['goparcel', 'gosettle', 'goai', 'goinspect']
@@ -145,7 +146,7 @@ export default function Home() {
         <div className="wrap">
           <div className="platform-grid">
             <div className="platform-copy">
-              <img src="/brand/gohubx-on-dark.webp" alt="GoHubX" width="229" height="40" loading="lazy" />
+              <img src={at('/brand/gohubx-on-dark.webp')} alt="GoHubX" width="229" height="40" loading="lazy" />
               <h2 id="platform-title" className="h2"><Words text="One connected platform for every logistics need" /></h2>
               <p>{PRODUCTS.length} business solutions in {inWords(FAMILIES.length).toLowerCase()} families. Each solves one business problem and sells on its own; the Platform family comes with every subscription.</p>
               <div className="hero-actions">

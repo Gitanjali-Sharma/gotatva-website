@@ -3,13 +3,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { BriefcaseBusiness, ExternalLink, FileText, Handshake, LayoutList, LogOut, RefreshCw, Users } from 'lucide-react'
 import SETTINGS from 'virtual:admin-settings'
 import { RepoProvider, useRepo } from './store.jsx'
-import { RouteProvider, ToastProvider, useRoute, A, Button, Notice, errorText } from './ui.jsx'
+import { RouteProvider, ToastProvider, useRoute, A, Button, Notice, errorText, siteFile } from './ui.jsx'
 import SignIn from './views/SignIn.jsx'
 import Overview from './views/Overview.jsx'
 import { PostsList, PostEditor } from './views/Posts.jsx'
 import { JobsList, JobEditor } from './views/Jobs.jsx'
 import { TeamList, PersonEditor } from './views/Team.jsx'
 import Partners from './views/Partners.jsx'
+import { LOGO } from '../../src/data/company.js'
 
 const KEY = 'gotatva-admin-token'
 const readToken = () => {
@@ -60,7 +61,7 @@ function Setup({ problems }) {
   return (
     <main className="solo">
       <div className="solo-card">
-        <img className="solo-logo" src="/brand/gotatva-on-light.webp" alt="GoTatva" width="223" height="40" />
+        <img className="solo-logo" src={siteFile(LOGO.onLight)} alt="GoTatva" width={LOGO.width} height={LOGO.height} />
         <h1>The dashboard is not connected to GitHub yet</h1>
         <p>The dashboard saves every change in the website's GitHub repository, so it needs to know which one. In the hosting service's build settings, or in a <code>.env</code> file when you run the site on your computer:</p>
         <ul className="solo-list">
@@ -119,7 +120,7 @@ function Workspace() {
       </a>
       <aside className="rail">
         <div className="rail-brand">
-          <img src="/brand/gotatva-on-dark.webp" alt="GoTatva" width="134" height="24" />
+          <img src={siteFile(LOGO.onDark)} alt="GoTatva" width={LOGO.width} height={LOGO.height} />
           <span>Website dashboard</span>
         </div>
         <RailNav section={section} />

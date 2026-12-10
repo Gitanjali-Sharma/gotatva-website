@@ -6,7 +6,7 @@
 import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { SITE_URL } from './site-url.mjs'
+import { SITE_BASE, SITE_URL } from './site-url.mjs'
 import { readPosts } from './blog-content.mjs'
 import { companyContent } from './company-content.mjs'
 import sharp from 'sharp'
@@ -27,6 +27,10 @@ if (!interLatin) throw new Error('Could not find the Latin Inter font in dist/as
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const json = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`
 const abs = (p) => `${SITE_URL}${p}`
+// Pages are written with addresses inside the site's folder (SITE_BASE, '/' unless SITE_URL ends in a
+// folder). `local` adds the folder to a site path; `sitePathOf` takes it off an address in the HTML.
+const local = (p) => `${SITE_BASE}${p.replace(/^\//, '')}`
+const sitePathOf = (href) => (href.startsWith(SITE_BASE) ? `/${href.slice(SITE_BASE.length)}` : null)
 const hasBlog = POSTS.length > 0
 const FEED = '/blog/rss.xml'
 
@@ -82,7 +86,7 @@ function breadcrumbs(html, path) {
   if (!nav) return null
   const items = [...nav[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(([, li]) => {
     const href = li.match(/href="([^"]+)"/)?.[1]
-    return { name: unescape(li), url: abs(href || path), fragment: href?.includes('#') }
+    return { name: unescape(li), url: abs((href && sitePathOf(href)) || path), fragment: href?.includes('#') }
   }).filter((it) => !it.fragment) // a link to a part of another page names no page of its own
   if (!items.length) return null
   return {
@@ -136,11 +140,11 @@ function head(meta, { index, body }) {
       ? { src: abs(person.photo.src), w: person.photo.width, h: person.photo.height, alt: person.name }
       : { src: abs('/og-image.png'), w: 1200, h: 630 }
   const tags = [
-    `<link rel="preload" href="/assets/${interLatin}" as="font" type="font/woff2" crossorigin />`,
+    `<link rel="preload" href="${local(`/assets/${interLatin}`)}" as="font" type="font/woff2" crossorigin />`,
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     index ? `<link rel="canonical" href="${esc(url)}" />` : '<meta name="robots" content="noindex" />',
-    hasBlog ? `<link rel="alternate" type="application/rss+xml" title="GoTatva blog" href="${FEED}" />` : '',
+    hasBlog ? `<link rel="alternate" type="application/rss+xml" title="GoTatva blog" href="${local(FEED)}" />` : '',
     `<meta property="og:type" content="${post ? 'article' : person ? 'profile' : 'website'}" />`,
     '<meta property="og:site_name" content="GoTatva" />',
     `<meta property="og:title" content="${esc(post ? post.title : person ? `${person.name}, ${person.role}` : meta.title)}" />`,
@@ -227,13 +231,19 @@ for (const [out, { file, width }] of resized) {
   await sharp(file).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(dest)
 }
 
-// Every internal link, image and download must point at a file that exists, or the build fails.
+// Every internal link, image and download must point at a file that exists, inside the site's folder,
+// or the build fails.
 const srcsetUrls = (html) => [...html.matchAll(/\bsrcset="([^"]+)"/g)].flatMap(([, set]) => set.split(',').map((s) => s.trim().split(/\s+/)[0]))
 const exists = (f) => access(f).then(() => true, () => false)
 const broken = []
 for (const [from, html] of written) {
-  for (const href of [...[...html.matchAll(/\b(?:href|src)="(\/[^"#?]*)/g)].map((m) => m[1]), ...srcsetUrls(html).filter((u) => u.startsWith('/'))]) {
-    const target = href.endsWith('/') ? join(dist, href, 'index.html') : join(dist, decodeURIComponent(href))
+  for (const href of [...[...html.matchAll(/\b(?:href|src)="(\/(?!\/)[^"#?]*)/g)].map((m) => m[1]), ...srcsetUrls(html).filter((u) => u.startsWith('/') && !u.startsWith('//'))]) {
+    const path = sitePathOf(href)
+    if (!path) {
+      broken.push(`${from} -> ${href} (outside ${SITE_BASE}, the folder in SITE_URL: write the address with at() from src/base.js)`)
+      continue
+    }
+    const target = path.endsWith('/') ? join(dist, path, 'index.html') : join(dist, decodeURIComponent(path))
     if (!(await exists(target))) broken.push(`${from} -> ${href}`)
   }
 }
@@ -256,7 +266,7 @@ ${paths.filter(indexable).map((p) => `  <url><loc>${abs(p)}</loc>${lastmod(p) ? 
 </urlset>
 `
 await writeFile(join(dist, 'sitemap.xml'), sitemap)
-await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${abs('/sitemap.xml')}\n`)
+await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${local('/admin/')}\n\nSitemap: ${abs('/sitemap.xml')}\n`)
 
 await rm(ssrDir, { recursive: true, force: true })
 

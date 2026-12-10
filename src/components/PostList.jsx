@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { Link } from '../router.jsx'
 import { loadPostBody } from '../blog.js'
 import { Icon } from './ui.jsx'
+import { at, atSrcset } from '../base.js'
 
 const preload = (slug) => () => loadPostBody(slug).catch(() => {})
 
@@ -22,7 +23,7 @@ export function FeaturedPost({ post, level = 2 }) {
   return (
     <article className={`post-feature${post.cover ? '' : ' post-feature-text'}`} onPointerEnter={preload(post.slug)}>
       {post.cover && (
-        <img className="post-feature-img" src={post.cover.src} srcSet={post.cover.srcset || undefined} sizes="(min-width: 900px) 58vw, 92vw" alt="" width={post.cover.width} height={post.cover.height} decoding="async" />
+        <img className="post-feature-img" src={at(post.cover.src)} srcSet={atSrcset(post.cover.srcset) || undefined} sizes="(min-width: 900px) 58vw, 92vw" alt="" width={post.cover.width} height={post.cover.height} decoding="async" />
       )}
       <div className="post-feature-copy">
         {post.topic && <p className="post-topic">{post.topic}</p>}
@@ -52,7 +53,7 @@ export function PostRows({ posts, level = 3 }) {
               <p className="post-summary">{p.summary}</p>
               <p className="post-row-minutes">{p.minutes} minute read</p>
             </div>
-            {p.cover && <img className="post-row-img" src={p.cover.src} srcSet={p.cover.srcset || undefined} sizes="200px" alt="" width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" />}
+            {p.cover && <img className="post-row-img" src={at(p.cover.src)} srcSet={atSrcset(p.cover.srcset) || undefined} sizes="200px" alt="" width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" />}
           </article>
         </li>
       ))}
@@ -81,7 +82,7 @@ export function RecentPostsSlider({ posts, level = 3 }) {
         {posts.map((post) => (
           <li key={post.slug}>
             <article className="post-slide" onPointerEnter={preload(post.slug)}>
-              {post.cover && <img src={post.cover.src} srcSet={post.cover.srcset || undefined} sizes="(min-width: 760px) 360px, 82vw" alt="" width={post.cover.width} height={post.cover.height} loading="lazy" decoding="async" />}
+              {post.cover && <img src={at(post.cover.src)} srcSet={atSrcset(post.cover.srcset) || undefined} sizes="(min-width: 760px) 360px, 82vw" alt="" width={post.cover.width} height={post.cover.height} loading="lazy" decoding="async" />}
               <div className="post-slide-copy">
                 {post.topic && <p className="post-topic">{post.topic}</p>}
                 <H className="post-slide-title"><Link to={post.path} className="post-link">{post.title}</Link></H>

@@ -7,6 +7,7 @@ import { LOCATIONS, PHONE } from '../data/company.js'
 import { JOBS } from '../company.js'
 import { Icon } from '../components/ui.jsx'
 import Words from '../components/Words.jsx'
+import { at } from '../base.js'
 
 const INTERESTS = [
   { id: 'integration', label: 'Integration services' },
@@ -133,7 +134,7 @@ export default function Contact() {
           <h2 className="h3">Brochures</h2>
           <ul className="contact-docs">
             {DOWNLOADS.map((d) => (
-              <li key={d.file}><a href={d.file} download><Icon name="download" size={18} />{d.title}<span>PDF</span></a></li>
+              <li key={d.file}><a href={at(d.file)} download><Icon name="download" size={18} />{d.title}<span>PDF</span></a></li>
             ))}
           </ul>
         </div>

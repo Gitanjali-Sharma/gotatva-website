@@ -3,6 +3,7 @@
 import { Link } from '../router.jsx'
 import { TEAMS } from '../data/site.js'
 import { Chips } from './ui.jsx'
+import { at, atSrcset } from '../base.js'
 
 export function PersonPhoto({ person, sizes, eager = false, className = '' }) {
   if (!person.photo) {
@@ -19,7 +20,7 @@ export function PersonPhoto({ person, sizes, eager = false, className = '' }) {
   const { src, srcset, width, height } = person.photo
   return (
     <span className={`person-photo ${className}`}>
-      <img src={src} srcSet={srcset || undefined} sizes={sizes} alt={person.name} width={width} height={height} loading={eager ? undefined : 'lazy'} decoding="async" />
+      <img src={at(src)} srcSet={atSrcset(srcset) || undefined} sizes={sizes} alt={person.name} width={width} height={height} loading={eager ? undefined : 'lazy'} decoding="async" />
     </span>
   )
 }

@@ -1,6 +1,7 @@
 import { Link } from '../router.jsx'
 import { COMPANY, PRODUCTS, TEAMS } from '../data/site.js'
-import { FOUNDED, LOCATIONS, PHONE, PRINCIPLES, PURPOSE, SERVICES } from '../data/company.js'
+import { FOUNDED, LOCATIONS, LOGO, PHONE, PRINCIPLES, PURPOSE, SERVICES } from '../data/company.js'
+import { at } from '../base.js'
 import { LEADERSHIP } from '../company.js'
 import { ArrowLink, Button, Head, Section } from '../components/ui.jsx'
 import { PeopleGrid } from '../components/People.jsx'
@@ -26,8 +27,8 @@ export default function Company() {
           </div>
           <div className="hero-art">
             <figure className="tiers" aria-label={COMPANY.architecture}>
-              <div className="tier tier-1"><img src="/brand/gotatva-on-dark.webp" alt="" width="190" height="34" /><span>The company</span></div>
-              <div className="tier tier-2"><img src="/brand/gohubx-on-dark.webp" alt="" width="171" height="30" /><span>The platform</span></div>
+              <div className="tier tier-1"><img src={at(LOGO.onDark)} alt="" width={LOGO.width} height={LOGO.height} /><span>The company</span></div>
+              <div className="tier tier-2"><img src={at('/brand/gohubx-on-dark.webp')} alt="" width="171" height="30" /><span>The platform</span></div>
               <div className="tier tier-3">
                 <span className="tier-products"><b>GoLogix</b> and {others} more products</span>
                 <span>On the platform</span>

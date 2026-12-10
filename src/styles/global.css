@@ -124,7 +124,7 @@ main:focus { outline: none; }
 .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 12px 30px -26px rgb(10 19 36 / 0.45); transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease); view-transition-name: site-header; }
 .header-inner { position: relative; display: flex; align-items: center; gap: 16px; height: var(--header-h); }
 .brand { display: block; flex: none; }
-.brand img { height: 34px; width: auto; transition: height 0.25s var(--ease); }
+.brand img { height: 38px; width: auto; transition: height 0.25s var(--ease); }
 .brand .brand-on-dark { display: none; }
 .nav-desktop { display: none; margin-left: auto; }
 .nav-desktop > ul { display: flex; align-items: center; gap: 2px; }
@@ -187,8 +187,8 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: 
   :root { --header-h: 76px; }
   .header-inner { transition: height 0.25s var(--ease); }
   .scrolled .header-inner { height: 64px; }
-  .brand img { height: 40px; }
-  .scrolled .brand img { height: 34px; }
+  .brand img { height: 46px; }
+  .scrolled .brand img { height: 40px; }
   .nav-desktop { display: block; }
   .header-actions { margin-left: 8px; }
   .burger, .mobile-nav { display: none; }
@@ -919,9 +919,8 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: 
 .site-footer { position: relative; padding-block: clamp(52px, 7vw, 88px) 28px; color: var(--ink-2); background: #fff; border-top: 1px solid var(--line); }
 .footer-main { display: grid; gap: 48px; }
 .footer-intro { display: grid; gap: 24px; align-content: start; justify-items: start; }
-.footer-brand { height: 38px; width: auto; }
-.footer-tag { margin: 14px 0 16px; color: var(--gold-ink); font-size: 0.875rem; font-weight: 600; }
-.footer-statement { max-width: 52ch; font-size: 1rem; line-height: 1.6; }
+.footer-brand { height: 44px; width: auto; }
+.footer-statement { max-width: 52ch; margin-top: 18px; font-size: 1rem; line-height: 1.6; }
 .footer-contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; width: 100%; }
 .footer-contacts dt { margin-bottom: 2px; color: var(--ink-3); font-size: 0.8125rem; font-weight: 600; }
 .footer-contacts dd { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
