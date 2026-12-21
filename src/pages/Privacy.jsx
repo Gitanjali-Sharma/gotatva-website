@@ -15,6 +15,7 @@ const endpointHost = (() => {
   }
 })()
 const mail = <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+const hrMail = <a href={`mailto:${COMPANY.careers}`}>{COMPANY.careers}</a>
 const bookingHost = new URL(COMPANY.booking).host
 
 const SECTIONS = [
@@ -45,12 +46,12 @@ const SECTIONS = [
     title: 'When you contact us',
     body: endpointHost ? (
       <>
-        <p>The contact form sends your name, work email, company, topic, message and the address of the page you sent it from to {endpointHost}, the service that delivers form messages to us. It is not sent anywhere else.</p>
+        <p>The contact form sends your name, work email, company, topic, message and the address of the page you sent it from to {endpointHost}, the service that delivers form messages to us: to {hrMail} when the topic is Careers, otherwise to {mail}. It is not sent anywhere else.</p>
         <p>If you write to us by email instead, we receive what you send.</p>
       </>
     ) : (
       <>
-        <p>The contact form does not send anything by itself. When you press the button, it opens your own email app with your message filled in, addressed to {mail}. Nothing is sent until you send that email.</p>
+        <p>The contact form does not send anything by itself. When you press the button, it opens your own email app with your message filled in, addressed to {mail}, or to {hrMail} when the topic is Careers. Nothing is sent until you send that email.</p>
         <p>When you email us, we receive your email address, your message and anything else you include.</p>
       </>
     ),

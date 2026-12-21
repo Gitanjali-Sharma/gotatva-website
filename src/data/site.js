@@ -10,6 +10,8 @@ export const COMPANY = {
   legal: 'GoTatva Software Consulting LLP',
   tagline: 'Integration · Technology · Consulting',
   email: data.contact.email,
+  // Careers messages (the contact form's Careers topic and the Careers page) go to HR, not sales.
+  careers: 'hr@gotatva.com',
   support: 'support@gotatva.com',
   linkedin: 'https://www.linkedin.com/company/gotatva-scl/',
   docs: 'https://docs.gohubx.cloud',
@@ -157,11 +159,27 @@ export const IMPACT = [
 /** "a, b and c" */
 export const listOf = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`)
 
+/** The overview brochures GoTatva gives out (December 2026 editions, supplied as finished PDFs rather than built
+ *  from the GoHubX repo). The contact page, the GoHubX page and the Resources page list them in this order;
+ *  pages that link one brochure find it by `id`, so titles and files can change without breaking them. */
 export const DOWNLOADS = [
-  { title: 'GoHubX product portfolio', file: '/downloads/brochures/gohubx-all-products.pdf', note: `All ${PRODUCTS.length} products` },
-  { title: 'GoHubX integration platform', file: '/downloads/brochures/gohubx-platform.pdf', note: 'Connect, orchestrate, automate' },
-  { title: 'GoBeyond-OTM', file: '/downloads/brochures/gobeyond-otm.pdf', note: 'Products for Oracle OTM' },
+  { id: 'portfolio', title: 'GoHubX product portfolio', file: '/downloads/brochures/gohubx-product-portfolio.pdf', note: 'Every GoHubX product and the business problem each one solves' },
+  { id: 'capabilities', title: 'GoTatva capability statement', file: '/downloads/brochures/gotatva-capability-statement.pdf', note: 'Enterprise integration and consulting: platforms, services, people and delivery' },
+  { id: 'otm', title: 'Oracle OTM and logistics integration', file: '/downloads/brochures/gotatva-oracle-otm-solutions.pdf', note: 'OTM integration, carrier connectivity and the GoBeyond-OTM products' },
 ]
+
+/** Earlier overview brochures built from the GoHubX repo. The Resources page still offers them. */
+export const MORE_DOWNLOADS = [
+  { id: 'platform', title: 'GoHubX integration platform', file: '/downloads/brochures/gohubx-platform.pdf', note: 'Connect, orchestrate, automate' },
+  { id: 'gobeyond-otm', title: 'GoBeyond-OTM', file: '/downloads/brochures/gobeyond-otm.pdf', note: 'Products for Oracle OTM' },
+]
+
+/** One overview brochure by its `id`. A missing id stops the build, so a page never links a brochure that is gone. */
+export function download(id) {
+  const d = DOWNLOADS.find((x) => x.id === id)
+  if (!d) throw new Error(`No brochure with id "${id}" in DOWNLOADS (src/data/site.js)`)
+  return d
+}
 
 export const contactHref = (interest, product) => {
   const q = new URLSearchParams()
@@ -172,7 +190,7 @@ export const contactHref = (interest, product) => {
 }
 
 /** The date the privacy notice, terms and accessibility statement were last reviewed. */
-export const LEGAL_UPDATED = '9 December 2026'
+export const LEGAL_UPDATED = '21 December 2026'
 
 /**
  * Who the products and services are for. Each business type lists the services that apply to it and the

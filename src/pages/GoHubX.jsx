@@ -1,5 +1,5 @@
 import { Link } from '../router.jsx'
-import { DOWNLOADS, FAMILIES, PLATFORM_LAYERS, PLATFORM_MODULES, PRODUCTS, inWords, listOf, productsIn } from '../data/site.js'
+import { DOWNLOADS, download, FAMILIES, PLATFORM_LAYERS, PLATFORM_MODULES, PRODUCTS, inWords, listOf, productsIn } from '../data/site.js'
 import { GOHUBX_AT_A_GLANCE, ONE_PLATFORM, OPERATIONS } from '../data/company.js'
 import { Impact } from '../components/Partners.jsx'
 import { at } from '../base.js'
@@ -18,7 +18,7 @@ export default function GoHubX() {
             <p className="hero-lead">{PRODUCTS.length} business solutions in {inWords(FAMILIES.length).toLowerCase()} families, for logistics, trade, AI, Oracle OTM and integration, on one connected platform: {listOf(ONE_PLATFORM.map((o) => o.label.toLowerCase()))}. Start with the problem that costs you most.</p>
             <div className="hero-actions">
               <Button to="/products/">Browse the products</Button>
-              <Button to={DOWNLOADS[0].file} kind="ghost" icon="download" download>Portfolio PDF</Button>
+              <Button to={download('portfolio').file} kind="ghost" icon="download" download>Portfolio PDF</Button>
             </div>
           </div>
           <div className="hero-art">

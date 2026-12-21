@@ -771,8 +771,9 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: 
 .pill-radio span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 0.9375rem; transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease); }
 .pill-radio input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
 .pill-radio input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--gold); }
-.form-status p { display: flex; gap: 8px; align-items: center; font-size: 0.9375rem; color: var(--ink-2); }
-.form-status .ok { color: var(--ok); font-weight: 600; }
+/* Status lines are sentences that can hold a link, so they wrap as text; only "sent" sets its tick icon beside the words. */
+.form-status p { font-size: 0.9375rem; color: var(--ink-2); }
+.form-status .ok { display: flex; gap: 8px; align-items: center; color: var(--ok); font-weight: 600; }
 .form-status .err { color: var(--bad); }
 .form-privacy { font-size: 0.8125rem; color: var(--ink-3); }
 @media (min-width: 640px) { .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -817,6 +818,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: 
 .overviews > li { display: grid; gap: 8px; align-content: start; padding: 26px; border-radius: var(--r-lg); border: 1px solid var(--line); }
 .overviews strong { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.012em; }
 .overviews p { color: var(--ink-2); margin-bottom: 10px; }
+.overviews-more { margin: 40px 0 16px; }
 @media (min-width: 800px) { .overviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pdf-link { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; font-weight: 600; font-size: 0.9375rem; color: var(--gold-ink); text-decoration: none; }
 .pdf-link svg { flex: none; }

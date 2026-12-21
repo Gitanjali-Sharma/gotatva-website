@@ -1,6 +1,7 @@
 // Contact form. With VITE_CONTACT_ENDPOINT set at build time it posts JSON to that endpoint;
 // without it, it opens the visitor's email app with the message filled in. It never claims a
-// message was sent unless the endpoint said so.
+// message was sent unless the endpoint said so. Each topic names who receives it: Careers goes to
+// HR (COMPANY.careers), every other topic to the sales address (COMPANY.email).
 import { useEffect, useId, useRef, useState } from 'react'
 import { COMPANY, DOWNLOADS, PRODUCTS } from '../data/site.js'
 import { LOCATIONS, PHONE } from '../data/company.js'
@@ -16,10 +17,16 @@ const INTERESTS = [
   { id: 'software', label: 'Software development' },
   { id: 'staffing', label: 'Staff augmentation' },
   { id: 'gohubx', label: 'GoHubX products' },
-  { id: 'careers', label: 'Careers' },
+  { id: 'careers', label: 'Careers', to: COMPANY.careers, team: 'HR team' },
   { id: 'other', label: 'Something else' },
 ]
 const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || ''
+
+/** The address and team a message on this topic goes to. A topic without its own `to` goes to sales. */
+function recipientFor(interest) {
+  const topic = INTERESTS.find((i) => i.id === interest)
+  return { email: topic?.to || COMPANY.email, team: topic?.team || 'team' }
+}
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const EMPTY = { name: '', email: '', company: '', interest: 'integration', product: '', role: '', message: '', website: '' }
 
@@ -50,6 +57,7 @@ export default function Contact() {
   const formRef = useRef(null)
   const uid = useId()
   const id = (k) => `${uid}-${k}`
+  const to = recipientFor(form.interest)
 
   // Links such as /contact/?interest=otm&product=GoInspect or ?interest=careers&role=... open the form on the right topic.
   useEffect(() => {
@@ -85,7 +93,7 @@ export default function Contact() {
     const topic = detail ? `${interest} · ${detail}` : interest
     if (!ENDPOINT) {
       const body = [`Name: ${form.name}`, `Company: ${form.company}`, `Email: ${form.email}`, `Topic: ${topic}`, '', form.message].join('\n')
-      window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(`Website enquiry: ${topic}`)}&body=${encodeURIComponent(body)}`
+      window.location.href = `mailto:${to.email}?subject=${encodeURIComponent(`Website enquiry: ${topic}`)}&body=${encodeURIComponent(body)}`
       setStatus('mail')
       return
     }
@@ -94,7 +102,7 @@ export default function Contact() {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: form.name, email: form.email, company: form.company, topic, message: form.message, page: window.location.href }),
+        body: JSON.stringify({ name: form.name, email: form.email, company: form.company, topic, to: to.email, message: form.message, page: window.location.href }),
       })
       setStatus(res.ok ? 'sent' : 'error')
       if (res.ok) setForm({ ...EMPTY, interest: form.interest })
@@ -192,10 +200,10 @@ export default function Contact() {
           </button>
           <div role="status" className="form-status">
             {status === 'sent' && <p className="ok"><Icon name="check" size={18} /> Thank you. Your message has reached the GoTatva team.</p>}
-            {status === 'mail' && <p>Your email app should open with the message filled in. If it does not, write to <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>}
-            {status === 'error' && <p className="err">The message could not be sent. Please email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> instead.</p>}
+            {status === 'mail' && <p>Your email app should open with the message filled in. If it does not, write to <a href={`mailto:${to.email}`}>{to.email}</a>.</p>}
+            {status === 'error' && <p className="err">The message could not be sent. Please email <a href={`mailto:${to.email}`}>{to.email}</a> instead.</p>}
           </div>
-          <p className="form-privacy">Your message goes to the GoTatva team at {COMPANY.email}.</p>
+          <p className="form-privacy">Your message goes to the GoTatva {to.team} at {to.email}.</p>
         </form>
       </div>
     </section>

@@ -3,8 +3,9 @@ import { Button } from './ui.jsx'
 import Words from './Words.jsx'
 
 /** The closing call to action: book a demo, or write to us. Each page passes its own heading, and its interest
- *  so the contact form opens on the right topic. */
-export default function Closing({ title = 'Start with the problem that costs you most.', text, interest, cta = 'Talk to us' }) {
+ *  so the contact form opens on the right topic, and `email` when that topic goes to another address than
+ *  sales (the Careers page passes HR's). */
+export default function Closing({ title = 'Start with the problem that costs you most.', text, interest, cta = 'Talk to us', email = COMPANY.email }) {
   const href = `/contact/${interest ? `?interest=${interest}` : ''}`
   return (
     <section className="band closing" aria-label="Contact">
@@ -15,7 +16,7 @@ export default function Closing({ title = 'Start with the problem that costs you
           <div className="closing-actions">
             <Button to={COMPANY.booking}>Book a demo</Button>
             <Button to={href} kind="outline">{cta}</Button>
-            <a className="closing-mail" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+            <a className="closing-mail" href={`mailto:${email}`}>{email}</a>
           </div>
         </div>
         <ConnectedSystems />
