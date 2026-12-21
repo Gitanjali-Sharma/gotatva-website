@@ -1,5 +1,5 @@
 import { Link } from '../router.jsx'
-import { DOWNLOADS, OTM_CAPABILITIES, PRODUCT_BY_ID, familyOf, productsIn } from '../data/site.js'
+import { download, OTM_CAPABILITIES, PRODUCT_BY_ID, familyOf, productsIn } from '../data/site.js'
 import { Button, Chips, Head, Icon, Section } from '../components/ui.jsx'
 import LayerStack from '../components/LayerStack.jsx'
 import EdiSequence from '../components/EdiSequence.jsx'
@@ -20,7 +20,7 @@ const WORK = [
 ]
 
 export default function OracleOtm() {
-  const pdf = DOWNLOADS.find((d) => d.title === 'GoBeyond-OTM')
+  const pdf = download('otm')
   return (
     <>
       <section data-scroll="leave" className="hero band-dark hero-page" aria-labelledby="otm-title">
@@ -31,7 +31,7 @@ export default function OracleOtm() {
             <Chips items={OTM_CAPABILITIES} tone="dark" />
             <div className="hero-actions">
               <Button to="/contact/?interest=otm">Talk to an OTM consultant</Button>
-              <Button to={pdf.file} kind="ghost" icon="download" download>GoBeyond-OTM brochure</Button>
+              <Button to={pdf.file} kind="ghost" icon="download" download>OTM brochure</Button>
             </div>
           </div>
           <div className="hero-art">

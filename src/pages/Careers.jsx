@@ -66,7 +66,7 @@ export default function Careers() {
         </div>
       </Section>
 
-      <Closing title="Questions before you apply?" text="Write to us with Careers as the topic, and name the team you are interested in." interest="careers" cta="Write to us" />
+      <Closing title="Questions before you apply?" text="Write to us with Careers as the topic, and name the team you are interested in." interest="careers" cta="Write to us" email={COMPANY.careers} />
     </>
   )
 }

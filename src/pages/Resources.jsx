@@ -1,5 +1,5 @@
 import { Link } from '../router.jsx'
-import { COMPANY, DOWNLOADS, FAMILIES, PAGED_PRODUCTS } from '../data/site.js'
+import { COMPANY, DOWNLOADS, FAMILIES, MORE_DOWNLOADS, PAGED_PRODUCTS } from '../data/site.js'
 import { ArrowLink, Head, Icon, PageHero, Section, fileSize } from '../components/ui.jsx'
 import Closing from '../components/Closing.jsx'
 import { at } from '../base.js'
@@ -16,7 +16,7 @@ function Pdf({ file, label }) {
 
 export default function Resources() {
   const families = FAMILIES.map((f) => ({ ...f, items: PAGED_PRODUCTS.filter((p) => p.family === f.id) })).filter((f) => f.items.length)
-  const count = PAGED_PRODUCTS.length + DOWNLOADS.length
+  const count = PAGED_PRODUCTS.length + DOWNLOADS.length + MORE_DOWNLOADS.length
   return (
     <>
       <PageHero
@@ -27,10 +27,20 @@ export default function Resources() {
       />
 
       <Section label="Overview brochures" className="band-first">
-        <Head title="Start with an overview" lead="The whole portfolio, the platform, and the products for Oracle OTM." />
+        <Head title="Start with an overview" lead="The GoHubX product portfolio, what GoTatva does, and our Oracle OTM work." />
         <ul className="overviews">
           {DOWNLOADS.map((d, i) => (
             <li key={d.file} data-reveal style={{ '--i': i }}>
+              <strong>{d.title}</strong>
+              <p>{d.note}</p>
+              <Pdf file={d.file} label="Download" />
+            </li>
+          ))}
+        </ul>
+        <h3 className="h3 overviews-more">More overviews</h3>
+        <ul className="overviews">
+          {MORE_DOWNLOADS.map((d) => (
+            <li key={d.file}>
               <strong>{d.title}</strong>
               <p>{d.note}</p>
               <Pdf file={d.file} label="Download" />

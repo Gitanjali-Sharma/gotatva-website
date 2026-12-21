@@ -123,7 +123,7 @@ Set these when you run `npm run build` (the `CMS_` ones can also go in a `.env` 
 | Variable | What it does | Default |
 | --- | --- | --- |
 | `SITE_URL` | The public address. Used in canonical links, the sitemap, `robots.txt` and link previews (Open Graph). It may end in a folder (see "Served from a folder"). The GitHub Pages workflow sets it from the Pages settings. | `https://gotatva.com` |
-| `VITE_CONTACT_ENDPOINT` | A URL that accepts the contact form as a JSON `POST`. Without it, the form opens the visitor's email app with the message filled in, addressed to the sales email. | not set |
+| `VITE_CONTACT_ENDPOINT` | A URL that accepts the contact form as a JSON `POST`. Without it, the form opens the visitor's email app with the message filled in, addressed to the sales email, or to the HR email (`COMPANY.careers` in `src/data/site.js`) when the topic is Careers. | not set |
 | `CMS_GITHUB_REPO` | The GitHub repository that holds this site, as `owner/name`. The website dashboard saves there. When it is not set, the repository is taken from `GITHUB_REPOSITORY` (GitHub Actions) or from this folder's git remote `origin` when that is on GitHub. With none of these, `/admin/` shows what to set and the rest of the site builds as normal. | found as described |
 | `CMS_GITHUB_BRANCH` | The branch the host builds the site from. | the repository's default branch |
 | `CMS_AUTH_URL` | The address of a GitHub sign-in service, for a "Sign in with GitHub" button on the dashboard. See "Signing in to the dashboard". | not set: sign in with a token |
@@ -137,7 +137,9 @@ SITE_URL=https://www.gotatva.com VITE_CONTACT_ENDPOINT=https://forms.example.com
 A verification code that is not a plain code (for example a whole `<meta>` tag pasted in) stops the
 build and says which variable to fix.
 
-The contact form sends `{ name, email, company, topic, message, page }`. The endpoint must return
+The contact form sends `{ name, email, company, topic, to, message, page }`. `to` is the address the
+message is for: the HR email when the topic is Careers, the sales email for every other topic. The
+endpoint should deliver the message to `to`. It must return
 a 2xx status for the form to show "Thank you". Any form service or your own API works. It must allow
 cross-origin requests from the site's domain.
 
@@ -158,7 +160,7 @@ cross-origin requests from the site's domain.
 | Careers | `TEAMS` in `src/data/site.js`, built from the practices, middleware and platform lists |
 | Product names, lines, families | `src/data/brochures.json` → `catalogue`, generated from GT-GoHubX `src/config/productCatalogue.js` |
 | Product pages (headline, intro, features, steps, facts, audience, sample screen) | `src/data/brochures.json` → `products`, generated from GT-GoHubX `scripts/brochures/content.mjs` |
-| Brochure PDFs | `public/downloads/brochures/`, copied from the GT-GoHubX brochure build |
+| Brochure PDFs | `public/downloads/brochures/`. The product brochures and the GoHubX platform and GoBeyond-OTM overviews (`MORE_DOWNLOADS`) are copied from the GT-GoHubX brochure build. The three overviews in `DOWNLOADS` in `src/data/site.js` (GoHubX product portfolio, GoTatva capability statement, Oracle OTM and logistics integration) are finished PDFs supplied by GoTatva, December 2026 editions |
 | Logos and icons | `public/brand/`: the GoTatva logo with the line "Integration, Technology, Consulting" (December 2026, from the logo GoTatva supplied, white background removed; the dark version draws the navy parts in white), and the GoHubX logo. `public/*.png` icons made from GT-GoHubX `public/logo-gotatva.png`. The logo's file names and pixel size are `LOGO` in `src/data/company.js`; `npm test` checks the size matches the files |
 
 Counts on the site (products per family, products, families, the vendor questions, open roles,
@@ -175,6 +177,11 @@ files, copy the new PDFs into `public/downloads/brochures/`, and rebuild. To add
 id in `ORDER` in `src/data/site.js`, under its family. It gets its own page at `/products/<id>/` when
 it has an entry in `products` and a PDF named `<id>.pdf`; without one, it appears in the portfolio
 with an "Ask about" link to the contact form.
+
+The three overview brochures in `DOWNLOADS` are not built in GT-GoHubX. For a new edition, replace
+`gohubx-product-portfolio.pdf`, `gotatva-capability-statement.pdf` or `gotatva-oracle-otm-solutions.pdf`
+under the same name, and change the title or note in `DOWNLOADS` if the brochure's subject changed.
+Pages that link one of them (the Oracle OTM page, the GoHubX page) find it by its `id`.
 
 The build checks every internal link and download on every page, and stops with a list if any
 file is missing.
